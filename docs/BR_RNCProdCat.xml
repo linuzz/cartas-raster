@@ -2,11 +2,11 @@
 <RncProductCatalog>
   <header>
     <title>Cartas Raster DHN — catálogo não oficial (linuzz/cartas-raster)</title>
-    <date_created>2026-11-19</date_created>
-    <time_created>15:05:57</time_created>
-    <date_valid>2026-11-19</date_valid>
-    <time_valid>15:05:57</time_valid>
-    <dt_valid>2026-11-19T15:05:57Z</dt_valid>
+    <date_created>2026-11-30</date_created>
+    <time_created>19:00:13</time_created>
+    <date_valid>2026-11-30</date_valid>
+    <time_valid>19:00:13</time_valid>
+    <dt_valid>2026-11-30T19:00:13Z</dt_valid>
     <ref_spec>Rnc Product Catalog</ref_spec>
     <ref_spec_vers>1.0</ref_spec_vers>
     <s62AgencyCode>83</s62AgencyCode>
@@ -15,16 +15,16 @@
     <number>1</number>
     <title>Costa e Ilhas ao Largo (1:5600000)</title>
     <source_edition>5</source_edition>
-    <raster_edition>3</raster_edition>
-    <ntm_edition>2017</ntm_edition>
+    <raster_edition>1</raster_edition>
+    <ntm_edition>2026</ntm_edition>
     <source_date>10/01/2004</source_date>
-    <ntm_date>06/26/2017</ntm_date>
-    <ntm_edition_last_correction>2017.53</ntm_edition_last_correction>
+    <ntm_date>11/24/2026</ntm_date>
+    <ntm_edition_last_correction>2026-178</ntm_edition_last_correction>
     <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_1.zip</zipfile_location>
-    <zipfile_datetime>20241202_133707</zipfile_datetime>
-    <zipfile_datetime_iso8601>2024-12-02T13:37:07Z</zipfile_datetime_iso8601>
-    <zipfile_size>764208</zipfile_size>
-    <target_filename>1.zip</target_filename>
+    <zipfile_datetime>20261127_140434</zipfile_datetime>
+    <zipfile_datetime_iso8601>2026-11-27T14:04:34Z</zipfile_datetime_iso8601>
+    <zipfile_size>982108</zipfile_size>
+    <target_filename>1_0.zip</target_filename>
   </chart>
   <chart>
     <number>10</number>
@@ -402,13 +402,13 @@
     <raster_edition>1</raster_edition>
     <ntm_edition>2026</ntm_edition>
     <source_date>10/31/2006</source_date>
-    <ntm_date>11/09/2026</ntm_date>
-    <ntm_edition_last_correction>2026-161</ntm_edition_last_correction>
+    <ntm_date>11/23/2026</ntm_date>
+    <ntm_edition_last_correction>2026-179</ntm_edition_last_correction>
     <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_1404.zip</zipfile_location>
-    <zipfile_datetime>20261112_162358</zipfile_datetime>
-    <zipfile_datetime_iso8601>2026-11-12T16:23:58Z</zipfile_datetime_iso8601>
-    <zipfile_size>887396</zipfile_size>
-    <target_filename>1404_1.zip</target_filename>
+    <zipfile_datetime>20261127_180126</zipfile_datetime>
+    <zipfile_datetime_iso8601>2026-11-27T18:01:26Z</zipfile_datetime_iso8601>
+    <zipfile_size>888296</zipfile_size>
+    <target_filename>1404_2.zip</target_filename>
   </chart>
   <chart>
     <number>1405</number>
@@ -636,6 +636,30 @@
     <target_filename>1515_2.zip</target_filename>
   </chart>
   <chart>
+    <number>1542</number>
+    <title>Terminais da Baía de Guanabara (1:15000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>09/28/2026</source_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_1542.zip</zipfile_location>
+    <zipfile_datetime>20261001_180131</zipfile_datetime>
+    <zipfile_datetime_iso8601>2026-10-01T18:01:31Z</zipfile_datetime_iso8601>
+    <zipfile_size>1017070</zipfile_size>
+    <target_filename>1542.zip</target_filename>
+  </chart>
+  <chart>
+    <number>1545</number>
+    <title>Baía de Guanabara Ilha do Mocanguê e Proximidades (1:8000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>09/28/2026</source_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_1545.zip</zipfile_location>
+    <zipfile_datetime>20261008_175301</zipfile_datetime>
+    <zipfile_datetime_iso8601>2026-10-08T17:53:01Z</zipfile_datetime_iso8601>
+    <zipfile_size>953924</zipfile_size>
+    <target_filename>1545_0.zip</target_filename>
+  </chart>
+  <chart>
     <number>1550</number>
     <title>Bacia de Campos (1:300000)</title>
     <source_edition>1</source_edition>
@@ -807,13 +831,13 @@
     <raster_edition>1</raster_edition>
     <ntm_edition>2026</ntm_edition>
     <source_date>12/31/1980</source_date>
-    <ntm_date>05/21/2026</ntm_date>
-    <ntm_edition_last_correction>2026-43-44</ntm_edition_last_correction>
+    <ntm_date>11/25/2026</ntm_date>
+    <ntm_edition_last_correction>2026-180</ntm_edition_last_correction>
     <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_1637.zip</zipfile_location>
-    <zipfile_datetime>20260525_171608</zipfile_datetime>
-    <zipfile_datetime_iso8601>2026-05-25T17:16:08Z</zipfile_datetime_iso8601>
-    <zipfile_size>1993598</zipfile_size>
-    <target_filename>1637.zip</target_filename>
+    <zipfile_datetime>20261127_181741</zipfile_datetime>
+    <zipfile_datetime_iso8601>2026-11-27T18:17:41Z</zipfile_datetime_iso8601>
+    <zipfile_size>1993479</zipfile_size>
+    <target_filename>1637_1.zip</target_filename>
   </chart>
   <chart>
     <number>1640</number>
@@ -1197,15 +1221,15 @@
     <title>Canal de Santana (1:10000)</title>
     <source_edition>4</source_edition>
     <raster_edition>1</raster_edition>
-    <ntm_edition>2024</ntm_edition>
+    <ntm_edition>2026</ntm_edition>
     <source_date>09/30/2013</source_date>
-    <ntm_date>10/24/2024</ntm_date>
-    <ntm_edition_last_correction>2024-235</ntm_edition_last_correction>
+    <ntm_date>11/24/2026</ntm_date>
+    <ntm_edition_last_correction>2026-165</ntm_edition_last_correction>
     <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_206.zip</zipfile_location>
-    <zipfile_datetime>20241202_134214</zipfile_datetime>
-    <zipfile_datetime_iso8601>2024-12-02T13:42:14Z</zipfile_datetime_iso8601>
-    <zipfile_size>603489</zipfile_size>
-    <target_filename>206.zip</target_filename>
+    <zipfile_datetime>20261127_140836</zipfile_datetime>
+    <zipfile_datetime_iso8601>2026-11-27T14:08:36Z</zipfile_datetime_iso8601>
+    <zipfile_size>458309</zipfile_size>
+    <target_filename>206_0.zip</target_filename>
   </chart>
   <chart>
     <number>21</number>
@@ -1454,13 +1478,13 @@
     <raster_edition>1</raster_edition>
     <ntm_edition>2026</ntm_edition>
     <source_date>06/10/2011</source_date>
-    <ntm_date>07/22/2026</ntm_date>
-    <ntm_edition_last_correction>2026-71-72</ntm_edition_last_correction>
+    <ntm_date>11/25/2026</ntm_date>
+    <ntm_edition_last_correction>2026-181</ntm_edition_last_correction>
     <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_21080.zip</zipfile_location>
-    <zipfile_datetime>20260729_170648</zipfile_datetime>
-    <zipfile_datetime_iso8601>2026-07-29T17:06:48Z</zipfile_datetime_iso8601>
-    <zipfile_size>684176</zipfile_size>
-    <target_filename>21080.zip</target_filename>
+    <zipfile_datetime>20261127_185044</zipfile_datetime>
+    <zipfile_datetime_iso8601>2026-11-27T18:50:44Z</zipfile_datetime_iso8601>
+    <zipfile_size>686967</zipfile_size>
+    <target_filename>21080_1.zip</target_filename>
   </chart>
   <chart>
     <number>2110</number>
@@ -1766,16 +1790,16 @@
     <number>22300</number>
     <title>De Maceió a Aracaju (1:300000)</title>
     <source_edition>1</source_edition>
-    <raster_edition>1</raster_edition>
+    <raster_edition>4</raster_edition>
     <ntm_edition>2026</ntm_edition>
     <source_date>04/15/2013</source_date>
-    <ntm_date>08/26/2026</ntm_date>
-    <ntm_edition_last_correction>2026-88</ntm_edition_last_correction>
+    <ntm_date>11/25/2026</ntm_date>
+    <ntm_edition_last_correction>2026-177</ntm_edition_last_correction>
     <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_22300.zip</zipfile_location>
-    <zipfile_datetime>20260826_140257</zipfile_datetime>
-    <zipfile_datetime_iso8601>2026-08-26T14:02:57Z</zipfile_datetime_iso8601>
-    <zipfile_size>1031987</zipfile_size>
-    <target_filename>22300.zip</target_filename>
+    <zipfile_datetime>20261127_185304</zipfile_datetime>
+    <zipfile_datetime_iso8601>2026-11-27T18:53:04Z</zipfile_datetime_iso8601>
+    <zipfile_size>1245015</zipfile_size>
+    <target_filename>22300_1.zip</target_filename>
   </chart>
   <chart>
     <number>22400</number>
@@ -1991,16 +2015,16 @@
     <number>23500</number>
     <title>De Pinhal a Rio Grande (1:300000)</title>
     <source_edition>1</source_edition>
-    <raster_edition>1</raster_edition>
-    <ntm_edition>2024</ntm_edition>
+    <raster_edition>4</raster_edition>
+    <ntm_edition>2026</ntm_edition>
     <source_date>04/04/2008</source_date>
-    <ntm_date>08/28/2024</ntm_date>
-    <ntm_edition_last_correction>2024-185</ntm_edition_last_correction>
+    <ntm_date>11/25/2026</ntm_date>
+    <ntm_edition_last_correction>2026-181</ntm_edition_last_correction>
     <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_23500.zip</zipfile_location>
-    <zipfile_datetime>20241202_134202</zipfile_datetime>
-    <zipfile_datetime_iso8601>2024-12-02T13:42:02Z</zipfile_datetime_iso8601>
-    <zipfile_size>1263727</zipfile_size>
-    <target_filename>23500.zip</target_filename>
+    <zipfile_datetime>20261127_185415</zipfile_datetime>
+    <zipfile_datetime_iso8601>2026-11-27T18:54:15Z</zipfile_datetime_iso8601>
+    <zipfile_size>1266181</zipfile_size>
+    <target_filename>23500_0.zip</target_filename>
   </chart>
   <chart>
     <number>23600</number>
@@ -4251,31 +4275,31 @@
     <number>4020</number>
     <title>Rio Amazonas – Da Ilha do Ituqui a Arapixuna (1:100000)</title>
     <source_edition>1</source_edition>
-    <raster_edition>4</raster_edition>
+    <raster_edition>1</raster_edition>
     <ntm_edition>2026</ntm_edition>
     <source_date>12/09/2023</source_date>
-    <ntm_date>07/29/2026</ntm_date>
-    <ntm_edition_last_correction>2026-65</ntm_edition_last_correction>
+    <ntm_date>11/18/2026</ntm_date>
+    <ntm_edition_last_correction>2026-167</ntm_edition_last_correction>
     <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4020.zip</zipfile_location>
-    <zipfile_datetime>20260729_170416</zipfile_datetime>
-    <zipfile_datetime_iso8601>2026-07-29T17:04:16Z</zipfile_datetime_iso8601>
-    <zipfile_size>464162</zipfile_size>
-    <target_filename>4020_1.zip</target_filename>
+    <zipfile_datetime>20261127_184025</zipfile_datetime>
+    <zipfile_datetime_iso8601>2026-11-27T18:40:25Z</zipfile_datetime_iso8601>
+    <zipfile_size>378386</zipfile_size>
+    <target_filename>4020_2.zip</target_filename>
   </chart>
   <chart>
     <number>4020A</number>
     <title>Porto de Santarém (1:30000)</title>
     <source_edition>1</source_edition>
-    <raster_edition>4</raster_edition>
+    <raster_edition>1</raster_edition>
     <ntm_edition>2026</ntm_edition>
     <source_date>09/28/2022</source_date>
-    <ntm_date>07/29/2026</ntm_date>
-    <ntm_edition_last_correction>2026-65</ntm_edition_last_correction>
+    <ntm_date>11/23/2026</ntm_date>
+    <ntm_edition_last_correction>2026-167</ntm_edition_last_correction>
     <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4020A.zip</zipfile_location>
-    <zipfile_datetime>20260729_170525</zipfile_datetime>
-    <zipfile_datetime_iso8601>2026-07-29T17:05:25Z</zipfile_datetime_iso8601>
-    <zipfile_size>406248</zipfile_size>
-    <target_filename>4020A_0.zip</target_filename>
+    <zipfile_datetime>20261127_184550</zipfile_datetime>
+    <zipfile_datetime_iso8601>2026-11-27T18:45:50Z</zipfile_datetime_iso8601>
+    <zipfile_size>335190</zipfile_size>
+    <target_filename>4020A_1.zip</target_filename>
   </chart>
   <chart>
     <number>4021</number>
@@ -4572,13 +4596,13 @@
     <raster_edition>1</raster_edition>
     <ntm_edition>2026</ntm_edition>
     <source_date>07/31/2002</source_date>
-    <ntm_date>10/20/2026</ntm_date>
-    <ntm_edition_last_correction>2026-40</ntm_edition_last_correction>
+    <ntm_date>11/25/2026</ntm_date>
+    <ntm_edition_last_correction>2026-169</ntm_edition_last_correction>
     <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_410.zip</zipfile_location>
-    <zipfile_datetime>20261020_130309</zipfile_datetime>
-    <zipfile_datetime_iso8601>2026-10-20T13:03:09Z</zipfile_datetime_iso8601>
-    <zipfile_size>1494796</zipfile_size>
-    <target_filename>410_4.zip</target_filename>
+    <zipfile_datetime>20261127_164412</zipfile_datetime>
+    <zipfile_datetime_iso8601>2026-11-27T16:44:12Z</zipfile_datetime_iso8601>
+    <zipfile_size>1431766</zipfile_size>
+    <target_filename>410_5.zip</target_filename>
   </chart>
   <chart>
     <number>4101A</number>
@@ -4599,31 +4623,31 @@
     <number>411</number>
     <title>Baía de São Marcos (1:50000)</title>
     <source_edition>4</source_edition>
-    <raster_edition>4</raster_edition>
-    <ntm_edition>2025</ntm_edition>
+    <raster_edition>1</raster_edition>
+    <ntm_edition>2026</ntm_edition>
     <source_date>04/30/2001</source_date>
-    <ntm_date>10/23/2026</ntm_date>
-    <ntm_edition_last_correction>2025-22</ntm_edition_last_correction>
+    <ntm_date>11/24/2026</ntm_date>
+    <ntm_edition_last_correction>2026-169</ntm_edition_last_correction>
     <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_411.zip</zipfile_location>
-    <zipfile_datetime>20261116_184432</zipfile_datetime>
-    <zipfile_datetime_iso8601>2026-11-16T18:44:32Z</zipfile_datetime_iso8601>
-    <zipfile_size>1804998</zipfile_size>
-    <target_filename>411_1.zip</target_filename>
+    <zipfile_datetime>20261127_164948</zipfile_datetime>
+    <zipfile_datetime_iso8601>2026-11-27T16:49:48Z</zipfile_datetime_iso8601>
+    <zipfile_size>1443897</zipfile_size>
+    <target_filename>411_2.zip</target_filename>
   </chart>
   <chart>
     <number>412</number>
     <title>Baía de São Marcos - Proximidades Do Terminal da Ponta da Madeira e Itaqui (1:30000)</title>
     <source_edition>5</source_edition>
     <raster_edition>4</raster_edition>
-    <ntm_edition>2025</ntm_edition>
+    <ntm_edition>2026</ntm_edition>
     <source_date>02/02/2001</source_date>
-    <ntm_date>10/23/2026</ntm_date>
-    <ntm_edition_last_correction>2025-22</ntm_edition_last_correction>
+    <ntm_date>11/27/2026</ntm_date>
+    <ntm_edition_last_correction>2026-169</ntm_edition_last_correction>
     <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_412.zip</zipfile_location>
-    <zipfile_datetime>20261116_184526</zipfile_datetime>
-    <zipfile_datetime_iso8601>2026-11-16T18:45:26Z</zipfile_datetime_iso8601>
-    <zipfile_size>1452384</zipfile_size>
-    <target_filename>412_1.zip</target_filename>
+    <zipfile_datetime>20261127_181212</zipfile_datetime>
+    <zipfile_datetime_iso8601>2026-11-27T18:12:12Z</zipfile_datetime_iso8601>
+    <zipfile_size>1453411</zipfile_size>
+    <target_filename>412_2.zip</target_filename>
   </chart>
   <chart>
     <number>413</number>
@@ -4632,13 +4656,13 @@
     <raster_edition>1</raster_edition>
     <ntm_edition>2026</ntm_edition>
     <source_date>11/25/2014</source_date>
-    <ntm_date>10/21/2026</ntm_date>
-    <ntm_edition_last_correction>2026-119</ntm_edition_last_correction>
+    <ntm_date>11/25/2026</ntm_date>
+    <ntm_edition_last_correction>2026-169</ntm_edition_last_correction>
     <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_413.zip</zipfile_location>
-    <zipfile_datetime>20261116_133035</zipfile_datetime>
-    <zipfile_datetime_iso8601>2026-11-16T13:30:35Z</zipfile_datetime_iso8601>
-    <zipfile_size>867312</zipfile_size>
-    <target_filename>413_4.zip</target_filename>
+    <zipfile_datetime>20261127_172242</zipfile_datetime>
+    <zipfile_datetime_iso8601>2026-11-27T17:22:42Z</zipfile_datetime_iso8601>
+    <zipfile_size>797158</zipfile_size>
+    <target_filename>413_5.zip</target_filename>
   </chart>
   <chart>
     <number>414</number>
@@ -4647,13 +4671,13 @@
     <raster_edition>1</raster_edition>
     <ntm_edition>2026</ntm_edition>
     <source_date>10/28/2000</source_date>
-    <ntm_date>10/21/2026</ntm_date>
-    <ntm_edition_last_correction>2026-119</ntm_edition_last_correction>
+    <ntm_date>11/25/2026</ntm_date>
+    <ntm_edition_last_correction>2026-170</ntm_edition_last_correction>
     <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_414.zip</zipfile_location>
-    <zipfile_datetime>20261112_174731</zipfile_datetime>
-    <zipfile_datetime_iso8601>2026-11-12T17:47:31Z</zipfile_datetime_iso8601>
-    <zipfile_size>1053074</zipfile_size>
-    <target_filename>414_1.zip</target_filename>
+    <zipfile_datetime>20261127_172411</zipfile_datetime>
+    <zipfile_datetime_iso8601>2026-11-27T17:24:11Z</zipfile_datetime_iso8601>
+    <zipfile_size>970409</zipfile_size>
+    <target_filename>414_2.zip</target_filename>
   </chart>
   <chart>
     <number>4203</number>
@@ -4831,6 +4855,18 @@
     <zipfile_datetime_iso8601>2026-03-10T17:51:02Z</zipfile_datetime_iso8601>
     <zipfile_size>260109</zipfile_size>
     <target_filename>4353_0.zip</target_filename>
+  </chart>
+  <chart>
+    <number>4354</number>
+    <title>Do Estreito de Breves à Vista Alegre (1:50000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>09/28/2026</source_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4354.zip</zipfile_location>
+    <zipfile_datetime>20261001_181103</zipfile_datetime>
+    <zipfile_datetime_iso8601>2026-10-01T18:11:03Z</zipfile_datetime_iso8601>
+    <zipfile_size>262607</zipfile_size>
+    <target_filename>4354.zip</target_filename>
   </chart>
   <chart>
     <number>4361</number>
@@ -5831,6 +5867,18 @@
     <target_filename>811.zip</target_filename>
   </chart>
   <chart>
+    <number>820</number>
+    <title>Proximidades do Porto de Cabedelo (1:50000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>10/15/2026</source_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_820.zip</zipfile_location>
+    <zipfile_datetime>20261030_140133</zipfile_datetime>
+    <zipfile_datetime_iso8601>2026-10-30T14:01:33Z</zipfile_datetime_iso8601>
+    <zipfile_size>1505841</zipfile_size>
+    <target_filename>820.zip</target_filename>
+  </chart>
+  <chart>
     <number>821</number>
     <title>Porto de Cabedelo (1:15000)</title>
     <source_edition>1</source_edition>
@@ -5867,13 +5915,13 @@
     <raster_edition>1</raster_edition>
     <ntm_edition>2025</ntm_edition>
     <source_date>09/29/2025</source_date>
-    <ntm_date>11/24/2025</ntm_date>
+    <ntm_date>11/23/2026</ntm_date>
     <ntm_edition_last_correction>2025-178</ntm_edition_last_correction>
     <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_912.zip</zipfile_location>
-    <zipfile_datetime>20251124_192018</zipfile_datetime>
-    <zipfile_datetime_iso8601>2025-11-24T19:20:18Z</zipfile_datetime_iso8601>
-    <zipfile_size>486584</zipfile_size>
-    <target_filename>912_3.zip</target_filename>
+    <zipfile_datetime>20261127_172619</zipfile_datetime>
+    <zipfile_datetime_iso8601>2026-11-27T17:26:19Z</zipfile_datetime_iso8601>
+    <zipfile_size>486457</zipfile_size>
+    <target_filename>912_5.zip</target_filename>
   </chart>
   <chart>
     <number>920</number>

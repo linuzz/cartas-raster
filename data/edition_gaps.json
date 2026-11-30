@@ -1,6 +1,6 @@
 {
   "available": true,
-  "catalogue_url": "https://assets.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/2026-03/CAT-15ED-2026-2030%20-FOL4-2026_rev3244.pdf",
+  "catalogue_url": "https://assets.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/2026-10/CAT-15ED-2026-2030-FOL-19-26.pdf",
   "charts": [
     {
       "catalogue_year": 1971,
@@ -175,7 +175,7 @@
       "chart_id": "4020",
       "source_date": "12/09/2023",
       "source_edition": 1,
-      "zip_name": "4020_1.zip",
+      "zip_name": "4020_2.zip",
       "zip_year": 2023
     },
     {
@@ -209,6 +209,14 @@
       "source_edition": 1,
       "zip_name": "704_0.zip",
       "zip_year": 2002
+    },
+    {
+      "catalogue_year": 2026,
+      "chart_id": "921",
+      "source_date": "09/27/2024",
+      "source_edition": 2,
+      "zip_name": "921_1.zip",
+      "zip_year": 2024
     }
   ],
   "compared": true,
