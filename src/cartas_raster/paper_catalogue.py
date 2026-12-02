@@ -26,6 +26,7 @@ _SPACED_SUFFIX = re.compile(r"^(?P<letter>[A-Z])[ \t]{2,}(?P<rest>\S.*)$")
 _SCALE = re.compile(r"1:\s*\d")
 _YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
 _PATH_DATE = re.compile(r"/(\d{4})-(\d{2})/")
+_FOLIO = re.compile(r"FOL-?(\d+)", re.IGNORECASE)
 _REVISION = re.compile(r"rev(\d+)", re.IGNORECASE)
 
 
@@ -103,9 +104,16 @@ def newest_catalogue_url(urls: list[str]) -> str | None:
 
 
 def _catalogue_rank(url: str) -> tuple:
+    """Newer folio first. ``FOL-21`` stays ahead of ``FOL-19`` even in an older folder.
+
+    The path month and the ``rev`` number only break a tie between the same folio.
+    A plain string compare would pick ``FOL-19`` over ``FOL-21``.
+    """
     dated = _PATH_DATE.search(url)
+    folio = _FOLIO.search(unquote(url))
     revision = _REVISION.search(url)
     return (
+        int(folio.group(1)) if folio else 0,
         int(dated.group(1)) if dated else 0,
         int(dated.group(2)) if dated else 0,
         int(revision.group(1)) if revision else 0,
@@ -251,6 +259,14 @@ def refresh_paper_catalogue(transport, url: str | None, cache_path: Path) -> Pap
         if cached_hints:
             warning += " Usando a cópia em cache."
         return PaperCatalogue(cached_hints, warning)
+    cached_url = cached.get("url") if isinstance(cached.get("url"), str) else None
+    if cached_hints and cached_url and _catalogue_rank(url) < _catalogue_rank(cached_url):
+        print(
+            "O catálogo em papel oferecido é mais antigo que a cópia já lida. "
+            f"Mantendo {cached_url}.",
+            flush=True,
+        )
+        return PaperCatalogue(cached_hints, None)
     print(f"Consultando catálogo em papel: {url}", flush=True)
     try:
         head = transport.head(url)
