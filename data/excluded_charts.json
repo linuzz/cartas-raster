@@ -1,0 +1,17 @@
+{
+  "charts": {
+    "1513": {
+      "reason": "Substituída pela DHN pela carta 1542 (Terminais da Baía de Guanabara).",
+      "replaced_by": "1542"
+    },
+    "1515": {
+      "reason": "Substituída pela DHN pela carta 1545 (Baía de Guanabara - Ilha do Mocanguê e Proximidades).",
+      "replaced_by": "1545"
+    },
+    "806": {
+      "reason": "Substituída pela DHN pela carta 820 (Proximidades do Porto de Cabedelo).",
+      "replaced_by": "820"
+    }
+  },
+  "version": 1
+}

@@ -13,6 +13,7 @@ CATALOG_PATH = Path("docs/BR_RNCProdCat.xml")
 CATALOGUE_PDF_CACHE = Path("data/catalogue_pdf.json")
 EDITION_GAPS_PATH = Path("data/edition_gaps.json")
 VARIANT_CACHE_PATH = Path("data/variant_cache.json")
+EXCLUDED_PATH = Path("data/excluded_charts.json")
 PROPOSALS_DIR = Path("proposals")
 
 
@@ -62,6 +63,37 @@ def load_rejected(root: Path) -> dict:
     payload = load_json(root / REJECTED_PATH, empty_rejected())
     payload.setdefault("charts", {})
     return payload
+
+
+def load_excluded(root: Path) -> dict[str, dict]:
+    """Charts the pipeline must ignore. The PDF hint never fills this list."""
+    payload = load_json(root / EXCLUDED_PATH, {"version": 1, "charts": {}})
+    charts = payload.get("charts") if isinstance(payload, dict) else None
+    if not isinstance(charts, dict):
+        return {}
+    excluded: dict[str, dict] = {}
+    for key, value in charts.items():
+        chart_id = str(key).strip()
+        if not chart_id:
+            continue
+        excluded[chart_id] = value if isinstance(value, dict) else {"reason": str(value)}
+    return excluded
+
+
+def drop_excluded_charts(manifest: dict, excluded: dict[str, dict]) -> list[str]:
+    """Remove excluded charts from a manifest. Other charts stay, including ones the index missed."""
+    charts = manifest.get("charts")
+    if not isinstance(charts, dict) or not excluded:
+        return []
+    removed: list[str] = []
+    for chart_id in sorted(excluded):
+        if chart_id not in charts:
+            continue
+        charts.pop(chart_id)
+        removed.append(chart_id)
+        reason = str((excluded[chart_id] or {}).get("reason") or "lista de exclusão").strip()
+        print(f"Carta {chart_id} removida do manifesto: {reason}", flush=True)
+    return removed
 
 
 def load_overrides(root: Path) -> dict[str, str]:

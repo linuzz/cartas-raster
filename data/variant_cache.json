@@ -1290,76 +1290,6 @@
         "source_edition": 4
       }
     },
-    "1513": {
-      "1513.zip": {
-        "bsb_number": "1513",
-        "content_length": 1203833,
-        "etag": "\"6939b1db-125e79\"",
-        "last_modified": "Wed, 10 Dec 2025 17:46:03 GMT",
-        "ntm_date": "12/10/2025",
-        "ntm_edition": "2025-185",
-        "sha256": "0fdef4bcae8a3ab19aaad3206978c470d33782ea3a3901eff40ce32c2201781b",
-        "source_date": "07/27/2009",
-        "source_edition": 1
-      },
-      "1513_0.zip": {
-        "bsb_number": "1513",
-        "content_length": 1483736,
-        "etag": "\"674db938-16a3d8\"",
-        "last_modified": "Mon, 02 Dec 2024 13:42:16 GMT",
-        "ntm_date": "10/30/2024",
-        "ntm_edition": "2024-262",
-        "sha256": "be3c564379f64d470246342d0294ac247c83ca72354b24ad71be17238389079b",
-        "source_date": "07/27/2009",
-        "source_edition": 1
-      }
-    },
-    "1515": {
-      "1515.zip": {
-        "bsb_number": "1515",
-        "content_length": 1254042,
-        "etag": "\"682f68e3-13229a\"",
-        "last_modified": "Thu, 22 May 2025 18:11:47 GMT",
-        "ntm_date": "05/22/2025",
-        "ntm_edition": "2025-81",
-        "sha256": "8043c3f65ad9bcf7891ff831884af28955f6e42b5ad0ac84a666057cae039418",
-        "source_date": "09/28/2000",
-        "source_edition": 3
-      },
-      "1515_0.zip": {
-        "bsb_number": "1515",
-        "content_length": 1573141,
-        "etag": "\"674db93d-180115\"",
-        "last_modified": "Mon, 02 Dec 2024 13:42:21 GMT",
-        "ntm_date": "11/21/2024",
-        "ntm_edition": "2024-265",
-        "sha256": "63d170fdfb5398f1ed0c296ecda11b6d5cbfa42eedf933be11efdd9e29446848",
-        "source_date": "09/28/2000",
-        "source_edition": 3
-      },
-      "1515_1.zip": {
-        "bsb_number": "1515",
-        "content_length": 1309284,
-        "etag": "\"695d0779-13fa64\"",
-        "last_modified": "Tue, 06 Jan 2026 13:00:41 GMT",
-        "ntm_date": "12/19/2025",
-        "ntm_edition": "2025-190",
-        "sha256": "bbf72d68d3973b081d6816759316229f198b33d7ddd2e043aae96030f30c60bb",
-        "source_date": "09/28/2000",
-        "source_edition": 3
-      },
-      "1515_2.zip": {
-        "bsb_number": "1515",
-        "content_length": 1309445,
-        "etag": "\"69ea0c9c-13fb05\"",
-        "last_modified": "Thu, 23 Apr 2026 12:12:12 GMT",
-        "ntm_date": "04/16/2026",
-        "ntm_edition": "2026-22",
-        "sha256": "16d2f58c72d3362a7e495d4db7f210eb6d3866bb581e898900051329c6acb5df",
-        "source_date": "09/28/2000",
-        "source_edition": 3
-      }
-    },
     "1542": {
       "1542.zip": {
         "bsb_number": "1542",
@@ -8692,19 +8622,6 @@
         "sha256": "0083f8a093ef08080d45b37d72b18276c5d82ecb89498c5661f7a921780cbb5f",
         "source_date": "03/28/2003",
         "source_edition": 3
-      }
-    },
-    "806": {
-      "806.zip": {
-        "bsb_number": "806",
-        "content_length": 1296396,
-        "etag": "\"674db8ad-13c80c\"",
-        "last_modified": "Mon, 02 Dec 2024 13:39:57 GMT",
-        "ntm_date": "07/07/2022",
-        "ntm_edition": "2022-141",
-        "sha256": "1cc529078fdc33283e9f471dbd72ee305aadc202ee842a46cd05a3b71be23b9f",
-        "source_date": "06/22/2022",
-        "source_edition": 1
       }
     },
     "810": {

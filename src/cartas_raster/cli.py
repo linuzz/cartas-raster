@@ -64,6 +64,8 @@ from cartas_raster.store import (
     VARIANT_CACHE_PATH,
     load_variant_cache,
     add_rejection,
+    drop_excluded_charts,
+    load_excluded,
     load_manifest,
     load_overrides,
     load_rejected,
@@ -138,9 +140,12 @@ def run_update(args) -> int:
     root: Path = args.root.resolve()
     manifest = load_manifest(root)
     rejected = load_rejected(root)
+    excluded = load_excluded(root)
+    excluded_ids = set(excluded)
+    removed_excluded = drop_excluded_charts(manifest, excluded)
     catalog = DhnCatalog(UrllibTransport(), load_overrides(root))
     print("Lendo o índice de cartas raster da DHN…")
-    discovery = catalog.discover()
+    discovery = catalog.discover(excluded_ids)
     print(
         f"Índice: {discovery.index_count} registros; "
         f"{len(discovery.charts)} cartas com ZIP; "
@@ -157,10 +162,15 @@ def run_update(args) -> int:
         print("Cartas só do catálogo em papel não foram procuradas.", flush=True)
     else:
         print(f"Catálogo em papel: {len(paper_years)} cartas em {discovery.catalogue_pdf_url}.", flush=True)
-    paper_found, paper_missing = extend_with_paper_catalogue(catalog, discovery, paper)
+    paper_found, paper_missing = extend_with_paper_catalogue(
+        catalog, discovery, paper, excluded_ids
+    )
+    _forget_excluded_discovery(discovery, excluded_ids)
     ordered = _prioritize_by_change_date(discovery.charts, manifest)
     download_dir = args.download_dir or (root / "run" / "downloads")
     variant_cache = load_variant_cache(root)
+    for chart_id in excluded_ids:
+        variant_cache.get("charts", {}).pop(chart_id, None)
     nu_warnings: list[str] = []
     prepared, failures, retired = _select_editions(
         catalog.transport,
@@ -190,7 +200,11 @@ def run_update(args) -> int:
     _write_gaps(root, gaps, paper_warning, discovery.catalogue_pdf_url, compared)
     indexed = {group.record.chart_id for group in discovery.charts}
     indexed.update(item.chart_id for item in discovery.unresolved if item.chart_id and item.chart_id != "?")
-    absent = sorted(chart_id for chart_id in manifest.get("charts", {}) if chart_id not in indexed)
+    absent = sorted(
+        chart_id
+        for chart_id in manifest.get("charts", {})
+        if chart_id not in indexed and chart_id not in excluded_ids
+    )
     for chart_id, entry in manifest.get("charts", {}).items():
         _note_bsb_number(nu_warnings, chart_id, entry.get("bsb_number"))
     transient = [item for item in discovery.unresolved if str(item.reason).startswith("erro temporário")]
@@ -206,15 +220,17 @@ def run_update(args) -> int:
         paper_missing=paper_missing,
     )
     now = datetime.now(timezone.utc).replace(microsecond=0)
-    unresolved = list(discovery.unresolved)
+    unresolved = [item for item in discovery.unresolved if item.chart_id not in excluded_ids]
     for failure in failures:
         unresolved.append(Unresolved(chart_id="?", title=failure, reason="falha ao ler o ZIP"))
     if args.mode == "auto":
         return _apply_auto(
-            args, root, manifest, rejected, content, header_only, unresolved, now, retired
+            args, root, manifest, rejected, content, header_only, unresolved, now, retired,
+            removed_excluded,
         )
     return _apply_review(
-        args, root, manifest, rejected, content, header_only, unresolved, now, retired
+        args, root, manifest, rejected, content, header_only, unresolved, now, retired,
+        removed_excluded,
     )
 
 
@@ -382,15 +398,26 @@ def _pages_checked_at(root: Path) -> datetime:
     return datetime.now(timezone.utc)
 
 
-def extend_with_paper_catalogue(catalog: DhnCatalog, discovery, paper) -> tuple[list[str], list[str]]:
+def _forget_excluded_discovery(discovery, excluded: set[str]) -> None:
+    if not excluded:
+        return
+    discovery.charts = [group for group in discovery.charts if group.record.chart_id not in excluded]
+    discovery.unresolved = [item for item in discovery.unresolved if item.chart_id not in excluded]
+
+
+def extend_with_paper_catalogue(
+    catalog: DhnCatalog, discovery, paper, excluded: set[str] | None = None
+) -> tuple[list[str], list[str]]:
     """Add ZIP candidates the paper catalogue lists and the index does not.
 
     A warning means the PDF was not read this run: return without changing
     ``discovery``. A number with no ZIP is unresolved, not an error.
+    Numbers on the exclusion list are not candidates.
     """
     if paper.warning or not paper.hints:
         return [], []
-    known = {group.record.chart_id for group in discovery.charts}
+    known = set(excluded or ())
+    known.update(group.record.chart_id for group in discovery.charts)
     known.update(item.chart_id for item in discovery.unresolved if item.chart_id and item.chart_id != "?")
     records = paper_only_records(paper.hints, known)
     if not records:
@@ -432,7 +459,10 @@ def _finish_orphan_cleanup(github: GitHub, charts: dict, previous_chart_count: i
     return github.cleanup_orphans(charts, previous_chart_count=previous_chart_count)
 
 
-def _apply_auto(args, root, manifest, rejected, content, header_only, unresolved, now, retired: list[str]) -> int:
+def _apply_auto(
+    args, root, manifest, rejected, content, header_only, unresolved, now, retired: list[str],
+    removed_excluded: list[str] | None = None,
+) -> int:
     accepted, skipped = select_for_publish(content, rejected)
     for chart_id in skipped:
         print(f"Mantida rejeição da carta {chart_id}.")
@@ -442,10 +472,10 @@ def _apply_auto(args, root, manifest, rejected, content, header_only, unresolved
             print(f"Publicaria {entry['chart_id']} ({entry['title']}) edição {_edition(entry)} tamanho {entry['zip_size']}")
         print(f"Dry-run: {len(accepted)} carta(s), sem upload e sem commit.")
         return 0
-    previous_chart_count = len(manifest.get("charts") or {})
+    previous_chart_count = len(manifest.get("charts") or {}) + len(removed_excluded or [])
     runner = SubprocessRunner()
     _ensure_identity(runner, root)
-    if accepted or retired:
+    if accepted or retired or removed_excluded:
         projected = {key: value for key, value in manifest["charts"].items() if key not in set(retired)}
         for chart in accepted:
             projected[chart.remote.chart_id] = {"zip_filename": asset_name(chart.remote.chart_id)}
@@ -459,7 +489,7 @@ def _apply_auto(args, root, manifest, rejected, content, header_only, unresolved
     published: list[PreparedChart] = []
     failures: list[str] = []
 
-    removed_charts = bool(retired)
+    removed_charts = bool(retired) or bool(removed_excluded)
 
     def persist() -> None:
         _persist_publication(
@@ -481,7 +511,7 @@ def _apply_auto(args, root, manifest, rejected, content, header_only, unresolved
     finally:
         persist()
     heal_release_digests(root, manifest, github, UrllibTransport())
-    if published or retired:
+    if published or retired or removed_excluded:
         _finish_orphan_cleanup(github, manifest["charts"], previous_chart_count)
     if failures:
         print(f"{len(published)} carta(s) ficaram no manifesto. Rode de novo para continuar.", flush=True)
@@ -491,7 +521,10 @@ def _apply_auto(args, root, manifest, rejected, content, header_only, unresolved
     return 0
 
 
-def _apply_review(args, root, manifest, rejected, content, header_only, unresolved, now, retired: list[str]) -> int:
+def _apply_review(
+    args, root, manifest, rejected, content, header_only, unresolved, now, retired: list[str],
+    removed_excluded: list[str] | None = None,
+) -> int:
     runner = SubprocessRunner()
     github = GitHub(runner, root, args.repository)
     open_prs = [] if args.dry_run else github.list_open_prs()
@@ -508,18 +541,31 @@ def _apply_review(args, root, manifest, rejected, content, header_only, unresolv
         return 0
     _apply_header_updates(manifest, header_only)
     manifest_path = root / "data" / "manifest.json"
+    catalog_path = root / CATALOG_PATH
     unresolved_path = _write_unresolved(root, unresolved)
-    if header_only:
+    if removed_excluded:
+        manifest["updated_at"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        save_json(manifest_path, manifest)
+        write_catalog(catalog_path, manifest["charts"], args.repository, now)
+    elif header_only:
         manifest["updated_at"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
         save_json(manifest_path, manifest)
     _ensure_identity(runner, root)
     pages_index = root / "docs" / "index.html"
     write_pages_index(pages_index, now)
     cache_file = root / VARIANT_CACHE_PATH
-    review_paths = [manifest_path, unresolved_path, pages_index]
+    excluded_paths = [manifest_path, catalog_path] if removed_excluded else []
+    review_paths = [manifest_path, unresolved_path, pages_index, *excluded_paths]
     if cache_file.exists():
         review_paths.append(cache_file)
-    if header_only and commit_paths(
+    if removed_excluded and commit_paths(
+        runner,
+        root,
+        review_paths,
+        "Tira do catálogo as cartas da lista de exclusão",
+    ):
+        push_head(runner, root, "main")
+    elif header_only and commit_paths(
         runner,
         root,
         review_paths,
