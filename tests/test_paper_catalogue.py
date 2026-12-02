@@ -151,6 +151,79 @@ def test_skipped_comparison_does_not_claim_zero_gaps(capsys, tmp_path: Path):
     assert ": 0" not in printed
 
 
+def test_newer_folio_wins_and_an_older_one_does_not_replace_the_cache(tmp_path: Path):
+    older = (
+        "https://assets.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/"
+        "2026-12/CAT-15ED-2026-2030-FOL-19-26.pdf"
+    )
+    current = (
+        "https://assets.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/"
+        "2026-10/CAT-15ED-2026-2030-FOL-21-26.pdf"
+    )
+    assert newest_catalogue_url([older, current]) == current
+    cache = tmp_path / "catalogue_pdf.json"
+    payload = {
+        "url": current,
+        "size": 16193808,
+        "parsed_at": "2026-12-02T12:19:00Z",
+        "charts": {"1011": 2026},
+        "titles": {"1011": "PORTO DE BARRA DOS COQUEIROS"},
+        "scales": {"1011": "1:25000"},
+    }
+    cache.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    original = cache.read_text(encoding="utf-8")
+
+    class Transport:
+        def head(self, url):
+            raise AssertionError(url)
+
+        def get(self, url):
+            raise AssertionError(url)
+
+    kept = refresh_paper_catalogue(Transport(), older, cache)
+    assert kept.warning is None
+    assert kept.years == {"1011": 2026}
+    assert cache.read_text(encoding="utf-8") == original
+
+    missing = refresh_paper_catalogue(Transport(), None, cache)
+    assert missing.warning
+    assert missing.years == {"1011": 2026}
+    assert cache.read_text(encoding="utf-8") == original
+
+
+def test_a_later_folio_replaces_the_cached_catalogue(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr(
+        "cartas_raster.paper_catalogue.pdf_to_text",
+        lambda _path: "  1012   PORTO NOVO                       1:25 000    2026\n",
+    )
+    cache = tmp_path / "catalogue_pdf.json"
+    cache.write_text(
+        json.dumps(
+            {
+                "url": "https://assets.marinha.mil.br/chm/files/CAT-15ED-2026-2030-FOL-21-26.pdf",
+                "size": 1,
+                "charts": {"1011": 2026},
+                "titles": {"1011": "PORTO DE BARRA DOS COQUEIROS"},
+                "scales": {"1011": "1:25000"},
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    class Transport:
+        def head(self, url):
+            return type("H", (), {"status": 200, "headers": {"content-length": "8"}})()
+
+        def get(self, url):
+            return type("G", (), {"status": 200, "headers": {}, "body": b"%PDF-1.4"})()
+
+    newer = "https://assets.marinha.mil.br/chm/files/CAT-15ED-2026-2030-FOL-22-26.pdf"
+    paper = refresh_paper_catalogue(Transport(), newer, cache)
+    assert paper.warning is None
+    assert paper.years == {"1012": 2026}
+    assert "FOL-22-26.pdf" in cache.read_text(encoding="utf-8")
+
+
 def test_newest_pdf_link_follows_the_revision_in_the_records():
     older = "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/2025-01/CAT-rev100.pdf"
     newer = "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/2026-03/CAT-15ED-2026-2030%20-FOL4-2026_rev3244.pdf"

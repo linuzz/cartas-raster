@@ -1,12 +1,12 @@
 {
-  "url": "https://assets.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/2026-10/CAT-15ED-2026-2030-FOL-19-26.pdf",
-  "size": 16158391,
-  "parsed_at": "2026-11-30T18:58:27Z",
+  "url": "https://assets.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/2026-10/CAT-15ED-2026-2030-FOL-21-26.pdf",
+  "size": 16193808,
+  "parsed_at": "2026-12-02T12:19:00Z",
   "charts": {
     "1": 2004,
     "10": 1999,
-    "1001": 1996,
     "1003": 2008,
+    "1011": 2026,
     "11": 1999,
     "110": 1979,
     "1101": 1995,
@@ -444,8 +444,8 @@
   "titles": {
     "1": "BRASIL – COSTA E ILHAS AO LARGO",
     "10": "COSTA NORDESTE DA AMÉRICA DO SUL",
-    "1001": "PORTO DE BARRA DOS COQUEIROS",
     "1003": "BARRA DO RIO SERGIPE",
+    "1011": "PORTO DE BARRA DOS COQUEIROS",
     "11": "PROXIMIDADES DO ARQUIPÉLAGO DE",
     "110": "BAÍA DO OIAPOQUE",
     "1101": "PROXIMIDADES DO PORTO DE",
@@ -883,8 +883,8 @@
   "scales": {
     "1": "1:5600000",
     "10": "1:3500000",
-    "1001": "1:25000",
     "1003": "1:25000",
+    "1011": "1:25000",
     "11": "1:20000",
     "110": "1:80000",
     "1101": "1:29976",
