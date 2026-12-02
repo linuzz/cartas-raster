@@ -606,36 +606,6 @@
     <target_filename>1512_6.zip</target_filename>
   </chart>
   <chart>
-    <number>1513</number>
-    <title>TERMINAIS DA BAIA DE GUANABARA (1:15000)</title>
-    <source_edition>1</source_edition>
-    <raster_edition>1</raster_edition>
-    <ntm_edition>2025</ntm_edition>
-    <source_date>07/27/2009</source_date>
-    <ntm_date>12/10/2025</ntm_date>
-    <ntm_edition_last_correction>2025-185</ntm_edition_last_correction>
-    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_1513.zip</zipfile_location>
-    <zipfile_datetime>20251210_174603</zipfile_datetime>
-    <zipfile_datetime_iso8601>2025-12-10T17:46:03Z</zipfile_datetime_iso8601>
-    <zipfile_size>1203833</zipfile_size>
-    <target_filename>1513.zip</target_filename>
-  </chart>
-  <chart>
-    <number>1515</number>
-    <title>Baía de Guanabara - Ilha do Mocanguê e Proximidades (1:8000)</title>
-    <source_edition>3</source_edition>
-    <raster_edition>1</raster_edition>
-    <ntm_edition>2026</ntm_edition>
-    <source_date>09/28/2000</source_date>
-    <ntm_date>04/16/2026</ntm_date>
-    <ntm_edition_last_correction>2026-22</ntm_edition_last_correction>
-    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_1515.zip</zipfile_location>
-    <zipfile_datetime>20260423_121212</zipfile_datetime>
-    <zipfile_datetime_iso8601>2026-04-23T12:12:12Z</zipfile_datetime_iso8601>
-    <zipfile_size>1309445</zipfile_size>
-    <target_filename>1515_2.zip</target_filename>
-  </chart>
-  <chart>
     <number>1542</number>
     <title>Terminais da Baía de Guanabara (1:15000)</title>
     <source_edition>1</source_edition>
@@ -5823,21 +5793,6 @@
     <zipfile_datetime_iso8601>2025-03-20T12:14:04Z</zipfile_datetime_iso8601>
     <zipfile_size>1313446</zipfile_size>
     <target_filename>720_0.zip</target_filename>
-  </chart>
-  <chart>
-    <number>806</number>
-    <title>Proximidades do Porto de Cabedelo (1:50000)</title>
-    <source_edition>1</source_edition>
-    <raster_edition>1</raster_edition>
-    <ntm_edition>2022</ntm_edition>
-    <source_date>06/22/2022</source_date>
-    <ntm_date>07/07/2022</ntm_date>
-    <ntm_edition_last_correction>2022-141</ntm_edition_last_correction>
-    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_806.zip</zipfile_location>
-    <zipfile_datetime>20241202_133957</zipfile_datetime>
-    <zipfile_datetime_iso8601>2024-12-02T13:39:57Z</zipfile_datetime_iso8601>
-    <zipfile_size>1296396</zipfile_size>
-    <target_filename>806.zip</target_filename>
   </chart>
   <chart>
     <number>810</number>

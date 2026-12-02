@@ -329,11 +329,12 @@ class DhnCatalog:
         self.transport = transport
         self.overrides = overrides or {}
 
-    def discover(self) -> Discovery:
+    def discover(self, excluded: set[str] | None = None) -> Discovery:
         raw_items, count = self._collect_index()
         records, failures = records_from_metadata(raw_items)
         assert_index_sane(count, records, failures)
         records, conflicts = _drop_duplicate_ids(records)
+        records, conflicts = _drop_excluded_records(records, conflicts, excluded or set())
         charts, unresolved, head_requests = self._resolve(records)
         unresolved.extend(conflicts)
         for title in failures:
@@ -550,6 +551,26 @@ def _content_length(value: str | None) -> int | None:
         return int(value)
     except ValueError:
         return None
+
+
+def _drop_excluded_records(
+    records: list[IndexRecord],
+    conflicts: list[Unresolved],
+    excluded: set[str],
+) -> tuple[list[IndexRecord], list[Unresolved]]:
+    """Skip numbers on the exclusion list before any ZIP is requested."""
+    if not excluded:
+        return records, conflicts
+    skipped = sorted(
+        {record.chart_id for record in records if record.chart_id in excluded}
+        | {item.chart_id for item in conflicts if item.chart_id in excluded}
+    )
+    for chart_id in skipped:
+        print(f"Carta {chart_id} ignorada no índice: está na lista de exclusão.", flush=True)
+    return (
+        [record for record in records if record.chart_id not in excluded],
+        [item for item in conflicts if item.chart_id not in excluded],
+    )
 
 
 def _drop_duplicate_ids(
