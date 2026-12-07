@@ -120,6 +120,36 @@
       "zip_name": "1003.zip",
       "zip_size": 852266
     },
+    "1011": {
+      "bsb_name": "Porto de Barra dos Coqueiros",
+      "bsb_number": "1011",
+      "change_date": null,
+      "chart_id": "1011",
+      "content_length": 1338238,
+      "etag": "\"6afc6465-146b7e\"",
+      "last_modified": "Tue, 17 Nov 2026 14:27:49 GMT",
+      "metadata_edition": null,
+      "name": "Porto de Barra dos Coqueiros",
+      "ntm_date": null,
+      "ntm_edition": null,
+      "number": "1011",
+      "official_title": "PORTO DE BARRA DOS COQUEIROS",
+      "page_url": null,
+      "raster_edition": 1,
+      "scale": 25000,
+      "sha256": "4532d877d4d18efbdce675d2d88bc181eaabaec3e669b7603133cf5a3abe6dab",
+      "source_date": "10/31/2026",
+      "source_edition": 1,
+      "source_url": "https://assets.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/raster/1011.zip",
+      "status": "published",
+      "target_filename": "1011.zip",
+      "title": "Porto de Barra dos Coqueiros (1:25000)",
+      "uuid": "paper-1011",
+      "zip_datetime": "2026-11-17T14:27:49Z",
+      "zip_filename": "BR_1011.zip",
+      "zip_name": "1011.zip",
+      "zip_size": 1338238
+    },
     "11": {
       "bsb_name": "PROXIMIDADES DO ARQUIPELAGO DE SAO PEDRO E SAO PAULO",
       "bsb_number": "11",
@@ -12481,6 +12511,6 @@
       "zip_size": 1225115
     }
   },
-  "updated_at": "2026-11-30T19:00:13Z",
+  "updated_at": "2026-12-07T18:59:03Z",
   "version": 1
 }

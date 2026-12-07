@@ -85,6 +85,19 @@
         "source_edition": 8
       }
     },
+    "1011": {
+      "1011.zip": {
+        "bsb_number": "1011",
+        "content_length": 1338238,
+        "etag": "\"6afc6465-146b7e\"",
+        "last_modified": "Tue, 17 Nov 2026 14:27:49 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "4532d877d4d18efbdce675d2d88bc181eaabaec3e669b7603133cf5a3abe6dab",
+        "source_date": "10/31/2026",
+        "source_edition": 1
+      }
+    },
     "11": {
       "11.zip": {
         "bsb_number": "11",
