@@ -42,21 +42,6 @@
     <target_filename>10.zip</target_filename>
   </chart>
   <chart>
-    <number>1001</number>
-    <title>Porto de Barra dos Coqueiros (1:25000)</title>
-    <source_edition>1</source_edition>
-    <raster_edition>1</raster_edition>
-    <ntm_edition>2024</ntm_edition>
-    <source_date>09/28/1996</source_date>
-    <ntm_date>05/08/2025</ntm_date>
-    <ntm_edition_last_correction>2024-43</ntm_edition_last_correction>
-    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_1001.zip</zipfile_location>
-    <zipfile_datetime>20250924_133410</zipfile_datetime>
-    <zipfile_datetime_iso8601>2025-09-24T13:34:10Z</zipfile_datetime_iso8601>
-    <zipfile_size>736472</zipfile_size>
-    <target_filename>1001_0.zip</target_filename>
-  </chart>
-  <chart>
     <number>1003</number>
     <title>Barra do Rio Sergipe (1:25000)</title>
     <source_edition>8</source_edition>

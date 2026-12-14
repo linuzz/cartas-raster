@@ -13,8 +13,8 @@ from cartas_raster.paper_catalogue import PaperCatalogue, PaperHint
 from cartas_raster.store import drop_excluded_charts, load_excluded
 
 ROOT = Path(__file__).resolve().parents[1]
-EXCLUDED_IDS = ("806", "1513", "1515")
-REPLACEMENTS = {"806": "820", "1513": "1542", "1515": "1545"}
+EXCLUDED_IDS = ("806", "1513", "1515", "1001")
+REPLACEMENTS = {"806": "820", "1513": "1542", "1515": "1545", "1001": "1011"}
 
 
 def _record(title, uuid):
@@ -195,7 +195,29 @@ def test_cleanup_allows_the_three_release_assets():
     assert removed == ["BR_1513.zip", "BR_1515.zip", "BR_806.zip"]
 
 
-def test_committed_exclusion_list_names_the_three_replacements():
+def test_cleanup_allows_the_replaced_1001_asset():
+    kept = {str(index): {"zip_filename": f"BR_{index}.zip"} for index in range(1, 417)}
+    release = [entry["zip_filename"] for entry in kept.values()] + ["BR_1001.zip"]
+    removed = assert_orphan_cleanup_allowed(
+        kept,
+        release,
+        previous_chart_count=417,
+        max_deletions=25,
+        max_deletion_ratio=0.10,
+        min_retain_ratio=0.90,
+    )
+    assert removed == ["BR_1001.zip"]
+    removed = assert_orphan_cleanup_allowed(
+        kept,
+        release,
+        max_deletions=25,
+        max_deletion_ratio=0.10,
+        min_retain_ratio=0.90,
+    )
+    assert removed == ["BR_1001.zip"]
+
+
+def test_committed_exclusion_list_names_the_replacements():
     excluded = load_excluded(ROOT)
     assert set(excluded) == set(EXCLUDED_IDS)
     for chart_id, replacement in REPLACEMENTS.items():
