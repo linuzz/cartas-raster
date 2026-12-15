@@ -48,30 +48,6 @@
         "source_edition": 2
       }
     },
-    "1001": {
-      "1001.zip": {
-        "bsb_number": "1001",
-        "content_length": 683815,
-        "etag": "\"674db90f-a6f27\"",
-        "last_modified": "Mon, 02 Dec 2024 13:41:35 GMT",
-        "ntm_date": "04/03/2024",
-        "ntm_edition": "2024-43",
-        "sha256": "efa7ca564691b82343c6fc879bf66f3acae386f6d6f1890b6a722ba67a09d7ec",
-        "source_date": "09/28/1996",
-        "source_edition": 1
-      },
-      "1001_0.zip": {
-        "bsb_number": "1001",
-        "content_length": 736472,
-        "etag": "\"68d3f352-b3cd8\"",
-        "last_modified": "Wed, 24 Sep 2025 13:34:10 GMT",
-        "ntm_date": "05/08/2025",
-        "ntm_edition": "2024-43",
-        "sha256": "62a7fc35db3192865db9505235961193b89e1cded7ac175cc1e384b92641dfc6",
-        "source_date": "09/28/1996",
-        "source_edition": 1
-      }
-    },
     "1003": {
       "1003.zip": {
         "bsb_number": "1003",

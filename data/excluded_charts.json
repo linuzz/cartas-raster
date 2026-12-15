@@ -1,5 +1,9 @@
 {
   "charts": {
+    "1001": {
+      "reason": "Substituída pela DHN pela carta 1011 (Porto de Barra dos Coqueiros).",
+      "replaced_by": "1011"
+    },
     "1513": {
       "reason": "Substituída pela DHN pela carta 1542 (Terminais da Baía de Guanabara).",
       "replaced_by": "1542"
