@@ -19,7 +19,9 @@ from cartas_raster.dhn import (
     PAPER_ONLY_MISSING,
     RASTER_BASE,
     extra_suffix_names,
+    known_zip_metadata,
     paper_only_records,
+    variant_scan_is_full,
     variant_stem,
 )
 from cartas_raster.edition import (
@@ -40,7 +42,7 @@ from cartas_raster.paper_catalogue import (
     edition_year,
     refresh_paper_catalogue,
 )
-from cartas_raster.errors import SourceLayoutError
+from cartas_raster.errors import SourceLayoutError, SourceUnavailableError
 from cartas_raster.github_io import GitHub, SubprocessRunner, commit_paths, push_head
 from cartas_raster.http_client import UrllibTransport
 from cartas_raster.models import PreparedChart, RemoteFile, Unresolved
@@ -68,6 +70,7 @@ from cartas_raster.store import (
     load_excluded,
     load_manifest,
     load_overrides,
+    load_raster_page,
     load_rejected,
     save_json,
 )
@@ -88,6 +91,12 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--max-review-prs", type=int, default=int(os.environ.get("MAX_REVIEW_PRS", "30")))
     run.add_argument("--dry-run", action="store_true")
     run.add_argument("--download-dir", type=Path)
+    run.add_argument(
+        "--variant-scan",
+        choices=("known", "full", "monthly"),
+        default=None,
+        help="known consulta os ZIPs já sabidos; full varre sufixos; monthly varre na primeira segunda do mês",
+    )
 
     publish = sub.add_parser("publish-merged", help="Publica a carta de um PR mesclado")
     publish.add_argument("--proposal", type=Path, required=True)
@@ -130,6 +139,9 @@ def main(argv: list[str] | None = None) -> int:
     except SourceLayoutError as exc:
         print(f"ERRO DE LAYOUT: {exc}", file=sys.stderr)
         return 2
+    except SourceUnavailableError as exc:
+        print(f"ERRO DE INDISPONIBILIDADE: {exc}", file=sys.stderr)
+        return 3
     except Exception:
         traceback.print_exc()
         return 1
@@ -143,7 +155,17 @@ def run_update(args) -> int:
     excluded = load_excluded(root)
     excluded_ids = set(excluded)
     removed_excluded = drop_excluded_charts(manifest, excluded)
-    catalog = DhnCatalog(UrllibTransport(), load_overrides(root))
+    variant_cache = load_variant_cache(root)
+    for chart_id in excluded_ids:
+        variant_cache.get("charts", {}).pop(chart_id, None)
+    scan_mode = args.variant_scan if args.variant_scan else os.environ.get("VARIANT_SCAN", "")
+    catalog = DhnCatalog(
+        UrllibTransport(),
+        load_overrides(root),
+        raster_page=load_raster_page(root),
+        known_files=known_zip_metadata(manifest, variant_cache),
+        full_scan=variant_scan_is_full(scan_mode),
+    )
     print("Lendo o índice de cartas raster da DHN…")
     discovery = catalog.discover(excluded_ids)
     print(
@@ -168,9 +190,6 @@ def run_update(args) -> int:
     _forget_excluded_discovery(discovery, excluded_ids)
     ordered = _prioritize_by_change_date(discovery.charts, manifest)
     download_dir = args.download_dir or (root / "run" / "downloads")
-    variant_cache = load_variant_cache(root)
-    for chart_id in excluded_ids:
-        variant_cache.get("charts", {}).pop(chart_id, None)
     nu_warnings: list[str] = []
     prepared, failures, retired = _select_editions(
         catalog.transport,

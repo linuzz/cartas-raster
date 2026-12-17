@@ -1,0 +1,457 @@
+"""Offline checks for the polite DHN client, the page snapshot and the workflow."""
+
+import random
+import ssl
+import time
+import urllib.error
+from datetime import date
+from pathlib import Path
+
+import pytest
+import urllib3
+
+from cartas_raster.cli import main
+from cartas_raster.dhn import (
+    PLAN_WITHOUT_ZIP,
+    DhnCatalog,
+    SourceLayoutError,
+    known_zip_metadata,
+    next_suffix_name,
+    polite_probe_names,
+    records_from_raster_page,
+    variant_scan_is_full,
+)
+from cartas_raster.errors import SourceUnavailableError
+from cartas_raster.http_client import (
+    FORBIDDEN_ATTEMPTS,
+    HeadResult,
+    UrllibTransport,
+    _RETRY_STATUS,
+)
+from cartas_raster.models import IndexRecord
+from cartas_raster.proposal import require_chart_id, require_zip_name
+from cartas_raster.raster_page import GEOTIFF_ONLY_REASON, chart_id_for_page, document_from_rows
+from cartas_raster.store import load_manifest, load_raster_page, load_variant_cache
+
+ROOT = Path(__file__).resolve().parents[1]
+LOWERCASE_ZIPS = {
+    "4026a.zip",
+    "4101b.zip",
+    "4102a.zip",
+    "4342a.zip",
+    "4342b.zip",
+    "4343a.zip",
+    "4343b.zip",
+    "4361a.zip",
+    "4361b.zip",
+    "4381b.zip",
+    "4382a.zip",
+    "4382b.zip",
+}
+ZIP = "https://assets.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/raster/1404.zip"
+
+
+def _record(chart_id: str, token: str | None = None) -> IndexRecord:
+    token = chart_id if token is None else token
+    return IndexRecord(chart_id, token, "Nome", None, None, f"Carta {chart_id}", "u", None, None, None, None)
+
+
+class _Response:
+    def __init__(self, status, headers, body, url):
+        self.status = status
+        self.headers = headers
+        self._body = body
+        self._url = url
+        self.reads = 0
+
+    def geturl(self):
+        return self._url
+
+    def read(self, _size=-1):
+        self.reads += 1
+        if self.reads > 1:
+            return b""
+        return self._body
+
+    def release_conn(self):
+        return None
+
+    def close(self):
+        return None
+
+
+class _Pool:
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.calls = []
+
+    def urlopen(self, method, url, **kwargs):
+        self.calls.append((method, url, kwargs))
+        if not self.responses:
+            return _Response(200, {"content-length": "1", "content-type": "application/zip"}, b"x", url)
+        status, headers, body = self.responses.pop(0)
+        return _Response(status, headers, body, url)
+
+
+def test_page_ids_reconcile_solimoes_and_keep_tiete_names():
+    assert chart_id_for_page("HS-B2", "RIO SOLIMÕES") == "4150-HS-B2"
+    assert chart_id_for_page("HS-D12", "RIO SOLIMÕES") == "4150-HS-D12"
+    assert chart_id_for_page("BA-1", "RIO TIETÊ") == "BA-1"
+    assert chart_id_for_page("4026A", "RIO AMAZONAS E FOZ") == "4026A"
+    assert require_chart_id("BA-1") == "BA-1"
+    assert require_chart_id("TI-NA") == "TI-NA"
+    assert require_chart_id("4150-HS-B1") == "4150-HS-B1"
+    assert require_zip_name("4026a.zip") == "4026a.zip"
+    assert require_zip_name("hs-b1.zip") == "hs-b1.zip"
+    assert require_zip_name("hsb2.zip") == "hsb2.zip"
+    assert require_zip_name("4011_.zip") == "4011_.zip"
+    with pytest.raises(Exception):
+        require_chart_id("../etc")
+
+
+def test_committed_raster_page_lists_every_bsb_chart_from_the_dhn_table():
+    page = load_raster_page(ROOT)
+    assert page is not None
+    charts = page["charts"]
+    assert len(charts) == 556
+    assert sum(1 for entry in charts.values() if entry["bsb"]) == 555
+    assert sum(1 for entry in charts.values() if entry["secao"] == "RIO TIETÊ") == 86
+    solimoes = [entry for entry in charts.values() if "SOLIM" in entry["secao"].upper()]
+    assert len(solimoes) == 39
+    hs = [chart_id for chart_id in charts if chart_id.startswith("4150-HS-")]
+    assert len(hs) == 33
+    assert charts["4150-HS-B1"]["arquivo_zip"] == "hs-b1.zip"
+    assert charts["4150-HS-B1"]["numero"] == "HS-B1"
+    assert charts["4150-HS-B2"]["arquivo_zip"] == "hsb2.zip"
+    assert charts["4150-HS-D12"]["arquivo_zip"] == "hsd12.zip"
+    assert charts["BA-1"]["arquivo_zip"] == "ba-1.zip"
+    assert charts["SJD-1"]["arquivo_zip"] == "sjd-1.zip"
+    assert charts["TI-NA"]["arquivo_zip"] == "ti-na.zip"
+    assert charts["4015"]["arquivo_zip"] == "4015.zip"
+    for number in ("3330", "3381", "3382", "3385", "3386", "3442", "4056"):
+        assert charts[number]["arquivo_zip"] == f"{number}.zip"
+        assert charts[number]["bsb"] is True
+    for zip_name in LOWERCASE_ZIPS:
+        match = [entry for entry in charts.values() if entry["arquivo_zip"] == zip_name]
+        assert len(match) == 1
+        assert match[0]["bsb"] is True
+    assert charts["25122"]["bsb"] is False
+    assert charts["25122"]["arquivo_zip"] == "25122geotiff.zip"
+    assert "GeoTIFF" in charts["25122"]["skip_reason"]
+    assert charts["221"]["arquivo_zip"] == "221_9.zip"
+    assert charts["1003"]["arquivo_zip"] == "1003_1.zip"
+    assert charts["4011"]["arquivo_zip"] == "4011_.zip"
+    assert charts["23600"]["arquivo_zip"] == "23600.zip"
+    assert not any(chart_id.endswith("PL") for chart_id in charts)
+    rebuilt = document_from_rows(
+        [
+            {
+                "secao": "RIO SOLIMÕES",
+                "numero": "HS-B1",
+                "titulo": "COARÍ",
+                "arquivo_zip": "hs-b1.zip",
+                "tamanho": "1 KB",
+                "data_arquivo": "11/11/2021",
+                "aviso": "2021-166",
+                "status": "disponível",
+                "geotiff": "Sim",
+            }
+        ]
+    )
+    assert rebuilt["charts"]["4150-HS-B1"]["data_arquivo"] == "2021-11-11"
+    assert rebuilt["charts"]["4150-HS-B1"]["arquivo_zip"] == "hs-b1.zip"
+
+
+def test_known_names_keep_the_validated_zip_and_only_one_next_suffix():
+    assert next_suffix_name(["221_9.zip", "221.zip"]) == "221_10.zip"
+    assert next_suffix_name(["4026a.zip"]) is None
+    assert next_suffix_name(["4011_.zip", "4011.zip"]) is None
+    assert polite_probe_names("110.zip", ["110_0.zip"]) == ["110.zip", "110_0.zip", "110_1.zip"]
+    assert "110_2.zip" not in polite_probe_names("110.zip", ["110_0.zip"])
+    assert polite_probe_names("4026a.zip", []) == ["4026a.zip"]
+    assert polite_probe_names("hsb2.zip", []) == ["hsb2.zip"]
+    assert polite_probe_names("221_9.zip", ["221.zip", "221_0.zip"]) == [
+        "221_9.zip",
+        "221.zip",
+        "221_0.zip",
+        "221_10.zip",
+    ]
+    assert "221_8.zip" not in polite_probe_names("221_9.zip", ["221.zip", "221_0.zip"])
+    page = load_raster_page(ROOT)
+    known = known_zip_metadata(load_manifest(ROOT), load_variant_cache(ROOT))
+    catalog = DhnCatalog(object(), raster_page=page, known_files=known)
+
+    class Transport:
+        def __init__(self):
+            self.names = []
+
+        def head(self, url, **_kwargs):
+            name = url.rsplit("/", 1)[-1]
+            self.names.append(name)
+            if name.endswith("geotiff.zip"):
+                return HeadResult(404, {}, url)
+            return HeadResult(
+                200,
+                {
+                    "content-type": "application/zip",
+                    "content-length": "10",
+                    "last-modified": "Mon, 02 Dec 2024 13:37:07 GMT",
+                    "etag": '"abc"',
+                },
+                url,
+            )
+
+    transport = Transport()
+    catalog.transport = transport
+    records = [
+        _record("52"),
+        _record("52PL", "52 PL"),
+        _record("4026A"),
+        _record("4150-HS-B2", "4150 (HS-B2)"),
+        _record("25122"),
+        _record("BA-1"),
+        _record("221"),
+        _record("4011"),
+        _record("1003"),
+        _record("23600"),
+        _record("110"),
+    ]
+    charts, unresolved, _heads = catalog._resolve(records)
+    names = transport.names
+    resolved = {group.record.chart_id for group in charts}
+    assert "BA-1" in resolved
+    assert "4026A" in resolved
+    assert "4150-HS-B2" in resolved
+    assert "25122" not in resolved
+    assert "52PL" not in resolved
+    assert "4026a.zip" in names and "4026A.zip" not in names
+    assert "hsb2.zip" in names and "4150-HS-B2.zip" not in names
+    assert "ba-1.zip" in names
+    assert "25122geotiff.zip" not in names
+    assert not any("PL" in name for name in names)
+    assert "221_9.zip" in names and "221_10.zip" in names and "221_8.zip" not in names
+    assert "4011_.zip" in names and "4011.zip" in names
+    assert "1003_1.zip" in names and "1003.zip" in names and "1003_2.zip" in names
+    assert "1003_3.zip" not in names
+    assert "23600.zip" in names and "23600_0.zip" in names and "23600_1.zip" in names
+    assert "23600_2.zip" not in names
+    assert "110.zip" in names and "110_0.zip" in names and "110_1.zip" in names
+    assert "110_2.zip" not in names
+    reasons = {item.chart_id: item.reason for item in unresolved}
+    assert reasons["25122"] == GEOTIFF_ONLY_REASON
+    assert reasons["52PL"].startswith("coberta pela carta 52")
+    assert PLAN_WITHOUT_ZIP.startswith("planta sem ZIP")
+    added = records_from_raster_page(page, {"4150-HS-B2", "4026A"})
+    added_ids = {record.chart_id for record in added}
+    assert "BA-1" in added_ids
+    assert "4015" in added_ids
+    assert "4150-HS-B2" not in added_ids
+    assert "25122" not in added_ids
+
+
+def test_full_scan_still_walks_suffixes_and_known_mode_does_not():
+    page = {
+        "charts": {
+            "1636": {"bsb": True, "arquivo_zip": "1636_1.zip", "titulo": "Carta"},
+        }
+    }
+
+    class Transport:
+        def __init__(self):
+            self.names = []
+
+        def head(self, url, **_kwargs):
+            name = url.rsplit("/", 1)[-1]
+            self.names.append(name)
+            present = {"1636.zip", "1636_0.zip", "1636_1.zip"}
+            if name not in present:
+                return HeadResult(404, {}, url)
+            return HeadResult(
+                200,
+                {"content-type": "application/zip", "content-length": "8", "etag": '"e"'},
+                url,
+            )
+
+    weekly = Transport()
+    DhnCatalog(weekly, raster_page=page)._resolve([_record("1636")])
+    assert weekly.names == ["1636_1.zip", "1636_2.zip"]
+
+    monthly = Transport()
+    DhnCatalog(monthly, raster_page=page, full_scan=True)._resolve([_record("1636")])
+    assert monthly.names[:4] == ["1636.zip", "1636_0.zip", "1636_1.zip", "1636_2.zip"]
+
+
+def test_304_reuses_saved_length_when_nginx_omits_content_length():
+    seen = {}
+
+    class Transport:
+        def head(self, url, **kwargs):
+            seen.update(kwargs)
+            return HeadResult(304, {"etag": '"abc"'}, url)
+
+    remote = DhnCatalog(Transport())._head_zip(
+        _record("1404"),
+        "1404.zip",
+        {
+            "etag": '"abc"',
+            "last_modified": "Mon, 02 Dec 2024 13:37:07 GMT",
+            "content_length": 764208,
+        },
+    )
+    assert remote is not None
+    assert remote.content_length == 764208
+    assert remote.etag == '"abc"'
+    assert remote.last_modified == "Mon, 02 Dec 2024 13:37:07 GMT"
+    assert "content-length" not in seen
+    assert seen["etag"] == '"abc"'
+    assert seen["last_modified"].startswith("Mon, 02 Dec 2024")
+
+
+def test_variant_scan_flag_and_first_monday():
+    assert variant_scan_is_full("") is False
+    assert variant_scan_is_full("known") is False
+    assert variant_scan_is_full("full") is True
+    assert variant_scan_is_full("monthly", date(2026, 12, 7)) is True
+    assert variant_scan_is_full("monthly", date(2026, 12, 14)) is False
+    assert variant_scan_is_full("monthly", date(2026, 12, 8)) is False
+    with pytest.raises(SourceLayoutError):
+        variant_scan_is_full("semanal")
+
+
+def test_health_check_aborts_before_the_scan_and_is_distinct_from_layout():
+    assert not issubclass(SourceUnavailableError, SourceLayoutError)
+
+    class Down:
+        def health_check(self, url):
+            return type("H", (), {"status": 503})()
+
+    with pytest.raises(SourceUnavailableError, match="health-check"):
+        DhnCatalog(Down())._health_check()
+
+    class Offline:
+        def head(self, url, retries=1):
+            raise urllib.error.URLError("timed out")
+
+    with pytest.raises(SourceUnavailableError, match="não respondeu"):
+        DhnCatalog(Offline())._health_check()
+
+
+def test_circuit_breaker_jitter_403_and_keepalive(monkeypatch):
+    sleeps = []
+    monkeypatch.setattr(time, "sleep", lambda seconds: sleeps.append(seconds))
+    monkeypatch.setattr(random, "uniform", lambda low, high: low)
+
+    broken = _Pool([(503, {}, b"")] * 6)
+    transport = UrllibTransport(min_interval=0, retries=1, circuit_threshold=5)
+    transport._pool = broken
+    for _ in range(4):
+        assert transport.head(ZIP).status == 503
+    with pytest.raises(SourceUnavailableError, match="5 vezes"):
+        transport.head(ZIP)
+    assert len(broken.calls) == 5
+    assert 403 not in _RETRY_STATUS
+    assert FORBIDDEN_ATTEMPTS == 1
+
+    forbidden = _Pool([(403, {}, b"")] * 3)
+    polite = UrllibTransport(min_interval=0, retries=4, circuit_threshold=10)
+    polite._pool = forbidden
+    assert polite.head(ZIP).status == 403
+    assert len(forbidden.calls) == 1
+
+    slowed = _Pool([(429, {"retry-after": "0"}, b"")])
+    adaptive = UrllibTransport(min_interval=0, retries=1, circuit_threshold=10)
+    adaptive._pool = slowed
+    assert adaptive.head(ZIP).status == 429
+    assert adaptive._slowdown >= 1
+
+    monkeypatch.setattr(random, "uniform", lambda low, high: high)
+    paced = UrllibTransport(min_interval=1.2, max_interval=2.0, retries=1, circuit_threshold=10)
+    paced._pool = _Pool([])
+    paced.head(ZIP)
+    paced.head(ZIP)
+    assert sleeps
+    assert sleeps[-1] == pytest.approx(2.0, abs=0.05)
+    headers = paced._pool.calls[-1][2]["headers"]
+    assert headers["User-Agent"].startswith("cartas-raster/")
+    timeout = paced._pool.calls[-1][2]["timeout"]
+    assert isinstance(timeout, urllib3.Timeout)
+    assert timeout.connect_timeout == paced.connect_timeout
+    assert timeout.read_timeout == paced.timeout
+    assert paced._pool.calls[-1][2]["redirect"] is False
+    assert paced._pool.calls[-1][2]["preload_content"] is False
+
+    conditional = UrllibTransport(min_interval=0, retries=1)
+    conditional._pool = _Pool([(304, {}, b"")])
+    result = conditional.head(ZIP, etag='"abc"', last_modified="Mon, 02 Dec 2024 13:37:07 GMT")
+    assert result.status == 304
+    sent = conditional._pool.calls[0][2]["headers"]
+    assert sent["If-None-Match"] == '"abc"'
+    assert sent["If-Modified-Since"] == "Mon, 02 Dec 2024 13:37:07 GMT"
+    assert isinstance(transport._ssl, ssl.SSLContext)
+
+
+def test_redirect_to_another_host_is_not_followed(monkeypatch):
+    monkeypatch.setattr(time, "sleep", lambda _seconds: None)
+
+    class Pool:
+        def __init__(self):
+            self.urls = []
+
+        def urlopen(self, method, url, **_kwargs):
+            self.urls.append(url)
+            if "evil" in url:
+                raise AssertionError(url)
+            if len(self.urls) == 1:
+                return _Response(302, {"location": "https://evil.example/x.zip"}, b"oi", url)
+            return _Response(200, {"content-length": "1"}, b"x", url)
+
+    pool = Pool()
+    transport = UrllibTransport(min_interval=0, retries=1)
+    transport._pool = pool
+    with pytest.raises(Exception):
+        transport.head("https://assets.marinha.mil.br/chm/a.zip")
+    assert pool.urls == ["https://assets.marinha.mil.br/chm/a.zip"]
+
+    class Good:
+        def __init__(self):
+            self.urls = []
+
+        def urlopen(self, method, url, **_kwargs):
+            self.urls.append(url)
+            if len(self.urls) == 1:
+                return _Response(
+                    302,
+                    {"location": "https://idem.marinha.mil.br/geonetwork/srv"},
+                    b"",
+                    url,
+                )
+            return _Response(204, {}, b"", url)
+
+    good = Good()
+    transport._pool = good
+    assert transport.head("https://assets.marinha.mil.br/chm/a.zip").status == 204
+    assert good.urls[1] == "https://idem.marinha.mil.br/geonetwork/srv"
+
+
+def test_unavailable_run_exits_3(monkeypatch, tmp_path, capsys):
+    class Boom:
+        def __init__(self, *_args, **_kwargs):
+            return None
+
+        def discover(self, *_args, **_kwargs):
+            raise SourceUnavailableError("servidor fora")
+
+    monkeypatch.setattr("cartas_raster.cli.DhnCatalog", Boom)
+    code = main(["run", "--mode", "review", "--root", str(tmp_path), "--dry-run"])
+    assert code == 3
+    assert "INDISPONIBILIDADE" in capsys.readouterr().err
+
+
+def test_update_workflow_does_not_publish_when_the_update_fails():
+    text = (ROOT / ".github" / "workflows" / "update.yml").read_text(encoding="utf-8")
+    assert 'cron: "0 6 * * 1"' in text
+    assert '[ "$code" -eq 0 ] && [ "$RUN_MODE" = "auto" ]' in text
+    assert "if: always()" not in text
+    assert "steps.outcome.outcome == 'success'" in text
+    assert "needs.update.result == 'success' && needs.update.outputs.pages == 'true'" in text
+    assert "data/last_checked.txt" in text

@@ -181,15 +181,25 @@ def test_read_bounded_aborts_without_draining_the_rest():
 
 
 def test_transport_rejects_other_hosts_and_oversized_bodies_without_reading(monkeypatch):
+    import ssl
+
+    import urllib3
+
     opened: list[str] = []
 
-    class Opener:
-        def open(self, request, timeout=None):
-            opened.append(request.full_url)
+    class Pool:
+        def urlopen(self, method, url, **_kwargs):
+            opened.append(url)
             raise AssertionError("não deveria conectar")
 
     transport = UrllibTransport(min_interval=0, retries=1, max_bytes=8)
-    transport._opener = Opener()
+    assert isinstance(transport._pool, urllib3.PoolManager)
+    assert transport._pool.connection_pool_kw["ssl_context"] is transport._ssl
+    assert transport._ssl.verify_mode == ssl.CERT_REQUIRED
+    assert transport._ssl.check_hostname is True
+    first_pool = transport._pool
+    assert UrllibTransport(min_interval=0, retries=1)._pool is not first_pool
+    transport._pool = Pool()
     with pytest.raises(RejectedUrl):
         transport.get("https://example.com/arquivo.zip")
     with pytest.raises(RejectedUrl):
@@ -207,22 +217,23 @@ def test_transport_rejects_other_hosts_and_oversized_bodies_without_reading(monk
         def geturl(self):
             return "https://evil.example/redirecionado.zip"
 
+        def release_conn(self):
+            return None
+
+        def close(self):
+            return None
+
         status = 200
         headers = {}
-
-        def __enter__(self):
-            return self
-
-        def __exit__(self, *_args):
-            return False
 
     body = Body()
 
     class Final:
-        def open(self, request, timeout=None):
+        def urlopen(self, method, url, **_kwargs):
+            opened.append(url)
             return body
 
-    transport._opener = Final()
+    transport._pool = Final()
     with pytest.raises(RejectedUrl):
         transport.get("https://assets.marinha.mil.br/chm/a.zip")
     assert body.reads == 0
@@ -240,22 +251,22 @@ def test_transport_rejects_other_hosts_and_oversized_bodies_without_reading(monk
         def geturl(self):
             return "https://assets.marinha.mil.br/chm/a.zip"
 
+        def release_conn(self):
+            return None
+
+        def close(self):
+            return None
+
         status = 200
         headers = {"content-length": "100"}
 
-        def __enter__(self):
-            return self
-
-        def __exit__(self, *_args):
-            return False
-
     huge = Huge()
 
-    class HugeOpener:
-        def open(self, request, timeout=None):
+    class HugePool:
+        def urlopen(self, method, url, **_kwargs):
             return huge
 
-    transport._opener = HugeOpener()
+    transport._pool = HugePool()
     with pytest.raises(DownloadTooLarge):
         transport.get("https://idem.marinha.mil.br/geonetwork/srv")
     assert huge.reads == 0

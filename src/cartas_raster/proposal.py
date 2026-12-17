@@ -11,14 +11,20 @@ from cartas_raster.bsb import NotAChartZip, inspect_zip
 from cartas_raster.dhn import RASTER_BASE
 from cartas_raster.pipeline import ChartPackageError
 
-_CHART_ID = re.compile(r"^(?:[0-9]{1,8}[A-Z]{0,8}|[0-9]{1,8}-[A-Z0-9]+(?:-[A-Z0-9]+)*)$")
+# Numeric sheets (3332, 4026A, 52PL), GeoNetwork compounds (4150-HS-C6)
+# and page ids that start with letters (BA-1, TI-NA, SJD-1).
+_CHART_ID = re.compile(
+    r"^(?:[0-9]{1,8}[A-Z]{0,8}"
+    r"|[0-9]{1,8}-[A-Z0-9]+(?:-[A-Z0-9]+)*"
+    r"|[A-Z]{1,8}(?:-[A-Z0-9]{1,8})+)$"
+)
 _ZIP_NAME = re.compile(r"^[A-Za-z0-9._-]+\.zip$")
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 _RASTER = urlsplit(RASTER_BASE)
 
 
 def require_chart_id(chart_id: str) -> str:
-    """Ids produced by ``chart_id_from_token``: ``52``, ``4023A``, ``52PL``, ``12-AB``."""
+    """Ids from the index or the DHN page: ``52``, ``4023A``, ``52PL``, ``4150-HS-C6``, ``BA-1``."""
     if not _CHART_ID.fullmatch(chart_id):
         raise ChartPackageError(f"chart_id inválido: {chart_id!r}")
     return chart_id

@@ -38,9 +38,12 @@ def test_ntm_year_is_compared_before_the_notice_number():
     assert not is_newer(older, newer)
 
 
-def test_http_403_and_503_are_retried_and_not_stored_as_missing():
-    assert 403 in _RETRY_STATUS
+def test_http_403_is_not_retried_like_a_5xx_and_503_is_not_stored_as_missing():
+    from cartas_raster.http_client import FORBIDDEN_ATTEMPTS
+
+    assert 403 not in _RETRY_STATUS
     assert 503 in _RETRY_STATUS
+    assert FORBIDDEN_ATTEMPTS == 1
     assert retry_wait({"retry-after": "2"}, 30) == 2
     assert retry_wait({"retry-after": "9999"}, 1) == 60
     assert asset_sha256("sha256:ab" * 1) is None
