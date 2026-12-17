@@ -6,6 +6,7 @@ import time
 import urllib.error
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pytest
 import urllib3
@@ -14,7 +15,9 @@ from cartas_raster.cli import main
 from cartas_raster.dhn import (
     PLAN_WITHOUT_ZIP,
     DhnCatalog,
+    RASTER_BASE,
     SourceLayoutError,
+    health_probe_url,
     known_zip_metadata,
     next_suffix_name,
     polite_probe_names,
@@ -23,6 +26,7 @@ from cartas_raster.dhn import (
 )
 from cartas_raster.errors import SourceUnavailableError
 from cartas_raster.http_client import (
+    ALLOWED_HOSTS,
     FORBIDDEN_ATTEMPTS,
     HeadResult,
     UrllibTransport,
@@ -318,22 +322,160 @@ def test_variant_scan_flag_and_first_monday():
         variant_scan_is_full("semanal")
 
 
+def test_health_probe_uses_a_zip_from_the_page_the_manifest_or_1011():
+    """The directory URL redirects off the allowlist. The probe must be a real ZIP."""
+    assert "www.marinha.mil.br" not in ALLOWED_HOSTS
+    assert ALLOWED_HOSTS == frozenset({"assets.marinha.mil.br", "idem.marinha.mil.br"})
+
+    fallback = health_probe_url(None, None)
+    assert fallback == RASTER_BASE + "1011.zip"
+    assert not fallback.endswith("/")
+    assert health_probe_url({"charts": {}}, {}) == fallback
+    assert health_probe_url(
+        {"charts": {"1": {"arquivo_zip": "https://evil.example/a.zip", "bsb": True}}},
+        None,
+    ) == fallback
+    assert health_probe_url(
+        {"charts": {"1": {"arquivo_zip": "../1011.zip", "bsb": True}}},
+        None,
+    ) == fallback
+
+    page = {"charts": {"1404": {"arquivo_zip": "1404.zip", "bsb": True}}}
+    known = {"3332": {"3332_0.zip": {"content_length": 10}}}
+    assert health_probe_url(page, known) == RASTER_BASE + "1404.zip"
+    assert health_probe_url(None, known) == RASTER_BASE + "3332_0.zip"
+    mixed = {
+        "charts": {
+            "25122": {"arquivo_zip": "25122geotiff.zip", "bsb": False},
+            "1011": {"arquivo_zip": "1011.zip", "bsb": True},
+        }
+    }
+    assert health_probe_url(mixed, known) == RASTER_BASE + "1011.zip"
+    geotiff_only = {"charts": {"25122": {"arquivo_zip": "25122geotiff.zip", "bsb": False}}}
+    assert health_probe_url(geotiff_only, None) == RASTER_BASE + "25122geotiff.zip"
+
+    committed = load_raster_page(ROOT)
+    assert committed is not None
+    probed = health_probe_url(committed, None)
+    probed_name = probed.rsplit("/", 1)[-1]
+    assert probed.startswith(RASTER_BASE) and probed.endswith(".zip")
+    match = [
+        entry
+        for entry in committed["charts"].values()
+        if entry.get("arquivo_zip") == probed_name and entry.get("bsb") is not False
+    ]
+    assert match
+    manifest_names = known_zip_metadata(load_manifest(ROOT), None)
+    from_manifest = health_probe_url(None, manifest_names)
+    manifest_zip = from_manifest.rsplit("/", 1)[-1]
+    assert any(manifest_zip in names for names in manifest_names.values())
+
+
 def test_health_check_aborts_before_the_scan_and_is_distinct_from_layout():
     assert not issubclass(SourceUnavailableError, SourceLayoutError)
+    seen = []
 
     class Down:
         def health_check(self, url):
+            seen.append(url)
             return type("H", (), {"status": 503})()
 
     with pytest.raises(SourceUnavailableError, match="health-check"):
         DhnCatalog(Down())._health_check()
+    assert seen == [RASTER_BASE + "1011.zip"]
 
     class Offline:
         def head(self, url, retries=1):
+            seen.append(url)
             raise urllib.error.URLError("timed out")
 
     with pytest.raises(SourceUnavailableError, match="não respondeu"):
         DhnCatalog(Offline())._health_check()
+    assert seen[-1].endswith("/1011.zip")
+
+
+@pytest.mark.parametrize("status", [200, 304, 404])
+def test_health_check_accepts_200_304_and_404_from_assets(status):
+    seen = []
+
+    class Transport:
+        def head(self, url, retries=1):
+            seen.append((url, retries))
+            return HeadResult(status, {}, url)
+
+    page = {"charts": {"1404": {"arquivo_zip": "1404.zip", "bsb": True}}}
+    DhnCatalog(Transport(), raster_page=page)._health_check()
+    assert seen == [(RASTER_BASE + "1404.zip", 1)]
+
+
+@pytest.mark.parametrize("status", [403, 408, 429, 500, 502, 503, 504])
+def test_health_check_rejects_403_429_and_5xx(status):
+    class Transport:
+        def health_check(self, url):
+            assert url.endswith(".zip") and not url.endswith("/")
+            return HeadResult(status, {}, url)
+
+    with pytest.raises(SourceUnavailableError, match="health-check"):
+        DhnCatalog(Transport())._health_check()
+
+
+@pytest.mark.parametrize(
+    "exc",
+    [
+        urllib.error.URLError("timed out"),
+        TimeoutError("timed out"),
+        OSError("connection refused"),
+    ],
+)
+def test_health_check_rejects_network_errors_and_timeouts(exc):
+    class Transport:
+        def head(self, url, retries=1):
+            raise exc
+
+    with pytest.raises(SourceUnavailableError, match="não respondeu"):
+        DhnCatalog(Transport())._health_check()
+
+
+def test_health_check_rejects_a_reply_that_left_assets():
+    class Transport:
+        def health_check(self, url):
+            return HeadResult(
+                200,
+                {},
+                "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/raster/1011.zip",
+            )
+
+    with pytest.raises(SourceUnavailableError, match="assets.marinha.mil.br"):
+        DhnCatalog(Transport())._health_check()
+
+    class Idem:
+        def health_check(self, url):
+            return HeadResult(404, {}, "https://idem.marinha.mil.br/geonetwork/srv")
+
+    with pytest.raises(SourceUnavailableError, match="assets.marinha.mil.br"):
+        DhnCatalog(Idem())._health_check()
+
+
+def test_health_check_refused_redirect_stays_on_the_allowlist(monkeypatch):
+    """The directory bug: a 302 to www.marinha.mil.br must still abort, and the probe is a ZIP."""
+    monkeypatch.setattr(time, "sleep", lambda _seconds: None)
+    pool = _Pool(
+        [
+            (
+                302,
+                {"location": "https://www.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/raster/1404.zip"},
+                b"",
+            )
+        ]
+    )
+    transport = UrllibTransport(min_interval=0, retries=1)
+    transport._pool = pool
+    page = {"charts": {"1404": {"arquivo_zip": "1404.zip", "bsb": True}}}
+    with pytest.raises(SourceUnavailableError, match="URL recusada"):
+        DhnCatalog(transport, raster_page=page)._health_check()
+    assert [call[0] for call in pool.calls] == ["HEAD"]
+    assert [call[1] for call in pool.calls] == [RASTER_BASE + "1404.zip"]
+    assert [urlsplit(call[1]).hostname for call in pool.calls] == ["assets.marinha.mil.br"]
 
 
 def test_circuit_breaker_jitter_403_and_keepalive(monkeypatch):

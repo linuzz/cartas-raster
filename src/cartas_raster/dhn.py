@@ -27,6 +27,7 @@ import urllib.error
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from typing import Protocol
+from urllib.parse import urlsplit
 
 from cartas_raster.errors import SourceLayoutError, SourceUnavailableError
 from cartas_raster.models import IndexRecord, RemoteFile, Unresolved
@@ -66,7 +67,12 @@ class TransientSource(Exception):
 
 
 TRANSIENT_HTTP = {403, 429, 500, 502, 503, 504}
-UNHEALTHY_HTTP = {408, 429, 500, 502, 503, 504}
+# A probe ZIP that answers 200, 304 or 404 on assets.marinha.mil.br is enough
+# to show the host accepts connections. 404 stays healthy so a future renumbering
+# of that one chart does not abort the run. 403, 429 and 5xx do not.
+HEALTHY_HTTP = {200, 304, 404}
+FALLBACK_HEALTH_ZIP = "1011.zip"
+_HEALTH_ZIP_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*\.zip$")
 PAPER_ONLY_MISSING = "no catálogo em papel, sem ZIP raster"
 PLAN_WITHOUT_ZIP = "planta sem ZIP próprio na página da DHN; não consultada"
 _PAPER_ID = re.compile(r"^\d{1,6}[A-Z]{0,6}$")
@@ -497,6 +503,73 @@ def assert_resolution_sane(resolved: int, attempted: int) -> None:
         )
 
 
+def _plain_zip_name(value: object) -> str | None:
+    """A single path segment ending in ``.zip``. Rejects URLs, ``..`` and directories."""
+    if not isinstance(value, str):
+        return None
+    name = value.strip()
+    if not name or ".." in name or not _HEALTH_ZIP_NAME.fullmatch(name):
+        return None
+    return name
+
+
+def _zip_from_raster_page(page: dict | None) -> str | None:
+    charts = page.get("charts") if isinstance(page, dict) else None
+    if not isinstance(charts, dict):
+        return None
+    bsb_name = None
+    any_name = None
+    for chart_id in sorted(charts, key=str):
+        entry = charts[chart_id]
+        if not isinstance(entry, dict):
+            continue
+        name = _plain_zip_name(entry.get("arquivo_zip"))
+        if name is None:
+            continue
+        if any_name is None:
+            any_name = name
+        if entry.get("bsb") is not False:
+            bsb_name = name
+            break
+    return bsb_name or any_name
+
+
+def _zip_from_known_files(known: dict | None) -> str | None:
+    """First ZIP name already recorded in the manifest or the variant cache."""
+    if not isinstance(known, dict):
+        return None
+    for chart_id in sorted(known, key=str):
+        entry = known[chart_id]
+        if not isinstance(entry, dict):
+            continue
+        for name in sorted(entry, key=str):
+            plain = _plain_zip_name(name)
+            if plain:
+                return plain
+    return None
+
+
+def health_probe_url(raster_page: dict | None = None, known_files: dict | None = None) -> str:
+    """One real ZIP on ``assets.marinha.mil.br``, never the ``/files/raster/`` directory.
+
+    The directory URL redirects to ``www.marinha.mil.br``, which the host allowlist
+    refuses. A file from ``data/raster_page.json`` is preferred, then a name already
+    in the manifest or variant cache. ``1011.zip`` is only the last resort.
+    """
+    name = (
+        _zip_from_raster_page(raster_page)
+        or _zip_from_known_files(known_files)
+        or FALLBACK_HEALTH_ZIP
+    )
+    return RASTER_BASE + name
+
+
+def _https_assets_host(url: str) -> bool:
+    parts = urlsplit(url)
+    host = (parts.hostname or "").lower()
+    return parts.scheme == "https" and host == "assets.marinha.mil.br"
+
+
 class DhnCatalog:
     def __init__(
         self,
@@ -656,8 +729,14 @@ class DhnCatalog:
         return charts, _plans_covered_by_parent(charts, unresolved), head_requests
 
     def _health_check(self) -> None:
-        """One HEAD before the scan. Connection errors and 429/5xx abort the run."""
-        url = RASTER_BASE
+        """HEAD one real ZIP before the scan.
+
+        HTTP 200, 304 or 404 from ``assets.marinha.mil.br`` itself means the host
+        is accepting connections. Connection errors, timeouts, 403, 429, 5xx and
+        a redirect the allowlist refuses abort the run. The raster directory is
+        not requested: that URL redirects off the allowlisted host.
+        """
+        url = health_probe_url(self.raster_page, self.known_files)
         checker = getattr(self.transport, "health_check", None)
         try:
             if checker is not None:
@@ -671,12 +750,18 @@ class DhnCatalog:
                 f"A DHN não respondeu ao health-check ({url}): {exc}. Nada foi publicado."
             ) from exc
         status = int(getattr(result, "status", 0) or 0)
-        if status in UNHEALTHY_HTTP:
+        final = str(getattr(result, "url", "") or "").strip() or url
+        if not _https_assets_host(final):
+            raise SourceUnavailableError(
+                f"A DHN não respondeu ao health-check ({url}) em assets.marinha.mil.br "
+                f"(resposta em {final}). Nada foi publicado."
+            )
+        if status not in HEALTHY_HTTP:
             raise SourceUnavailableError(
                 f"A DHN respondeu HTTP {status} no health-check. "
                 "A varredura não começou. Nada foi publicado."
             )
-        print(f"Health-check da DHN: HTTP {status}.", flush=True)
+        print(f"Health-check da DHN: HTTP {status} em {url}.", flush=True)
 
     def _page_entry(self, chart_id: str) -> dict | None:
         charts = (self.raster_page or {}).get("charts") or {}
