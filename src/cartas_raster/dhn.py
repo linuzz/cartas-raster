@@ -10,9 +10,12 @@ Two official surfaces, verified against the live site:
 - The file itself is a ZIP of BSB/KAP named
   ``https://assets.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/raster/<arquivo>.zip``.
   A new edition is often uploaded as ``<n>_0.zip``, ``<n>_1.zip``, ... while
-  the previous ``<n>.zip`` stays online. Every generation is listed with HEAD;
-  the newest BSB edition is chosen later. HTML pages on ``www.marinha.mil.br``
-  are not fetched. ``data/source_overrides.json`` can add one extra file name.
+  the previous ``<n>.zip`` stays online. The weekly run HEADs the exact name in
+  ``data/raster_page.json`` and names already validated in the manifest or
+  variant cache, plus at most the next suffix. A full scan (flag or the first
+  Monday of the month) still walks the suffix sequence. The newest BSB edition
+  is chosen later. HTML pages on ``www.marinha.mil.br`` are not fetched.
+  ``data/source_overrides.json`` can add one extra file name.
 """
 
 from __future__ import annotations
@@ -22,11 +25,13 @@ import os
 import re
 import urllib.error
 from dataclasses import dataclass
+from datetime import date, datetime, timezone
 from typing import Protocol
 
-from cartas_raster.errors import SourceLayoutError
+from cartas_raster.errors import SourceLayoutError, SourceUnavailableError
 from cartas_raster.models import IndexRecord, RemoteFile, Unresolved
 from cartas_raster.paper_catalogue import catalogue_links, newest_catalogue_url
+from cartas_raster.raster_page import GEOTIFF_ONLY_REASON
 
 SEARCH_URL = (
     "https://idem.marinha.mil.br/geonetwork/srv/por/q"
@@ -61,8 +66,11 @@ class TransientSource(Exception):
 
 
 TRANSIENT_HTTP = {403, 429, 500, 502, 503, 504}
+UNHEALTHY_HTTP = {408, 429, 500, 502, 503, 504}
 PAPER_ONLY_MISSING = "no catálogo em papel, sem ZIP raster"
+PLAN_WITHOUT_ZIP = "planta sem ZIP próprio na página da DHN; não consultada"
 _PAPER_ID = re.compile(r"^\d{1,6}[A-Z]{0,6}$")
+_ZIP_SUFFIX = re.compile(r"^(?P<base>.+)_(\d+)\.zip$")
 
 
 @dataclass
@@ -132,6 +140,171 @@ def zip_candidates(token: str) -> list[str]:
     """The two names that are always checked: ``<stem>.zip`` and ``<stem>_0.zip``."""
     stem = variant_stem(token)
     return [f"{stem}.zip", f"{stem}_0.zip"]
+
+
+class _NotBsb(Exception):
+    """The chart is on the page but is not a BSB/KAP zip, or it is a plan inset."""
+
+    def __init__(self, reason: str):
+        super().__init__(reason)
+        self.reason = reason
+
+
+def next_suffix_name(names: list[str]) -> str | None:
+    """``<base>_<k+1>.zip`` for the highest numeric suffix already known.
+
+    ``4011_.zip`` and ``4026a.zip`` have no numeric suffix, so they do not
+    invent a ``_0``. The base keeps the case of the file that carried ``_k``.
+    """
+    best_base = None
+    best_n = -1
+    for name in names:
+        if not name:
+            continue
+        match = _ZIP_SUFFIX.fullmatch(name)
+        if not match:
+            continue
+        number = int(match.group(2))
+        if number > best_n:
+            best_n = number
+            best_base = match.group("base")
+    if best_base is None:
+        return None
+    return f"{best_base}_{best_n + 1}.zip"
+
+
+def polite_probe_names(
+    page_zip: str | None,
+    known_zip_names: list[str],
+    override: str | None = None,
+) -> list[str]:
+    """Exact names to HEAD, plus at most the next numeric suffix.
+
+    The page name is kept verbatim (``4026a.zip``, ``hsb2.zip``, ``4011_.zip``).
+    Validated manifest and cache names are included too, so an old chart whose
+    page still says ``110.zip`` while the server file is ``110_0.zip`` is not
+    dropped. The synthetic ``_0`` of an unknown chart is not added here.
+    """
+    extra = None
+    if override:
+        extra = override if str(override).endswith(".zip") else f"{override}.zip"
+    base = _unique([page_zip or "", extra or "", *known_zip_names])
+    if not base:
+        return []
+    nxt = next_suffix_name(base)
+    if nxt and nxt not in base:
+        base.append(nxt)
+    return base
+
+
+def stem_pair(token: str) -> list[str]:
+    """``<stem>.zip`` and ``<stem>_0.zip`` for a chart with no known file name."""
+    try:
+        stem = variant_stem(token)
+    except ValueError:
+        return []
+    return [f"{stem}.zip", f"{stem}_0.zip"]
+
+
+def known_zip_metadata(manifest: dict | None, variant_cache: dict | None) -> dict[str, dict[str, dict]]:
+    """Zip names already checked, with the validators needed for a conditional HEAD."""
+    found: dict[str, dict[str, dict]] = {}
+    charts = (variant_cache or {}).get("charts") or {}
+    if isinstance(charts, dict):
+        for chart_id, entry in charts.items():
+            if not isinstance(entry, dict):
+                continue
+            for zip_name, meta in entry.items():
+                if not str(zip_name).endswith(".zip") or not isinstance(meta, dict):
+                    continue
+                found.setdefault(str(chart_id), {})[str(zip_name)] = {
+                    "etag": meta.get("etag"),
+                    "last_modified": meta.get("last_modified"),
+                    "content_length": meta.get("content_length"),
+                }
+    manifest_charts = (manifest or {}).get("charts") or {}
+    if isinstance(manifest_charts, dict):
+        for chart_id, entry in manifest_charts.items():
+            if not isinstance(entry, dict):
+                continue
+            name = entry.get("zip_name") or entry.get("target_filename")
+            if not name or not str(name).endswith(".zip"):
+                continue
+            slot = found.setdefault(str(chart_id), {}).setdefault(str(name), {})
+            for key in ("etag", "last_modified", "content_length"):
+                if not slot.get(key) and entry.get(key):
+                    slot[key] = entry.get(key)
+    return found
+
+
+def variant_scan_is_full(mode: str | None, today: date | None = None) -> bool:
+    """``full`` always walks suffixes. ``monthly`` does it on the first Monday.
+
+    The default (empty or ``known``) only HEADs names already on the page, in
+    the manifest or in the variant cache, plus one next suffix.
+    """
+    text = (mode or "").strip().lower()
+    if text in {"", "known"}:
+        return False
+    if text in {"full", "true", "1", "yes"}:
+        return True
+    if text == "monthly":
+        current = today or datetime.now(timezone.utc).date()
+        return current.weekday() == 0 and current.day <= 7
+    raise SourceLayoutError(
+        f"VARIANT_SCAN inválido: {mode}. Use known, full ou monthly. Nada foi publicado."
+    )
+
+
+def records_from_raster_page(page: dict, existing: set[str]) -> list[IndexRecord]:
+    """BSB rows of the DHN page that the GeoNetwork index did not list."""
+    charts = page.get("charts") or {}
+    if not isinstance(charts, dict):
+        return []
+    records: list[IndexRecord] = []
+    for chart_id in sorted(charts):
+        entry = charts[chart_id]
+        if not isinstance(entry, dict) or chart_id in existing or entry.get("bsb") is False:
+            continue
+        if not entry.get("arquivo_zip"):
+            continue
+        title = str(entry.get("titulo") or f"Carta {chart_id}")
+        records.append(
+            IndexRecord(
+                chart_id=str(chart_id),
+                token=str(entry.get("numero") or chart_id),
+                name=title,
+                scale=None,
+                scale_label=None,
+                title=title,
+                uuid=f"page-{chart_id}",
+                status="page",
+                revision_date=entry.get("data_arquivo"),
+                change_date=None,
+                page_url=None,
+            )
+        )
+    return records
+
+
+def _saved_validators(saved: dict | None) -> dict | None:
+    """Metadata complete enough to send a conditional HEAD and to honour a 304."""
+    if not isinstance(saved, dict):
+        return None
+    length = saved.get("content_length")
+    if isinstance(length, str) and length.isdigit():
+        length = int(length)
+    if not isinstance(length, int) or length <= 0:
+        return None
+    if length >= 2 * 1024 * 1024 * 1024 or length >= 2**31:
+        return None
+    if not saved.get("etag") and not saved.get("last_modified"):
+        return None
+    return {
+        "content_length": length,
+        "etag": saved.get("etag"),
+        "last_modified": saved.get("last_modified"),
+    }
 
 
 def probe_variant_files(stem: str, head):
@@ -325,16 +498,33 @@ def assert_resolution_sane(resolved: int, attempted: int) -> None:
 
 
 class DhnCatalog:
-    def __init__(self, transport: Transport, overrides: dict[str, str] | None = None):
+    def __init__(
+        self,
+        transport: Transport,
+        overrides: dict[str, str] | None = None,
+        *,
+        raster_page: dict | None = None,
+        known_files: dict[str, dict[str, dict]] | None = None,
+        full_scan: bool = False,
+    ):
         self.transport = transport
         self.overrides = overrides or {}
+        self.raster_page = raster_page
+        self.known_files = known_files or {}
+        self.full_scan = full_scan
 
     def discover(self, excluded: set[str] | None = None) -> Discovery:
+        self._health_check()
         raw_items, count = self._collect_index()
         records, failures = records_from_metadata(raw_items)
         assert_index_sane(count, records, failures)
         records, conflicts = _drop_duplicate_ids(records)
-        records, conflicts = _drop_excluded_records(records, conflicts, excluded or set())
+        excluded_ids = set(excluded or ())
+        records, conflicts = _drop_excluded_records(records, conflicts, excluded_ids)
+        if self.raster_page:
+            existing = {record.chart_id for record in records}
+            existing.update(item.chart_id for item in conflicts)
+            records.extend(records_from_raster_page(self.raster_page, existing | excluded_ids))
         charts, unresolved, head_requests = self._resolve(records)
         unresolved.extend(conflicts)
         for title in failures:
@@ -342,6 +532,19 @@ class DhnCatalog:
                 Unresolved(chart_id="?", title=title, reason="título fora do padrão conhecido")
             )
         assert_resolution_sane(len(charts), len(records) + len(conflicts))
+        if self.raster_page:
+            seen = {group.record.chart_id for group in charts}
+            seen.update(item.chart_id for item in unresolved)
+            for chart_id, entry in (self.raster_page.get("charts") or {}).items():
+                if not isinstance(entry, dict) or entry.get("bsb") is not False or chart_id in seen:
+                    continue
+                unresolved.append(
+                    Unresolved(
+                        chart_id=str(chart_id),
+                        title=str(entry.get("titulo") or chart_id),
+                        reason=str(entry.get("skip_reason") or GEOTIFF_ONLY_REASON),
+                    )
+                )
         return Discovery(
             charts=charts,
             unresolved=unresolved,
@@ -397,6 +600,18 @@ class DhnCatalog:
         for index, record in enumerate(records, start=1):
             try:
                 found, used = self._probe_record(record)
+            except _NotBsb as exc:
+                unresolved.append(
+                    Unresolved(
+                        chart_id=record.chart_id,
+                        title=record.title,
+                        reason=exc.reason,
+                        page_url=record.page_url,
+                    )
+                )
+                continue
+            except SourceUnavailableError:
+                raise
             except TransientSource as exc:
                 print(f"AVISO: carta {record.chart_id}: {exc.reason}", flush=True)
                 unresolved.append(
@@ -440,8 +655,58 @@ class DhnCatalog:
                 charts.append(ChartVariants(record=record, variants=found))
         return charts, _plans_covered_by_parent(charts, unresolved), head_requests
 
+    def _health_check(self) -> None:
+        """One HEAD before the scan. Connection errors and 429/5xx abort the run."""
+        url = RASTER_BASE
+        checker = getattr(self.transport, "health_check", None)
+        try:
+            if checker is not None:
+                result = checker(url)
+            else:
+                result = self.transport.head(url, retries=1)
+        except SourceUnavailableError:
+            raise
+        except (TimeoutError, OSError, urllib.error.URLError) as exc:
+            raise SourceUnavailableError(
+                f"A DHN não respondeu ao health-check ({url}): {exc}. Nada foi publicado."
+            ) from exc
+        status = int(getattr(result, "status", 0) or 0)
+        if status in UNHEALTHY_HTTP:
+            raise SourceUnavailableError(
+                f"A DHN respondeu HTTP {status} no health-check. "
+                "A varredura não começou. Nada foi publicado."
+            )
+        print(f"Health-check da DHN: HTTP {status}.", flush=True)
+
+    def _page_entry(self, chart_id: str) -> dict | None:
+        charts = (self.raster_page or {}).get("charts") or {}
+        entry = charts.get(chart_id)
+        return entry if isinstance(entry, dict) else None
+
+    def _skip_plan(self, chart_id: str) -> bool:
+        if self.raster_page is None:
+            return False
+        if not (chart_id.endswith("PL") and len(chart_id) > 2):
+            return False
+        entry = self._page_entry(chart_id)
+        return not (entry and entry.get("bsb") is not False and entry.get("arquivo_zip"))
+
+    def _use_classic_walk(self) -> bool:
+        """Blind ``_0, _1, _2`` walk. Tests without a page keep this path.
+
+        A loaded page uses exact names unless ``full_scan`` is set (monthly or
+        ``VARIANT_SCAN=full``).
+        """
+        if self.full_scan:
+            return True
+        return self.raster_page is None and not self.known_files
+
     def _probe_record(self, record: IndexRecord) -> tuple[list[RemoteFile], int]:
-        stem = variant_stem(record.token)
+        entry = self._page_entry(record.chart_id)
+        if entry and entry.get("bsb") is False:
+            raise _NotBsb(str(entry.get("skip_reason") or GEOTIFF_ONLY_REASON))
+        if self._skip_plan(record.chart_id):
+            raise _NotBsb(PLAN_WITHOUT_ZIP)
         headed = 0
         cache: dict[str, RemoteFile | None] = {}
 
@@ -449,36 +714,77 @@ class DhnCatalog:
             nonlocal headed
             if name not in cache:
                 headed += 1
-                cache[name] = self._head_zip(record, name)
+                saved = (self.known_files.get(record.chart_id) or {}).get(name)
+                cache[name] = self._head_zip(record, name, saved if isinstance(saved, dict) else None)
             return cache[name]
 
-        found: list[RemoteFile] = []
+        page_zip = None
+        if entry and entry.get("bsb") is not False:
+            page_zip = entry.get("arquivo_zip") or None
+        known = list(self.known_files.get(record.chart_id) or {})
         override = self.overrides.get(record.chart_id)
-        if override:
-            override_name = override if str(override).endswith(".zip") else f"{override}.zip"
-            hit = head(override_name)
-            if hit is not None:
-                found.append(hit)
-        found.extend(item for item in probe_variant_files(stem, head) if item is not None)
-        # probe_variant_files already appended only truthy hits, but override
-        # might duplicate the stem name. Keep the first of each URL.
-        unique: list[RemoteFile] = []
-        urls: set[str] = set()
-        for item in found:
-            if item.source_url in urls:
-                continue
-            urls.add(item.source_url)
-            unique.append(item)
-        return unique, headed
+        found: list[RemoteFile] = []
+        if self._use_classic_walk():
+            if override:
+                override_name = override if str(override).endswith(".zip") else f"{override}.zip"
+                hit = head(override_name)
+                if hit is not None:
+                    found.append(hit)
+            try:
+                stem = variant_stem(record.token)
+            except ValueError:
+                stem = ""
+            if stem:
+                found.extend(item for item in probe_variant_files(stem, head) if item is not None)
+            if self.full_scan:
+                for name in polite_probe_names(page_zip, known, None):
+                    hit = head(name)
+                    if hit is not None:
+                        found.append(hit)
+        else:
+            names = polite_probe_names(page_zip, known, override)
+            if not page_zip and not known:
+                for name in stem_pair(record.token):
+                    if name not in names:
+                        names.append(name)
+            for name in names:
+                hit = head(name)
+                if hit is not None:
+                    found.append(hit)
+        return _dedupe_files(found), headed
 
-    def _head_zip(self, record: IndexRecord, zip_name: str) -> RemoteFile | None:
+    def _head_zip(self, record: IndexRecord, zip_name: str, saved: dict | None = None) -> RemoteFile | None:
         url = RASTER_BASE + zip_name
+        validators = _saved_validators(saved)
         try:
-            result = self.transport.head(url)
+            if validators:
+                result = self.transport.head(
+                    url,
+                    etag=validators.get("etag"),
+                    last_modified=validators.get("last_modified"),
+                )
+            else:
+                result = self.transport.head(url)
+        except SourceUnavailableError:
+            raise
         except (TimeoutError, OSError, urllib.error.URLError) as exc:
             raise TransientSource(f"erro temporário de rede ao consultar {zip_name}: {exc}") from exc
         if result.status in TRANSIENT_HTTP:
             raise TransientSource(f"erro temporário HTTP {result.status} em {zip_name}")
+        if result.status == 304:
+            if validators is None:
+                raise TransientSource(f"HTTP 304 em {zip_name} sem metadados salvos para reaproveitar")
+            refreshed = _saved_validators(saved)
+            assert refreshed is not None
+            return RemoteFile(
+                chart_id=record.chart_id,
+                record=record,
+                source_url=url,
+                zip_name=zip_name,
+                content_length=refreshed["content_length"],
+                last_modified=refreshed.get("last_modified") or result.headers.get("last-modified"),
+                etag=refreshed.get("etag") or result.headers.get("etag"),
+            )
         if result.status != 200:
             return None
         content_type = result.headers.get("content-type", "")
@@ -647,6 +953,17 @@ def _prefer_shared(group: list[RemoteFile]) -> RemoteFile | None:
     if len(group) == 1:
         return group[0]
     return None
+
+
+def _dedupe_files(found: list[RemoteFile]) -> list[RemoteFile]:
+    unique: list[RemoteFile] = []
+    urls: set[str] = set()
+    for item in found:
+        if item.source_url in urls:
+            continue
+        urls.add(item.source_url)
+        unique.append(item)
+    return unique
 
 
 def _unique(names: list[str]) -> list[str]:

@@ -13,6 +13,7 @@ CATALOG_PATH = Path("docs/BR_RNCProdCat.xml")
 CATALOGUE_PDF_CACHE = Path("data/catalogue_pdf.json")
 EDITION_GAPS_PATH = Path("data/edition_gaps.json")
 VARIANT_CACHE_PATH = Path("data/variant_cache.json")
+RASTER_PAGE_PATH = Path("data/raster_page.json")
 EXCLUDED_PATH = Path("data/excluded_charts.json")
 PROPOSALS_DIR = Path("proposals")
 
@@ -39,6 +40,24 @@ def empty_rejected() -> dict:
 
 def empty_variant_cache() -> dict:
     return {"version": 1, "charts": {}}
+
+
+def empty_raster_page() -> dict:
+    return {"version": 1, "charts": {}}
+
+
+def load_raster_page(root: Path) -> dict | None:
+    """The DHN download-page snapshot, or None when the file is not in the tree."""
+    path = root / RASTER_PAGE_PATH
+    if not path.exists():
+        return None
+    payload = load_json(path, empty_raster_page())
+    if not isinstance(payload, dict):
+        return empty_raster_page()
+    payload.setdefault("version", 1)
+    if not isinstance(payload.get("charts"), dict):
+        payload["charts"] = {}
+    return payload
 
 
 def load_variant_cache(root: Path) -> dict:
