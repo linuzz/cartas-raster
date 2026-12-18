@@ -7438,4 +7438,115 @@
     <zipfile_size>402233</zipfile_size>
     <target_filename>ti-12.zip</target_filename>
   </chart>
+  <chart>
+    <number>TI-2</number>
+    <title>TRÊS IRMÃOS</title>
+    <source_edition>2</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>12/12/2012</source_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_TI-2.zip</zipfile_location>
+    <zipfile_datetime>20241202_133934</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:39:34Z</zipfile_datetime_iso8601>
+    <zipfile_size>189170</zipfile_size>
+    <target_filename>ti-2.zip</target_filename>
+  </chart>
+  <chart>
+    <number>TI-3</number>
+    <title>TRÊS IRMÃOS</title>
+    <source_edition>2</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>12/12/2012</source_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_TI-3.zip</zipfile_location>
+    <zipfile_datetime>20241202_133934</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:39:34Z</zipfile_datetime_iso8601>
+    <zipfile_size>118776</zipfile_size>
+    <target_filename>ti-3.zip</target_filename>
+  </chart>
+  <chart>
+    <number>TI-4</number>
+    <title>TRÊS IRMÃOS</title>
+    <source_edition>2</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>12/12/2012</source_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_TI-4.zip</zipfile_location>
+    <zipfile_datetime>20241202_133934</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:39:34Z</zipfile_datetime_iso8601>
+    <zipfile_size>341343</zipfile_size>
+    <target_filename>ti-4.zip</target_filename>
+  </chart>
+  <chart>
+    <number>TI-5</number>
+    <title>TRÊS IRMÃOS</title>
+    <source_edition>2</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>12/12/2012</source_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_TI-5.zip</zipfile_location>
+    <zipfile_datetime>20241202_133934</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:39:34Z</zipfile_datetime_iso8601>
+    <zipfile_size>136091</zipfile_size>
+    <target_filename>ti-5.zip</target_filename>
+  </chart>
+  <chart>
+    <number>TI-6</number>
+    <title>TRÊS IRMÃOS</title>
+    <source_edition>2</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>12/12/2012</source_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_TI-6.zip</zipfile_location>
+    <zipfile_datetime>20241202_133934</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:39:34Z</zipfile_datetime_iso8601>
+    <zipfile_size>117790</zipfile_size>
+    <target_filename>ti-6.zip</target_filename>
+  </chart>
+  <chart>
+    <number>TI-7</number>
+    <title>TRÊS IRMÃOS</title>
+    <source_edition>2</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>12/12/2012</source_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_TI-7.zip</zipfile_location>
+    <zipfile_datetime>20241202_133934</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:39:34Z</zipfile_datetime_iso8601>
+    <zipfile_size>394461</zipfile_size>
+    <target_filename>ti-7.zip</target_filename>
+  </chart>
+  <chart>
+    <number>TI-8</number>
+    <title>TRÊS IRMÃOS</title>
+    <source_edition>2</source_edition>
+    <raster_edition>1</raster_edition>
+    <ntm_edition>2022</ntm_edition>
+    <source_date>12/12/2012</source_date>
+    <ntm_date>06/30/2022</ntm_date>
+    <ntm_edition_last_correction>2022-1</ntm_edition_last_correction>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_TI-8.zip</zipfile_location>
+    <zipfile_datetime>20241202_133956</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:39:56Z</zipfile_datetime_iso8601>
+    <zipfile_size>148329</zipfile_size>
+    <target_filename>ti-8.zip</target_filename>
+  </chart>
+  <chart>
+    <number>TI-9</number>
+    <title>TRÊS IRMÃOS</title>
+    <source_edition>2</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>12/12/2012</source_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_TI-9.zip</zipfile_location>
+    <zipfile_datetime>20241202_133934</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:39:34Z</zipfile_datetime_iso8601>
+    <zipfile_size>105695</zipfile_size>
+    <target_filename>ti-9.zip</target_filename>
+  </chart>
+  <chart>
+    <number>TI-NA</number>
+    <title>TRÊS IRMÃOS - NOVA AVANHANDAVA</title>
+    <source_edition>2</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>12/12/2012</source_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_TI-NA.zip</zipfile_location>
+    <zipfile_datetime>20241202_133934</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:39:34Z</zipfile_datetime_iso8601>
+    <zipfile_size>387200</zipfile_size>
+    <target_filename>ti-na.zip</target_filename>
+  </chart>
 </RncProductCatalog>
