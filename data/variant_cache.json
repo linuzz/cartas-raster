@@ -59,6 +59,17 @@
         "sha256": "4676914c62abba141f4c5795751956f2aa0b4924989a2562245e4f4fe0975ff7",
         "source_date": "02/14/2008",
         "source_edition": 8
+      },
+      "1003_1.zip": {
+        "bsb_number": "1003",
+        "content_length": 1090594,
+        "etag": "\"6b09c311-10a422\"",
+        "last_modified": "Fri, 27 Nov 2026 17:51:13 GMT",
+        "ntm_date": "11/26/2026",
+        "ntm_edition": "2009-181",
+        "sha256": "3f011bdee442eacd399f841275d4beb303e6d2323218807ab893c1f5002ce12c",
+        "source_date": "02/14/2008",
+        "source_edition": 1
       }
     },
     "1011": {
@@ -3242,6 +3253,17 @@
         "sha256": "97d0bafcec300763ae4ada8fd26a1959e76c7ad63de39975c0227e51cc4bacb9",
         "source_date": "09/28/2015",
         "source_edition": 2
+      },
+      "221_9.zip": {
+        "bsb_number": "221",
+        "content_length": 425748,
+        "etag": "\"6a7b2e37-67f14\"",
+        "last_modified": "Tue, 11 Aug 2026 14:14:15 GMT",
+        "ntm_date": "08/04/2026",
+        "ntm_edition": "2026-73",
+        "sha256": "a14f49fb9095536efbf6012be9d89c9b34c6cb0eb78adc6886ed420bb033540a",
+        "source_date": "09/28/2015",
+        "source_edition": 2
       }
     },
     "22100": {
@@ -6423,6 +6445,30 @@
         "sha256": "88b767e4206df0c142b40e54afa84e3ab5a47c19c8724e1c5d8a69cca7fca139",
         "source_date": "08/29/2024",
         "source_edition": 1
+      },
+      "4011_.zip": {
+        "bsb_number": "4011",
+        "content_length": 449074,
+        "etag": "\"69b05648-6da32\"",
+        "last_modified": "Tue, 10 Mar 2026 17:35:04 GMT",
+        "ntm_date": "03/03/2026",
+        "ntm_edition": "2026-9",
+        "sha256": "0852d64bdc3b63f8e68490a4ce1cdd5b9137a9046bdd85f022121a864e8f14b8",
+        "source_date": "08/29/2024",
+        "source_edition": 1
+      }
+    },
+    "4015": {
+      "4015.zip": {
+        "bsb_number": "4015",
+        "content_length": 385159,
+        "etag": "\"6b1835d7-5e087\"",
+        "last_modified": "Tue, 08 Dec 2026 16:52:39 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "e5c8fce7fbf9cb1a29b95bdaf0b6a5edc949f3ee0a3ecd40a2d8f539ebaf878c",
+        "source_date": "09/30/2026",
+        "source_edition": 1
       }
     },
     "4016": {
@@ -6668,6 +6714,19 @@
         "ntm_edition": "2024-162",
         "sha256": "50058ff6626c7960c77de2b625936c6a5507f331010a6f21255a8a8aa97274bb",
         "source_date": "10/09/2017",
+        "source_edition": 1
+      }
+    },
+    "4026A": {
+      "4026a.zip": {
+        "bsb_number": "4026A",
+        "content_length": 350020,
+        "etag": "\"674db926-55744\"",
+        "last_modified": "Mon, 02 Dec 2024 13:41:58 GMT",
+        "ntm_date": "08/09/2024",
+        "ntm_edition": "2024-162",
+        "sha256": "2022a084775399d16241b151edd27770a4631c3e5d30e52381fd4d8eafec7375",
+        "source_date": "03/22/2017",
         "source_edition": 1
       }
     },
@@ -6998,6 +7057,32 @@
         "source_edition": 4
       }
     },
+    "4101B": {
+      "4101b.zip": {
+        "bsb_number": "4101B",
+        "content_length": 752403,
+        "etag": "\"674db8ab-b7b13\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:55 GMT",
+        "ntm_date": "06/20/2022",
+        "ntm_edition": "2022-121",
+        "sha256": "3252d47e8c0c0a16c4a40f39472f47e5772af4de0aa52eaabfd4bf727924e2c0",
+        "source_date": "07/25/2012",
+        "source_edition": 4
+      }
+    },
+    "4102A": {
+      "4102a.zip": {
+        "bsb_number": "4102A",
+        "content_length": 701992,
+        "etag": "\"674db8ab-ab628\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:55 GMT",
+        "ntm_date": "06/20/2022",
+        "ntm_edition": "2022-121",
+        "sha256": "fa84d3e260c0954c1fdd3eedd6f8e628fd8b306bb1b813d63e12ce5884e0e10d",
+        "source_date": "04/17/2000",
+        "source_edition": 4
+      }
+    },
     "411": {
       "411.zip": {
         "bsb_number": "411",
@@ -7215,6 +7300,435 @@
         "source_edition": 4
       }
     },
+    "4150-HS-B1": {
+      "hs-b1.zip": {
+        "bsb_number": "HS-B1",
+        "content_length": 205081,
+        "etag": "\"674db88a-32119\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:22 GMT",
+        "ntm_date": "11/11/2021",
+        "ntm_edition": "2021-166",
+        "sha256": "42349fdcc047f393aea2351f8f4aa6419650ed73465b45c7df20e875fd38bc95",
+        "source_date": "01/01/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-B2": {
+      "hsb2.zip": {
+        "bsb_number": "HSB2",
+        "content_length": 114591,
+        "etag": "\"674db7ef-1bf9f\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:47 GMT",
+        "ntm_date": "07/14/2018",
+        "ntm_edition": null,
+        "sha256": "091d7315d0e337465d642190ce379a8355a3b138150d12e90659965d792279dc",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-B3": {
+      "hsb3.zip": {
+        "bsb_number": "HSB3",
+        "content_length": 115261,
+        "etag": "\"674db7f0-1c23d\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:48 GMT",
+        "ntm_date": "08/28/2018",
+        "ntm_edition": "42-2012",
+        "sha256": "ee95713741a561956f52386315e86cf8a048afd194d8355b70c05ba5431038d9",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-B4": {
+      "hsb4.zip": {
+        "bsb_number": "HSB4",
+        "content_length": 133597,
+        "etag": "\"674db7f0-209dd\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:48 GMT",
+        "ntm_date": "08/22/2018",
+        "ntm_edition": null,
+        "sha256": "cc50175e992bb23438a098640277a51d17bd69e9626d6ab42230d69eaaf57194",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-B5": {
+      "hsb5.zip": {
+        "bsb_number": "HSB5",
+        "content_length": 92837,
+        "etag": "\"674db7f1-16aa5\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:49 GMT",
+        "ntm_date": "08/28/2018",
+        "ntm_edition": "42-2012",
+        "sha256": "7cb2f2f20a55d176e6eed813dec8faa11c5cd097c02aa79e0687facfb8859da3",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-B6": {
+      "hsb6.zip": {
+        "bsb_number": "HSB6",
+        "content_length": 119697,
+        "etag": "\"674db7f1-1d391\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:49 GMT",
+        "ntm_date": "08/28/2018",
+        "ntm_edition": "42-2012",
+        "sha256": "18418a144110011b28a85ba35251f69f0d514ece5d96d4c069220614d1dd43e6",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-C1": {
+      "hsc1.zip": {
+        "bsb_number": "HSC1",
+        "content_length": 171204,
+        "etag": "\"674db7f2-29cc4\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:50 GMT",
+        "ntm_date": "08/28/2018",
+        "ntm_edition": "28-2005",
+        "sha256": "be903a771fae15c7234d5d1481f2053b04a4a5dec47d53f5fd979e5b1ae3cf01",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-C10": {
+      "hsc10.zip": {
+        "bsb_number": "HSC10",
+        "content_length": 98887,
+        "etag": "\"674db866-18247\"",
+        "last_modified": "Mon, 02 Dec 2024 13:38:46 GMT",
+        "ntm_date": "07/25/2018",
+        "ntm_edition": null,
+        "sha256": "865e2e000833c23f26ffbade2dba19b1f4101113b8fc2b1f29c0a4475de0523a",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-C11": {
+      "hsc11.zip": {
+        "bsb_number": "HSC11",
+        "content_length": 111950,
+        "etag": "\"674db7ef-1b54e\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:47 GMT",
+        "ntm_date": "07/25/2018",
+        "ntm_edition": null,
+        "sha256": "d4856ce6f779979e32635bccd3ba3c8e3ce9f44375289ffd0096ee3ce6489db1",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-C12": {
+      "hsc12.zip": {
+        "bsb_number": "HSC12",
+        "content_length": 120519,
+        "etag": "\"674db7ef-1d6c7\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:47 GMT",
+        "ntm_date": "07/26/2018",
+        "ntm_edition": null,
+        "sha256": "cff006cd7178b3b5ee86514fdb6a02ad4504e45a1ea97c69969005c76c424217",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-C13": {
+      "hsc13.zip": {
+        "bsb_number": "HSC13",
+        "content_length": 84873,
+        "etag": "\"674db7f0-14b89\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:48 GMT",
+        "ntm_date": "08/28/2018",
+        "ntm_edition": null,
+        "sha256": "870a0fb1453e6c597bfdb595239131b65cc0a7dc8af57a0af0c786f04827062e",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-C14": {
+      "hsc14.zip": {
+        "bsb_number": "HSC14",
+        "content_length": 82839,
+        "etag": "\"674db7f1-14397\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:49 GMT",
+        "ntm_date": "08/16/2018",
+        "ntm_edition": null,
+        "sha256": "ae71f143020eb3d822646f2f9785e21fe37a2c5ab3b0c169134d0b38171b16a5",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-C15": {
+      "hsc15.zip": {
+        "bsb_number": "HSC15",
+        "content_length": 93218,
+        "etag": "\"674db7f1-16c22\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:49 GMT",
+        "ntm_date": "08/16/2018",
+        "ntm_edition": null,
+        "sha256": "75e448f995273bd42b36a0906bb0eeb2c6b03d6134432ece2cd807325a0c2f6c",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-C2": {
+      "hsc2.zip": {
+        "bsb_number": "HSC2",
+        "content_length": 99247,
+        "etag": "\"674db7f0-183af\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:48 GMT",
+        "ntm_date": "08/28/2018",
+        "ntm_edition": null,
+        "sha256": "1a3aa9bb75298ad5f8b3346b3b4c3ea09b809d0e5fcbfb22f4f86e38fa4d3ff6",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-C3": {
+      "hsc3.zip": {
+        "bsb_number": "HSC3",
+        "content_length": 93039,
+        "etag": "\"674db7f0-16b6f\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:48 GMT",
+        "ntm_date": "08/28/2018",
+        "ntm_edition": null,
+        "sha256": "7456d735ade35a26dc330dbe570e5f22f710dbe73ca02b3a764b06b425b65cc1",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-C4": {
+      "hsc4.zip": {
+        "bsb_number": "HSC4",
+        "content_length": 110481,
+        "etag": "\"674db7f0-1af91\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:48 GMT",
+        "ntm_date": "08/28/2018",
+        "ntm_edition": null,
+        "sha256": "751e7b97b102747fd0386a669a8cf46aa5b45b91137f3a7f54dda385d0659038",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-C5": {
+      "hsc5.zip": {
+        "bsb_number": "HSC5",
+        "content_length": 139317,
+        "etag": "\"674db7f2-22035\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:50 GMT",
+        "ntm_date": "08/30/2018",
+        "ntm_edition": null,
+        "sha256": "7a5f3b1bf9aa21468a0419c1830b5bab7476017f5aea1405b37530df2eb2ffc0",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-C6": {
+      "hsc6.zip": {
+        "bsb_number": "HSC6",
+        "content_length": 111765,
+        "etag": "\"674db7f2-1b495\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:50 GMT",
+        "ntm_date": "08/30/2018",
+        "ntm_edition": null,
+        "sha256": "c4dd8899d8445efd37291ebddc746ca84fcab10a318c67738620592d576d164c",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-C7": {
+      "hsc7.zip": {
+        "bsb_number": "HSC7",
+        "content_length": 98974,
+        "etag": "\"674db80b-1829e\"",
+        "last_modified": "Mon, 02 Dec 2024 13:37:15 GMT",
+        "ntm_date": "05/09/2019",
+        "ntm_edition": null,
+        "sha256": "63d14aae4da1478e31582b08cc9096bb9529b1585f4a370b904409a1e05d7d36",
+        "source_date": "01/20/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-C8": {
+      "hsc8.zip": {
+        "bsb_number": "HSC8",
+        "content_length": 130574,
+        "etag": "\"674db866-1fe0e\"",
+        "last_modified": "Mon, 02 Dec 2024 13:38:46 GMT",
+        "ntm_date": "07/25/2018",
+        "ntm_edition": null,
+        "sha256": "46fdca5decf5449491e91be44c3b81d8da67144181d2fe5a6d23f7a930e801e9",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-C9": {
+      "hsc9.zip": {
+        "bsb_number": "HSC9",
+        "content_length": 143563,
+        "etag": "\"674db7f0-230cb\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:48 GMT",
+        "ntm_date": "08/28/2018",
+        "ntm_edition": null,
+        "sha256": "c487d29dbb55c55f25d75408792d8787d172da298eb3bb1fc3e7b7c75c242a65",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-D1": {
+      "hsd1.zip": {
+        "bsb_number": "HSD1",
+        "content_length": 148188,
+        "etag": "\"674db7f1-242dc\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:49 GMT",
+        "ntm_date": "08/16/2018",
+        "ntm_edition": null,
+        "sha256": "ec49c4223515bab938b3ec3a5b3515609edd175ad39a80e81124f4d6c9f58a51",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-D10": {
+      "hsd10.zip": {
+        "bsb_number": "HSD10",
+        "content_length": 121108,
+        "etag": "\"674db7f0-1d914\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:48 GMT",
+        "ntm_date": "07/30/2018",
+        "ntm_edition": null,
+        "sha256": "5e9ab9ea093c4e0a067ec7fb9e58dd8a85de91a289dc99185d1a71c0a3d5bf2a",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-D11": {
+      "hsd11.zip": {
+        "bsb_number": "HSD11",
+        "content_length": 94921,
+        "etag": "\"674db7f0-172c9\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:48 GMT",
+        "ntm_date": "07/28/2018",
+        "ntm_edition": null,
+        "sha256": "2f16507538db5899160bebd7e8af48c14149e20f7c2a14dc89cc5448973ed18c",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-D12": {
+      "hsd12.zip": {
+        "bsb_number": "HSD12",
+        "content_length": 177526,
+        "etag": "\"674db7f2-2b576\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:50 GMT",
+        "ntm_date": "07/28/2018",
+        "ntm_edition": "2013-90",
+        "sha256": "296dab7d2d134bf18cd0b06e3967b2566d17a4f84a171efe50e1e1f51cc09866",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-D2": {
+      "hsd2.zip": {
+        "bsb_number": "HSD2",
+        "content_length": 110222,
+        "etag": "\"674db7f2-1ae8e\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:50 GMT",
+        "ntm_date": "08/16/2018",
+        "ntm_edition": null,
+        "sha256": "86eb2b3e370840fcee095a0f62be41385f393b2ea0cfe278f396898813c99e7d",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-D3": {
+      "hsd3.zip": {
+        "bsb_number": "HSD3",
+        "content_length": 94621,
+        "etag": "\"674db7f1-1719d\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:49 GMT",
+        "ntm_date": "08/16/2018",
+        "ntm_edition": null,
+        "sha256": "59bf80a61281d5a6ba2ff30a288bdef288dec4510ca05d5b692262bde10699d4",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-D4": {
+      "hsd4.zip": {
+        "bsb_number": "HSD4",
+        "content_length": 76332,
+        "etag": "\"674db7f1-12a2c\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:49 GMT",
+        "ntm_date": "08/15/2018",
+        "ntm_edition": null,
+        "sha256": "fa205b3afb4cf05fe4e5fadb7ee8748afe8b267c5240d107c2ed7dc3185bbab3",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-D5": {
+      "hsd5.zip": {
+        "bsb_number": "HSD5",
+        "content_length": 106513,
+        "etag": "\"674db7f2-1a011\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:50 GMT",
+        "ntm_date": "08/15/2018",
+        "ntm_edition": null,
+        "sha256": "de9b1e959bc9e7bcff6b780cff5bf0a363e427401ee9216d3fb65c51f096d683",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-D6": {
+      "hsd6.zip": {
+        "bsb_number": "HSD6",
+        "content_length": 85392,
+        "etag": "\"674db7f1-14d90\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:49 GMT",
+        "ntm_date": "08/15/2018",
+        "ntm_edition": null,
+        "sha256": "5af68c859bc16330623c6c7d41dae49bdefb64fd7224752d5a63c63cbbecd3a9",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-D7": {
+      "hsd7.zip": {
+        "bsb_number": "HSD7",
+        "content_length": 94973,
+        "etag": "\"674db7f0-172fd\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:48 GMT",
+        "ntm_date": "07/31/2018",
+        "ntm_edition": null,
+        "sha256": "ac9a6e3993c49a25a6a591cedf1e7a547c9539fe5c12b7ecdfc42387665affc1",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-D8": {
+      "hsd8.zip": {
+        "bsb_number": "HSD8",
+        "content_length": 93192,
+        "etag": "\"674db7f0-16c08\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:48 GMT",
+        "ntm_date": "07/30/2018",
+        "ntm_edition": null,
+        "sha256": "b6c1f45fa068cb42951eb5cd6e870afc90dc593cb5918c9df151778531885430",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
+    "4150-HS-D9": {
+      "hsd9.zip": {
+        "bsb_number": "HSD9",
+        "content_length": 93022,
+        "etag": "\"674db7f0-16b5e\"",
+        "last_modified": "Mon, 02 Dec 2024 13:36:48 GMT",
+        "ntm_date": "07/30/2018",
+        "ntm_edition": null,
+        "sha256": "e9ba90ce650166ae5b82926a41a69ed31bf8a05e00c15261544b6d2e5278d4c6",
+        "source_date": "01/22/2001",
+        "source_edition": 1
+      }
+    },
     "4203": {
       "4203_0.zip": {
         "bsb_number": "4203",
@@ -7332,6 +7846,58 @@
         "source_edition": 2
       }
     },
+    "4342A": {
+      "4342a.zip": {
+        "bsb_number": "4342A",
+        "content_length": 1191741,
+        "etag": "\"674db8a8-122f3d\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:52 GMT",
+        "ntm_date": "05/09/2020",
+        "ntm_edition": "1993.54",
+        "sha256": "96b90c648910382782d49343c910fffa05fbde67f3b5660531bc2d8ec7f6f761",
+        "source_date": "11/16/1976",
+        "source_edition": 1
+      }
+    },
+    "4342B": {
+      "4342b.zip": {
+        "bsb_number": "4342B",
+        "content_length": 3455498,
+        "etag": "\"674db8a8-34ba0a\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:52 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "24917daae52585b50fce237a24a82ab02db182953da01b6871b8b8605248273e",
+        "source_date": "11/16/1976",
+        "source_edition": 1
+      }
+    },
+    "4343A": {
+      "4343a.zip": {
+        "bsb_number": null,
+        "content_length": 755673,
+        "etag": "\"674db857-b87d9\"",
+        "last_modified": "Mon, 02 Dec 2024 13:38:31 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "2d3bf52eb961017436b5d5fa1db2b0b034b77b634ae25ea326eea76465fd22f3",
+        "source_date": "09/16/1976",
+        "source_edition": 1
+      }
+    },
+    "4343B": {
+      "4343b.zip": {
+        "bsb_number": "4343B",
+        "content_length": 712689,
+        "etag": "\"674db86c-adff1\"",
+        "last_modified": "Mon, 02 Dec 2024 13:38:52 GMT",
+        "ntm_date": "12/16/2020",
+        "ntm_edition": "170.1994",
+        "sha256": "2050b34df036dff4ff66bc7b57fdbc67daca0d4280ce6fb8c9fefe2d0956408c",
+        "source_date": "09/16/1976",
+        "source_edition": 1
+      }
+    },
     "4351": {
       "4351.zip": {
         "bsb_number": "4351",
@@ -7427,6 +7993,32 @@
         "ntm_edition": null,
         "sha256": "53ff5649d94803768547ad6c85040bafc512945fb8649f51950a31691080049d",
         "source_date": "04/15/2013",
+        "source_edition": 1
+      }
+    },
+    "4361A": {
+      "4361a.zip": {
+        "bsb_number": "4361A",
+        "content_length": 436549,
+        "etag": "\"674db864-6a945\"",
+        "last_modified": "Mon, 02 Dec 2024 13:38:44 GMT",
+        "ntm_date": "08/25/2017",
+        "ntm_edition": "2017.96",
+        "sha256": "ae24097459a037ecaec8c7049301dc092fca1e3bc4aea285fa6e1e0aa424429a",
+        "source_date": "12/15/1980",
+        "source_edition": 1
+      }
+    },
+    "4361B": {
+      "4361b.zip": {
+        "bsb_number": "4361B",
+        "content_length": 685825,
+        "etag": "\"674db8a9-a7701\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:53 GMT",
+        "ntm_date": "06/15/2022",
+        "ntm_edition": "2022-42",
+        "sha256": "09b681f1a6092815de93d936a1af8e844e61cba7aeed7c1f8fd1a9a5f3c09e29",
+        "source_date": "12/15/1980",
         "source_edition": 1
       }
     },
@@ -7537,6 +8129,45 @@
         "ntm_date": "11/10/2026",
         "ntm_edition": "2026-139",
         "sha256": "6f8d0e92338764968e5fda756c8dd3158893d5fc50930cdaff51d0002fbf743e",
+        "source_date": "12/30/1984",
+        "source_edition": 1
+      }
+    },
+    "4381B": {
+      "4381b.zip": {
+        "bsb_number": "4381B",
+        "content_length": 1018153,
+        "etag": "\"674db86a-f8929\"",
+        "last_modified": "Mon, 02 Dec 2024 13:38:50 GMT",
+        "ntm_date": "11/12/2020",
+        "ntm_edition": "2020-105",
+        "sha256": "9f1d12dd72a619f9f4963c89cc29731b5db143bf80e42f381f39158a32bd37ef",
+        "source_date": "12/30/1984",
+        "source_edition": 1
+      }
+    },
+    "4382A": {
+      "4382a.zip": {
+        "bsb_number": "4382A",
+        "content_length": 737674,
+        "etag": "\"674db863-b418a\"",
+        "last_modified": "Mon, 02 Dec 2024 13:38:43 GMT",
+        "ntm_date": "09/07/2020",
+        "ntm_edition": "2008-147",
+        "sha256": "332383ad94d5807b07e2731a247025ceca16ad9e315fbfa7905af58ae305847e",
+        "source_date": "12/30/1984",
+        "source_edition": 1
+      }
+    },
+    "4382B": {
+      "4382b.zip": {
+        "bsb_number": "4382B",
+        "content_length": 854637,
+        "etag": "\"674db88a-d0a6d\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:22 GMT",
+        "ntm_date": "11/17/2021",
+        "ntm_edition": "2021-154",
+        "sha256": "936e89cb59dc892222c8776ec4b6eb0d538802bdbdcb82de09b803f97145f0e3",
         "source_date": "12/30/1984",
         "source_edition": 1
       }
@@ -8914,6 +9545,1059 @@
         "ntm_edition": "2025-132",
         "sha256": "103750f2474cc72106063a77f17b94fda665f286df5e63979635a27709fef8e4",
         "source_date": "05/20/2004",
+        "source_edition": 2
+      }
+    },
+    "BA-1": {
+      "ba-1.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 166420,
+        "etag": "\"674db895-28a14\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "fe851eaf2202d5177b6a057a9040a667c32bb8f1efe85a4a6d98aae3157979e2",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BA-10": {
+      "ba-10.zip": {
+        "bsb_number": "ATLAS2800",
+        "content_length": 379197,
+        "etag": "\"674db896-5c93d\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "21f249b3acee065be0b56068593715d1bcbeab9bbd321ac6543960ec80f8d8a5",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BA-11": {
+      "ba-11.zip": {
+        "bsb_number": "BA-11",
+        "content_length": 502461,
+        "etag": "\"674db8ac-7aabd\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:56 GMT",
+        "ntm_date": "06/30/2022",
+        "ntm_edition": "2022-1",
+        "sha256": "24c12e300cd3814c47765876157026bbeba8cae10fc440bd9ef05af9f05bc9ea",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BA-2": {
+      "ba-2.zip": {
+        "bsb_number": "BA-2",
+        "content_length": 145380,
+        "etag": "\"674db8ac-237e4\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:56 GMT",
+        "ntm_date": "06/30/2022",
+        "ntm_edition": "2022-1",
+        "sha256": "d3adc93a6fe7899e6b3c47afc011b81bb76905c5fe020a8d63d426e46a8e8d98",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BA-3": {
+      "ba-3.zip": {
+        "bsb_number": "BA-3",
+        "content_length": 456015,
+        "etag": "\"674db8ac-6f54f\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:56 GMT",
+        "ntm_date": "06/30/2022",
+        "ntm_edition": "2022-1",
+        "sha256": "cb0a86227653ed9fc1f40be8a0bf9fea325c8fa784bff75b986870f244aa6aaf",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BA-4": {
+      "ba-4.zip": {
+        "bsb_number": "ATLAS2800",
+        "content_length": 454887,
+        "etag": "\"674db896-6f0e7\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "d6207ece6925510b301f3fb0ebdc4b82890069f836fe6fdcfba35fb8cd3e4ac8",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BA-5": {
+      "ba-5.zip": {
+        "bsb_number": "ATLAS2800",
+        "content_length": 190869,
+        "etag": "\"674db895-2e995\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "140d87d77d4846f505a7c632a59ecbb4f3298fb4fbc0bf4320719b4444f8d042",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BA-6": {
+      "ba-6.zip": {
+        "bsb_number": "BA-6",
+        "content_length": 173630,
+        "etag": "\"674db8ac-2a63e\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:56 GMT",
+        "ntm_date": "06/30/2022",
+        "ntm_edition": "2022-1",
+        "sha256": "068dc9d8f3a24db40db5dae7056307ce1d066dbd52c11477d6c2a3219bcedb89",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BA-7": {
+      "ba-7.zip": {
+        "bsb_number": "ATLAS2800",
+        "content_length": 125478,
+        "etag": "\"674db895-1ea26\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "053f7a44d95b000c2584a4eac6a281855ec9ae28e83ec7b290fbecd6cf2c7ad9",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BA-8": {
+      "ba-8.zip": {
+        "bsb_number": "ATLAS2800",
+        "content_length": 117479,
+        "etag": "\"674db895-1cae7\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "3c14c072852834a268bb1e52c7a9a3f1b766519156e37e7f1026b737e0130939",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BA-9": {
+      "ba-9.zip": {
+        "bsb_number": "ATLAS2800",
+        "content_length": 126086,
+        "etag": "\"674db895-1ec86\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "5e2b8be81d7cadfe784d6924d3ef69e2e101986307ffb555d19dcb4084ab4cb6",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BA-BB": {
+      "ba-bb.zip": {
+        "bsb_number": "BA-BB",
+        "content_length": 405897,
+        "etag": "\"674db8ac-63189\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:56 GMT",
+        "ntm_date": "06/30/2022",
+        "ntm_edition": "2022-1",
+        "sha256": "4f16020edfde1d5306d79cc0c4b6275b76b0770d8e7b2cf0ade7703030d0cfb4",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BB-1": {
+      "bb-1.zip": {
+        "bsb_number": "BB-1",
+        "content_length": 138860,
+        "etag": "\"674db8ac-21e6c\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:56 GMT",
+        "ntm_date": "06/30/2022",
+        "ntm_edition": "2022-1",
+        "sha256": "0825c390176590ddf0724a836d4a56b58697ad2e205743571eb90027d024ecc7",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BB-10": {
+      "bb-10.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 144055,
+        "etag": "\"674db895-232b7\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "2b5834159fd3507110fd0ae50009aa503832ab0fdb4e5e93751edffc100edd6d",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BB-11": {
+      "bb-11.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 107421,
+        "etag": "\"674db895-1a39d\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "d8ba55a5d5cbacc678d66b590518ff371894f0afdddbf2a68d3089d4fe2f3c0f",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BB-12": {
+      "bb-12.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 107762,
+        "etag": "\"674db895-1a4f2\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "160694b529a87d2431cdf73d3b90f5feea1be4c8bf5ce9f29d1e423330400feb",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BB-13": {
+      "bb-13.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 118606,
+        "etag": "\"674db895-1cf4e\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "315bdf49732406ac3944839635ea6fe5117797e54eea8ef79413a07f03924ef6",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BB-14": {
+      "bb-14.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 132847,
+        "etag": "\"674db895-206ef\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "807de141a7eba7a2f3b2da1a068686ed63a545a10458930cbee972387e485cc6",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BB-15": {
+      "bb-15.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 130957,
+        "etag": "\"674db895-1ff8d\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "660f133627dbc1cec352e4d940d30b771ba2fbaaa3300baa2e0d78ec4bcab89e",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BB-2": {
+      "bb-2.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 140417,
+        "etag": "\"674db895-22481\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "e1928003973e0da5e03091dc36a2d1a0d19170ba8c86b1e491283531874241ae",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BB-3": {
+      "bb-3.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 450305,
+        "etag": "\"674db896-6df01\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "4f8cc151e7b3485ea1f31d0fbc2d2f4dc19d0071074228c37d16f0bb118a3334",
+        "source_date": "04/18/2013",
+        "source_edition": 2
+      }
+    },
+    "BB-4": {
+      "bb-4.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 189651,
+        "etag": "\"674db895-2e4d3\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "2beb4c5b4449d731690ac2217bac80205fe4e48ab68a3cf2ec49be591465b7da",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BB-5": {
+      "bb-5.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 127336,
+        "etag": "\"674db8cf-1f168\"",
+        "last_modified": "Mon, 02 Dec 2024 13:40:31 GMT",
+        "ntm_date": "03/20/2023",
+        "ntm_edition": "2022-3",
+        "sha256": "8aa36f47b0bcf113ef8a1f7f3c923e1799fc22521b86c28802e3c1184a50c329",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BB-7": {
+      "bb-7.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 432328,
+        "etag": "\"674db896-698c8\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "4e4f82db68f234908fae5a56492a0d53f661db5ed73e70e57b7c831740b99638",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BB-8": {
+      "bb-8.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 137163,
+        "etag": "\"674db895-217cb\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "2588128d06bb4e7fb0715e1c9c275aa16dfb203d6d613ff7c67ea169dd28cfe2",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "BB-9": {
+      "bb-9.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 94063,
+        "etag": "\"674db895-16f6f\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "3d67f07f70493d014c7cdf723cb12904d294f6342ec0a72af42437bf92dd26cb",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "IB-2": {
+      "ib-2.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 148001,
+        "etag": "\"674db895-24221\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "10951aa06c8e027fb6500bc12ec400a60fb9175ca915b8789b2fa984b11932f2",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "IB-3": {
+      "ib-3.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 144416,
+        "etag": "\"674db895-23420\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "3607fd573d7e74faa3ec15ee64104c44c36bf58f43740945886102b99a2a75a0",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "IB-4": {
+      "ib-4.zip": {
+        "bsb_number": "IB-4",
+        "content_length": 151108,
+        "etag": "\"674db8ac-24e44\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:56 GMT",
+        "ntm_date": "06/30/2022",
+        "ntm_edition": "2022-1",
+        "sha256": "26d002fe51f755089124e04c81d03a07af55a98be9031413ba6cdb5998d98003",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "IB-5": {
+      "ib-5.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 135245,
+        "etag": "\"674db895-2104d\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "e4315e8e98e8fa050e1b8eadfee8faf4978eddb3d953431b7550f9dd2463e0cb",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "IB-7": {
+      "ib-7.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 180098,
+        "etag": "\"674db895-2bf82\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "457ffbdd6a8419eb5433aec9e2721266f059f8783a1d1b137067ac0770789077",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "IB-8": {
+      "ib-8.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 202475,
+        "etag": "\"674db895-316eb\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "0696965bd5752dd184f59c61f45bfdcecafd338f0bbf933c3204e5111787b45c",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "IB-9": {
+      "ib-9.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 154934,
+        "etag": "\"674db895-25d36\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "c7bb5b77ee0277242a6f5927595307f98c0d4925016df40e10352f81011c08fd",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "IB-BA": {
+      "ib-ba.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 423154,
+        "etag": "\"674db896-674f2\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "dac071791e75671f32da77be57cccc983445bdb8da70e5ad9cd725a1cdb02bcd",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "JU-1": {
+      "ju-1.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 369784,
+        "etag": "\"674db896-5a478\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "cb5d1802a493a7c33365b5ad6a9d46ac754a789a66e1c106a6dc2ca209d10ecc",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "JU-2": {
+      "ju-2.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 116388,
+        "etag": "\"674db895-1c6a4\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "2c973c26aeff07fa69ad7d04a3439d9d0866d28dcd950cf3927d7cd522d3e990",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "JU-3": {
+      "ju-3.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 113037,
+        "etag": "\"674db895-1b98d\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "01ba240a0f4af4169bacbeaa748f808ad4c0865fc28cef4800ea197740112a70",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "JU-4": {
+      "ju-4.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 362596,
+        "etag": "\"674db896-58864\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "c3adaab7ecf9af39141784a6fce286df816aba9e2156fe439c0bd62638c89680",
+        "source_date": "04/18/2013",
+        "source_edition": 2
+      }
+    },
+    "JU-5": {
+      "ju-5.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 133827,
+        "etag": "\"674db895-20ac3\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "db33e7c09894a96cbf2a03992db038659c1f3eb1ad3338e9330ab185bf509a8d",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "JU-6": {
+      "ju-6.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 116963,
+        "etag": "\"674db895-1c8e3\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "fcc02424586a8756d7a248c6e4974bc7697243246ad3a596a4450841300be679",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "JU-7": {
+      "ju-7.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 107098,
+        "etag": "\"674db895-1a25a\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "6f0716689187f26edf8cad9c41354158ec894a1d221d362b8b4ca3f6b3da502f",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "JU-TI": {
+      "ju-ti.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 443635,
+        "etag": "\"674db896-6c4f3\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "dbda381c946a74769d307f93b311a003de82184bbe3034ab2f0dbaae03c4f65a",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "NA-1": {
+      "na-1.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 163351,
+        "etag": "\"674db895-27e17\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "545736782666ae22bb8a85f5896228b2435ff8ad81f7985c87afc77f93972bcd",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "NA-2": {
+      "na-2.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 414309,
+        "etag": "\"674db896-65265\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "8ab4cce1254e7d524445c65ac0de8214e2ddd66e6ba8975edc272ac82bfd9c69",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "NA-3": {
+      "na-3.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 161928,
+        "etag": "\"674db895-27888\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "9ce1d9d2dcf07c4e49f34a81223ac2c58e66bc14b9f280d8bd18fbf6b3764858",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "NA-4": {
+      "na-4.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 182921,
+        "etag": "\"674db895-2ca89\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "4cf9e85baccf1bcc8ba70be8c918808d6e10667cdcdd681e74aebf327f5481bd",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "NA-PR": {
+      "na-pr.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 393193,
+        "etag": "\"674db896-5ffe9\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "b119c284a5175917f07a898229a82a4d4befeece88983b9259c162fbca562ae1",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "PB-1": {
+      "pb-1.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 153913,
+        "etag": "\"674db895-25939\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:33 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "e80d74f1e2a8a6efd36bc8d24657446efa7d4943f84d26fe99285c8ec3906832",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "PB-2": {
+      "pb-2.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 529911,
+        "etag": "\"674db896-815f7\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "3577b4878803c2a6d87414bcab55a8c1bdcea9c042e3e26f2cb617bec09185bc",
+        "source_date": "04/18/2013",
+        "source_edition": 2
+      }
+    },
+    "PB-3": {
+      "pb-3.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 112101,
+        "etag": "\"674db896-1b5e5\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "596e5c5b67abae01dc09b0df232ceeac750aa5392b1e90b922b2c9ba63efa70a",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "PB-4": {
+      "pb-4.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 123536,
+        "etag": "\"674db896-1e290\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "ddcc56c29873b3d5e0fff28b5788e38b3d13253294a957079ae421ac254b6a98",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "PR-1": {
+      "pr-1.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 393211,
+        "etag": "\"674db896-5fffb\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "6789cd90410a10eaeff691d2aa1bff1a252ecf35310fa58cce4843821367e900",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "PR-2": {
+      "pr-2.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 118094,
+        "etag": "\"674db896-1cd4e\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "6ef5bcd293ce16c95471c715362740f74b61a25e5aff2a8fe91cdcfdbe127e20",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "PR-3": {
+      "pr-3.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 135736,
+        "etag": "\"674db896-21238\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "e5537ea16474d6aac168859b8898b33626fc11c3799d2fc19f285dc87386f1c5",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "PR-4": {
+      "pr-4.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 134860,
+        "etag": "\"674db896-20ecc\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "434d5637b707377fb9d9bb7f1b1916dd86a3d36946e81b6a14077c44cbb7a43e",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "PR-5": {
+      "pr-5.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 391390,
+        "etag": "\"674db896-5f8de\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "1186624ab40bd5751d7317fad3fe76c8a654e80fcf1d5b9bab6f36ccac85c59c",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "PR-6": {
+      "pr-6.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 169002,
+        "etag": "\"674db896-2942a\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "c6b4742fd6d9751892c5d3757aaa37de145b074f0afe96e0a3c23b26fca559e2",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "PR-7": {
+      "pr-7.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 118337,
+        "etag": "\"674db896-1ce41\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "5be68ed77749836d14b2ec6809a779b0034b070b25777136f4090c9bc3213ae0",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "PR-8": {
+      "pr-8.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 127867,
+        "etag": "\"674db896-1f37b\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "06f2bb387c924972cfd76c1f0732196661a4be933e78794ddab28db086774cec",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "PR-9": {
+      "pr-9.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 109945,
+        "etag": "\"674db896-1ad79\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "fcbd1c2b59f1cd1867dd206cd0f09ff16d87e6798eec8a4df0f59a270325db64",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "RP-1": {
+      "rp-1.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 128667,
+        "etag": "\"674db896-1f69b\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "bc7f5588d2cef6fb5fd2cc9a1ce31086feb20e4def513516e9de4cb168f8300f",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "RP-2": {
+      "rp-2.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 114385,
+        "etag": "\"674db896-1bed1\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "a423fd23d4f59d33bf83bccf991a76516d8dc2702476a0be3e6bf7e6a9c192d9",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "SJD-1": {
+      "sjd-1.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 107043,
+        "etag": "\"674db896-1a223\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "25573f4bbf6bb6a0bf57d072ad1c7f65f1ab868d168ce191ae99579e3141ff6e",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "SJD-2": {
+      "sjd-2.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 394167,
+        "etag": "\"674db896-603b7\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "5d1aa5e3643ddfbcf3fcaa3a869872cb25e0f57b01e2c18eb7fc805139385c13",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "SJD-3": {
+      "sjd-3.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 132452,
+        "etag": "\"674db896-20564\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "9b29e4be3d25320943b8b104339e5e0af2a1fdecbb17fd265eaa808577d1f30f",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "SJD-4": {
+      "sjd-4.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 113362,
+        "etag": "\"674db896-1bad2\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "0b90fb77444c9d25c48782358ae6fbaf67b81ae79d0d6d7a16687c80959a2c5a",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "SJD-5": {
+      "sjd-5.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 129585,
+        "etag": "\"674db896-1fa31\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "819e8689d4657d4c97304e76546458b4d84fa58de27703e76e30622ac0cd32fb",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "SJD-6": {
+      "sjd-6.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 137678,
+        "etag": "\"674db896-219ce\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "275e92d32a41bcf1d9d8790a7a3ab4f3a2f728c052b960f091d448794d879f7d",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "TI-1": {
+      "ti-1.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 423338,
+        "etag": "\"674db896-675aa\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "29168d3b24a80c48f9f293ae5d586126fc73820ab3348fb20517f9578573fe59",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "TI-10": {
+      "ti-10.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 122175,
+        "etag": "\"674db896-1dd3f\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "610d33891cf1965f0402080a88047d2ea31eec32e17bad286f79432084ddc734",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "TI-11": {
+      "ti-11.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 133125,
+        "etag": "\"674db896-20805\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "173f4c23d740d59303797a9db4812a1959fcb272fdae2e06b27481c37e887f10",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "TI-12": {
+      "ti-12.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 402233,
+        "etag": "\"674db896-62339\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "c9fcf4988a4f2b75f440e5c3977872cd3bb7f52acceb5534460fb415534a03f6",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "TI-2": {
+      "ti-2.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 189170,
+        "etag": "\"674db896-2e2f2\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "89ebea82253a1284a5abbbf5002534b05339f6823943474f8a3290a3cac4dff2",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "TI-3": {
+      "ti-3.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 118776,
+        "etag": "\"674db896-1cff8\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "ef4ea7f2568a236ad46ec630d6bbffba21ac9d7d17623c4fad8616feda00282e",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "TI-4": {
+      "ti-4.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 341343,
+        "etag": "\"674db896-5355f\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "26db36b5ed6155b2353f06a519e9b0411caa811839d81d773ec917961cde1f80",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "TI-5": {
+      "ti-5.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 136091,
+        "etag": "\"674db896-2139b\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "f1267bec589f92fc31f898a14bbff70fc96f720327bbdceb250a600c38187368",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "TI-6": {
+      "ti-6.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 117790,
+        "etag": "\"674db896-1cc1e\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "cb34ea2ffba728444188b1f19d97de6d3e6bb00b726c2c9dd9f438b4fc5a6ae7",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "TI-7": {
+      "ti-7.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 394461,
+        "etag": "\"674db896-604dd\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "e3ba291229255d072add4233b9491a0a8da26d7bebf4d8ce6242c73abed187c0",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "TI-8": {
+      "ti-8.zip": {
+        "bsb_number": "TI-8",
+        "content_length": 148329,
+        "etag": "\"674db8ac-24369\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:56 GMT",
+        "ntm_date": "06/30/2022",
+        "ntm_edition": "2022-1",
+        "sha256": "f811bcbbc7176c3693bf67e1446a50e98a5d7527dbc24fd09f9639e2c11de250",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "TI-9": {
+      "ti-9.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 105695,
+        "etag": "\"674db896-19cdf\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "79c34372d49a2458f5ab1f00cc294c975ea38d174d835d361bf6c9790fafd368",
+        "source_date": "12/12/2012",
+        "source_edition": 2
+      }
+    },
+    "TI-NA": {
+      "ti-na.zip": {
+        "bsb_number": "ATLAS 2800",
+        "content_length": 387200,
+        "etag": "\"674db896-5e880\"",
+        "last_modified": "Mon, 02 Dec 2024 13:39:34 GMT",
+        "ntm_date": null,
+        "ntm_edition": null,
+        "sha256": "7003990f2826342817ce9f7fe9b9efb5a8bd29986055eb5a283cbd4055f5ce42",
+        "source_date": "12/12/2012",
         "source_edition": 2
       }
     }

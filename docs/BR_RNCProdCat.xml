@@ -2,11 +2,11 @@
 <RncProductCatalog>
   <header>
     <title>Cartas Raster DHN — catálogo não oficial (linuzz/cartas-raster)</title>
-    <date_created>2026-12-07</date_created>
-    <time_created>18:59:03</time_created>
-    <date_valid>2026-12-07</date_valid>
-    <time_valid>18:59:03</time_valid>
-    <dt_valid>2026-12-07T18:59:03Z</dt_valid>
+    <date_created>2026-12-18</date_created>
+    <time_created>00:18:44</time_created>
+    <date_valid>2026-12-18</date_valid>
+    <time_valid>00:18:44</time_valid>
+    <dt_valid>2026-12-18T00:18:44Z</dt_valid>
     <ref_spec>Rnc Product Catalog</ref_spec>
     <ref_spec_vers>1.0</ref_spec_vers>
     <s62AgencyCode>83</s62AgencyCode>
@@ -4371,6 +4371,21 @@
     <target_filename>4026_0.zip</target_filename>
   </chart>
   <chart>
+    <number>4026A</number>
+    <title>Paraná do Mocambo (1:50000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <ntm_edition>2024</ntm_edition>
+    <source_date>03/22/2017</source_date>
+    <ntm_date>08/09/2024</ntm_date>
+    <ntm_edition_last_correction>2024-162</ntm_edition_last_correction>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4026A.zip</zipfile_location>
+    <zipfile_datetime>20241202_134158</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:41:58Z</zipfile_datetime_iso8601>
+    <zipfile_size>350020</zipfile_size>
+    <target_filename>4026a.zip</target_filename>
+  </chart>
+  <chart>
     <number>4027</number>
     <title>Da Ilha do Mocambo à Ponta dos Mundurucus (1:100000)</title>
     <source_edition>1</source_edition>
@@ -4587,6 +4602,36 @@
     <target_filename>4101A.zip</target_filename>
   </chart>
   <chart>
+    <number>4101B</number>
+    <title>Da Ilha Mangabal à Ilha do Comandai (1:100000)</title>
+    <source_edition>4</source_edition>
+    <raster_edition>1</raster_edition>
+    <ntm_edition>2022</ntm_edition>
+    <source_date>07/25/2012</source_date>
+    <ntm_date>06/20/2022</ntm_date>
+    <ntm_edition_last_correction>2022-121</ntm_edition_last_correction>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4101B.zip</zipfile_location>
+    <zipfile_datetime>20241202_133955</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:39:55Z</zipfile_datetime_iso8601>
+    <zipfile_size>752403</zipfile_size>
+    <target_filename>4101b.zip</target_filename>
+  </chart>
+  <chart>
+    <number>4102A</number>
+    <title>De Gurupá a Almeirim (1:100000)</title>
+    <source_edition>4</source_edition>
+    <raster_edition>1</raster_edition>
+    <ntm_edition>2022</ntm_edition>
+    <source_date>04/17/2000</source_date>
+    <ntm_date>06/20/2022</ntm_date>
+    <ntm_edition_last_correction>2022-121</ntm_edition_last_correction>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4102A.zip</zipfile_location>
+    <zipfile_datetime>20241202_133955</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:39:55Z</zipfile_datetime_iso8601>
+    <zipfile_size>701992</zipfile_size>
+    <target_filename>4102a.zip</target_filename>
+  </chart>
+  <chart>
     <number>411</number>
     <title>Baía de São Marcos (1:50000)</title>
     <source_edition>4</source_edition>
@@ -4645,6 +4690,237 @@
     <zipfile_datetime_iso8601>2026-11-27T17:24:11Z</zipfile_datetime_iso8601>
     <zipfile_size>970409</zipfile_size>
     <target_filename>414_2.zip</target_filename>
+  </chart>
+  <chart>
+    <number>4150-HS-B1</number>
+    <title>Rio Solimões (1:100000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <ntm_edition>2021</ntm_edition>
+    <source_date>01/01/2001</source_date>
+    <ntm_date>11/11/2021</ntm_date>
+    <ntm_edition_last_correction>2021-166</ntm_edition_last_correction>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4150-HS-B1.zip</zipfile_location>
+    <zipfile_datetime>20241202_133922</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:39:22Z</zipfile_datetime_iso8601>
+    <zipfile_size>205081</zipfile_size>
+    <target_filename>hs-b1.zip</target_filename>
+  </chart>
+  <chart>
+    <number>4150-HS-B2</number>
+    <title>Rio Solimões (1:100000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>01/22/2001</source_date>
+    <ntm_date>07/14/2018</ntm_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4150-HS-B2.zip</zipfile_location>
+    <zipfile_datetime>20241202_133647</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:36:47Z</zipfile_datetime_iso8601>
+    <zipfile_size>114591</zipfile_size>
+    <target_filename>hsb2.zip</target_filename>
+  </chart>
+  <chart>
+    <number>4150-HS-B3</number>
+    <title>Rio Solimões (1:100000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <ntm_edition>42</ntm_edition>
+    <source_date>01/22/2001</source_date>
+    <ntm_date>08/28/2018</ntm_date>
+    <ntm_edition_last_correction>42-2012</ntm_edition_last_correction>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4150-HS-B3.zip</zipfile_location>
+    <zipfile_datetime>20241202_133648</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:36:48Z</zipfile_datetime_iso8601>
+    <zipfile_size>115261</zipfile_size>
+    <target_filename>hsb3.zip</target_filename>
+  </chart>
+  <chart>
+    <number>4150-HS-B4</number>
+    <title>Rio Solimões (1:100000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>01/22/2001</source_date>
+    <ntm_date>08/22/2018</ntm_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4150-HS-B4.zip</zipfile_location>
+    <zipfile_datetime>20241202_133648</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:36:48Z</zipfile_datetime_iso8601>
+    <zipfile_size>133597</zipfile_size>
+    <target_filename>hsb4.zip</target_filename>
+  </chart>
+  <chart>
+    <number>4150-HS-B5</number>
+    <title>Rio Solimões (1:100000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <ntm_edition>42</ntm_edition>
+    <source_date>01/22/2001</source_date>
+    <ntm_date>08/28/2018</ntm_date>
+    <ntm_edition_last_correction>42-2012</ntm_edition_last_correction>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4150-HS-B5.zip</zipfile_location>
+    <zipfile_datetime>20241202_133649</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:36:49Z</zipfile_datetime_iso8601>
+    <zipfile_size>92837</zipfile_size>
+    <target_filename>hsb5.zip</target_filename>
+  </chart>
+  <chart>
+    <number>4150-HS-B6</number>
+    <title>Rio Solimões (1:100000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <ntm_edition>42</ntm_edition>
+    <source_date>01/22/2001</source_date>
+    <ntm_date>08/28/2018</ntm_date>
+    <ntm_edition_last_correction>42-2012</ntm_edition_last_correction>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4150-HS-B6.zip</zipfile_location>
+    <zipfile_datetime>20241202_133649</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:36:49Z</zipfile_datetime_iso8601>
+    <zipfile_size>119697</zipfile_size>
+    <target_filename>hsb6.zip</target_filename>
+  </chart>
+  <chart>
+    <number>4150-HS-C1</number>
+    <title>Rio Solimões (1:100000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <ntm_edition>28</ntm_edition>
+    <source_date>01/22/2001</source_date>
+    <ntm_date>08/28/2018</ntm_date>
+    <ntm_edition_last_correction>28-2005</ntm_edition_last_correction>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4150-HS-C1.zip</zipfile_location>
+    <zipfile_datetime>20241202_133650</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:36:50Z</zipfile_datetime_iso8601>
+    <zipfile_size>171204</zipfile_size>
+    <target_filename>hsc1.zip</target_filename>
+  </chart>
+  <chart>
+    <number>4150-HS-C10</number>
+    <title>Rio Solimões (1:100000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>01/22/2001</source_date>
+    <ntm_date>07/25/2018</ntm_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4150-HS-C10.zip</zipfile_location>
+    <zipfile_datetime>20241202_133846</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:38:46Z</zipfile_datetime_iso8601>
+    <zipfile_size>98887</zipfile_size>
+    <target_filename>hsc10.zip</target_filename>
+  </chart>
+  <chart>
+    <number>4150-HS-C11</number>
+    <title>Rio Solimões (1:100000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>01/22/2001</source_date>
+    <ntm_date>07/25/2018</ntm_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4150-HS-C11.zip</zipfile_location>
+    <zipfile_datetime>20241202_133647</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:36:47Z</zipfile_datetime_iso8601>
+    <zipfile_size>111950</zipfile_size>
+    <target_filename>hsc11.zip</target_filename>
+  </chart>
+  <chart>
+    <number>4150-HS-C12</number>
+    <title>Rio Solimões (1:100000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>01/22/2001</source_date>
+    <ntm_date>07/26/2018</ntm_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4150-HS-C12.zip</zipfile_location>
+    <zipfile_datetime>20241202_133647</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:36:47Z</zipfile_datetime_iso8601>
+    <zipfile_size>120519</zipfile_size>
+    <target_filename>hsc12.zip</target_filename>
+  </chart>
+  <chart>
+    <number>4150-HS-C13</number>
+    <title>Rio Solimões (1:100000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>01/22/2001</source_date>
+    <ntm_date>08/28/2018</ntm_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4150-HS-C13.zip</zipfile_location>
+    <zipfile_datetime>20241202_133648</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:36:48Z</zipfile_datetime_iso8601>
+    <zipfile_size>84873</zipfile_size>
+    <target_filename>hsc13.zip</target_filename>
+  </chart>
+  <chart>
+    <number>4150-HS-C14</number>
+    <title>Rio Solimões (1:100000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>01/22/2001</source_date>
+    <ntm_date>08/16/2018</ntm_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4150-HS-C14.zip</zipfile_location>
+    <zipfile_datetime>20241202_133649</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:36:49Z</zipfile_datetime_iso8601>
+    <zipfile_size>82839</zipfile_size>
+    <target_filename>hsc14.zip</target_filename>
+  </chart>
+  <chart>
+    <number>4150-HS-C15</number>
+    <title>Rio Solimões (1:100000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>01/22/2001</source_date>
+    <ntm_date>08/16/2018</ntm_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4150-HS-C15.zip</zipfile_location>
+    <zipfile_datetime>20241202_133649</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:36:49Z</zipfile_datetime_iso8601>
+    <zipfile_size>93218</zipfile_size>
+    <target_filename>hsc15.zip</target_filename>
+  </chart>
+  <chart>
+    <number>4150-HS-C2</number>
+    <title>Rio Solimões (1:100000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>01/22/2001</source_date>
+    <ntm_date>08/28/2018</ntm_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4150-HS-C2.zip</zipfile_location>
+    <zipfile_datetime>20241202_133648</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:36:48Z</zipfile_datetime_iso8601>
+    <zipfile_size>99247</zipfile_size>
+    <target_filename>hsc2.zip</target_filename>
+  </chart>
+  <chart>
+    <number>4150-HS-C3</number>
+    <title>Rio Solimões (1:100000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>01/22/2001</source_date>
+    <ntm_date>08/28/2018</ntm_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4150-HS-C3.zip</zipfile_location>
+    <zipfile_datetime>20241202_133648</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:36:48Z</zipfile_datetime_iso8601>
+    <zipfile_size>93039</zipfile_size>
+    <target_filename>hsc3.zip</target_filename>
+  </chart>
+  <chart>
+    <number>4150-HS-C4</number>
+    <title>Rio Solimões (1:100000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>01/22/2001</source_date>
+    <ntm_date>08/28/2018</ntm_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4150-HS-C4.zip</zipfile_location>
+    <zipfile_datetime>20241202_133648</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:36:48Z</zipfile_datetime_iso8601>
+    <zipfile_size>110481</zipfile_size>
+    <target_filename>hsc4.zip</target_filename>
+  </chart>
+  <chart>
+    <number>4150-HS-C5</number>
+    <title>Rio Solimões (1:100000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>01/22/2001</source_date>
+    <ntm_date>08/30/2018</ntm_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4150-HS-C5.zip</zipfile_location>
+    <zipfile_datetime>20241202_133650</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:36:50Z</zipfile_datetime_iso8601>
+    <zipfile_size>139317</zipfile_size>
+    <target_filename>hsc5.zip</target_filename>
   </chart>
   <chart>
     <number>4203</number>
