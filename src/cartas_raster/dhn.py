@@ -11,11 +11,16 @@ Two official surfaces, verified against the live site:
   ``https://assets.marinha.mil.br/chm/sites/www.marinha.mil.br.chm/files/raster/<arquivo>.zip``.
   A new edition is often uploaded as ``<n>_0.zip``, ``<n>_1.zip``, ... while
   the previous ``<n>.zip`` stays online. The weekly run HEADs the exact name in
-  ``data/raster_page.json`` and names already validated in the manifest or
-  variant cache, plus at most the next suffix. A full scan (flag or the first
-  Monday of the month) still walks the suffix sequence. The newest BSB edition
-  is chosen later. HTML pages on ``www.marinha.mil.br`` are not fetched.
-  ``data/source_overrides.json`` can add one extra file name.
+  ``data/raster_page.json`` (the real hyperlink target) and names already
+  validated in the manifest or variant cache, plus at most the next suffix.
+  When that page name has no numeric suffix, answers HTTP 404 and the chart
+  has no name in the manifest or the variant cache, the same run also HEADs
+  ``<base>_0.zip``, ``<base>_1.zip`` and ``<base>_2.zip`` without stopping at
+  the first 404. A 200 or 304 on the page file does not add those requests.
+  A full scan (flag or the first Monday of the month) still walks the suffix
+  sequence. The newest BSB edition is chosen later. HTML pages on
+  ``www.marinha.mil.br`` are not fetched. ``data/source_overrides.json`` can
+  add one extra file name.
 """
 
 from __future__ import annotations
@@ -189,7 +194,9 @@ def polite_probe_names(
     The page name is kept verbatim (``4026a.zip``, ``hsb2.zip``, ``4011_.zip``).
     Validated manifest and cache names are included too, so an old chart whose
     page still says ``110.zip`` while the server file is ``110_0.zip`` is not
-    dropped. The synthetic ``_0`` of an unknown chart is not added here.
+    dropped. The synthetic ``_0`` of an unknown chart is not added here; a page
+    name with no numeric suffix that later answers HTTP 404 is extended by
+    ``unsuffixed_page_fallbacks``.
     """
     extra = None
     if override:
@@ -201,6 +208,33 @@ def polite_probe_names(
     if nxt and nxt not in base:
         base.append(nxt)
     return base
+
+
+def unsuffixed_page_fallbacks(
+    page_zip: str | None,
+    known_zip_names: list[str] | None,
+    page_status: int | None,
+) -> list[str]:
+    """``<base>_0.zip``, ``<base>_1.zip`` and ``<base>_2.zip`` after a bare page name 404s.
+
+    Used only when ``arquivo_zip`` has no numeric ``_<n>`` suffix, that exact
+    file answers HTTP 404, and the chart has no zip name in the manifest or
+    the variant cache. All three names are returned together: ``_0`` is often
+    missing while ``_1`` exists, so the caller must not stop at the first 404.
+    HTTP 200 or 304 means the page file is already there and these names stay
+    empty. A chart that already has a saved name keeps the usual one-next-suffix
+    probe instead of this blind trio.
+    """
+    if page_status != 404 or known_zip_names:
+        return []
+    if not isinstance(page_zip, str) or not page_zip.endswith(".zip"):
+        return []
+    if _ZIP_SUFFIX.fullmatch(page_zip):
+        return []
+    base = page_zip[: -len(".zip")]
+    if not base:
+        return []
+    return [f"{base}_{index}.zip" for index in range(3)]
 
 
 def stem_pair(token: str) -> list[str]:
@@ -794,13 +828,22 @@ class DhnCatalog:
             raise _NotBsb(PLAN_WITHOUT_ZIP)
         headed = 0
         cache: dict[str, RemoteFile | None] = {}
+        statuses: dict[str, int] = {}
 
         def head(name: str):
             nonlocal headed
             if name not in cache:
                 headed += 1
                 saved = (self.known_files.get(record.chart_id) or {}).get(name)
-                cache[name] = self._head_zip(record, name, saved if isinstance(saved, dict) else None)
+                box: dict[str, int] = {}
+                cache[name] = self._head_zip(
+                    record,
+                    name,
+                    saved if isinstance(saved, dict) else None,
+                    status_box=box,
+                )
+                if "status" in box:
+                    statuses[name] = box["status"]
             return cache[name]
 
         page_zip = None
@@ -836,9 +879,23 @@ class DhnCatalog:
                 hit = head(name)
                 if hit is not None:
                     found.append(hit)
+        # Same transport as every other HEAD: interval, circuit breaker, keep-alive,
+        # host allowlist and TLS stay in UrllibTransport. These three are skipped
+        # when the page file itself answers 200/304 or the chart already has a name.
+        for name in unsuffixed_page_fallbacks(page_zip, known, statuses.get(page_zip) if page_zip else None):
+            hit = head(name)
+            if hit is not None:
+                found.append(hit)
         return _dedupe_files(found), headed
 
-    def _head_zip(self, record: IndexRecord, zip_name: str, saved: dict | None = None) -> RemoteFile | None:
+    def _head_zip(
+        self,
+        record: IndexRecord,
+        zip_name: str,
+        saved: dict | None = None,
+        *,
+        status_box: dict[str, int] | None = None,
+    ) -> RemoteFile | None:
         url = RASTER_BASE + zip_name
         validators = _saved_validators(saved)
         try:
@@ -854,6 +911,8 @@ class DhnCatalog:
             raise
         except (TimeoutError, OSError, urllib.error.URLError) as exc:
             raise TransientSource(f"erro temporário de rede ao consultar {zip_name}: {exc}") from exc
+        if status_box is not None:
+            status_box["status"] = int(result.status)
         if result.status in TRANSIENT_HTTP:
             raise TransientSource(f"erro temporário HTTP {result.status} em {zip_name}")
         if result.status == 304:

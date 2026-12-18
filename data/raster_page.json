@@ -71,7 +71,7 @@
       "titulo": "ARQUIPELAGO DE SÃO PEDRO E SÃO PAULO"
     },
     "110": {
-      "arquivo_zip": "110.zip",
+      "arquivo_zip": "110_0.zip",
       "aviso": "2014-152",
       "bsb": true,
       "chart_id": "110",
@@ -155,7 +155,7 @@
       "titulo": "BAÍA DE TODOS OS SANTOS PARTE OESTE"
     },
     "1108": {
-      "arquivo_zip": "1108.zip",
+      "arquivo_zip": "1108_0.zip",
       "aviso": "2024-80",
       "bsb": true,
       "chart_id": "1108",
@@ -337,7 +337,7 @@
       "titulo": "PORTOS DE VITORIA E TUBARÃO"
     },
     "1402": {
-      "arquivo_zip": "1402.zip",
+      "arquivo_zip": "1402_0.zip",
       "aviso": "2024-48",
       "bsb": true,
       "chart_id": "1402",
@@ -519,7 +519,7 @@
       "titulo": "ENSEADA DE MACAÉ E PORTO DE IMBETIBA"
     },
     "1508": {
-      "arquivo_zip": "1508.zip",
+      "arquivo_zip": "1508_0.zip",
       "aviso": "2023-54",
       "bsb": true,
       "chart_id": "1508",
@@ -967,7 +967,7 @@
       "titulo": "(INT.20) COSTA DA AMÉRICA DO SUL"
     },
     "19002": {
-      "arquivo_zip": "19002.zip",
+      "arquivo_zip": "19002_0.zip",
       "aviso": "2024-185",
       "bsb": true,
       "chart_id": "19002",
@@ -995,7 +995,7 @@
       "titulo": "PORTO DE LAGUNA"
     },
     "1902": {
-      "arquivo_zip": "1902.zip",
+      "arquivo_zip": "1902_0.zip",
       "aviso": "2023-130",
       "bsb": true,
       "chart_id": "1902",
@@ -1037,7 +1037,7 @@
       "titulo": "PORTO DE IMBITUBA"
     },
     "19400": {
-      "arquivo_zip": "19400.zip",
+      "arquivo_zip": "19400_0.zip",
       "aviso": "2024-234",
       "bsb": true,
       "chart_id": "19400",
@@ -1079,7 +1079,7 @@
       "titulo": "COSTA LESTE DA AMÉRICA DO SUL"
     },
     "2010": {
-      "arquivo_zip": "2010.zip",
+      "arquivo_zip": "2010_0.zip",
       "aviso": "2023-127",
       "bsb": true,
       "chart_id": "2010",
@@ -1247,7 +1247,7 @@
       "titulo": "CANAL SÃO GONÇALO DA BARRA A PELOTAS"
     },
     "21040": {
-      "arquivo_zip": "21040.zip",
+      "arquivo_zip": "21040_0.zip",
       "aviso": "2024-136",
       "bsb": true,
       "chart_id": "21040",
@@ -1373,7 +1373,7 @@
       "titulo": "(INT.2009) DO CABO DE SANTA MARTA GRANDE AO ARROIO CHUÍ"
     },
     "2110": {
-      "arquivo_zip": "2110.zip",
+      "arquivo_zip": "2110_0.zip",
       "aviso": "2024-79",
       "bsb": true,
       "chart_id": "2110",
@@ -1415,7 +1415,7 @@
       "titulo": "DE ITAPUÃ A PORTO ALEGRE"
     },
     "2112": {
-      "arquivo_zip": "2112.zip",
+      "arquivo_zip": "2112_0.zip",
       "aviso": "2024-79",
       "bsb": true,
       "chart_id": "2112",
@@ -1499,7 +1499,7 @@
       "titulo": "LAGOA DOS PATOS"
     },
     "21400": {
-      "arquivo_zip": "21400.zip",
+      "arquivo_zip": "21400_0.zip",
       "aviso": "2023-48",
       "bsb": true,
       "chart_id": "21400",
@@ -1555,7 +1555,7 @@
       "titulo": "(INT.2110) DE TUTÓIA À PONTA DOS PATOS"
     },
     "21800": {
-      "arquivo_zip": "21800.zip",
+      "arquivo_zip": "21800_0.zip",
       "aviso": "2024-35",
       "bsb": true,
       "chart_id": "21800",
@@ -1877,7 +1877,7 @@
       "titulo": "(INT.2128) DE PINHAL AO RIO GRANDE"
     },
     "23600": {
-      "arquivo_zip": "23600.zip",
+      "arquivo_zip": "23600_0.zip",
       "aviso": "2026-",
       "bsb": true,
       "chart_id": "23600",
@@ -1891,7 +1891,7 @@
       "titulo": "(INT.2129) DO RIO GRANDE AO ARROIO CHUÍ"
     },
     "241": {
-      "arquivo_zip": "241.zip",
+      "arquivo_zip": "241_0.zip",
       "aviso": "2024-159",
       "bsb": true,
       "chart_id": "241",
@@ -2059,7 +2059,7 @@
       "titulo": "LAGO DE BRASÍLIA"
     },
     "30": {
-      "arquivo_zip": "30.zip",
+      "arquivo_zip": "30_0.zip",
       "aviso": "2024-185",
       "bsb": true,
       "chart_id": "30",
@@ -2185,7 +2185,7 @@
       "titulo": "DA ISLA BANCO MORALES À BAHÍA DE ASUNCIÓN"
     },
     "3301": {
-      "arquivo_zip": "3301.zip",
+      "arquivo_zip": "3301_0.zip",
       "aviso": "2023-1",
       "bsb": true,
       "chart_id": "3301",
@@ -2199,7 +2199,7 @@
       "titulo": "DO PUERTO BOTÁNICO À PUENTE REMANSO CASTILLO"
     },
     "3302": {
-      "arquivo_zip": "3302.zip",
+      "arquivo_zip": "3302_0.zip",
       "aviso": "2023-1",
       "bsb": true,
       "chart_id": "3302",
@@ -2227,7 +2227,7 @@
       "titulo": "DE PIQUETE-CUÉ À VUELTA ARECUTACUÁ"
     },
     "3304": {
-      "arquivo_zip": "3304.zip",
+      "arquivo_zip": "3304_0.zip",
       "aviso": "2024-10",
       "bsb": true,
       "chart_id": "3304",
@@ -2269,7 +2269,7 @@
       "titulo": "DO PASO MERCEDES AO PASO PALMA SOLA"
     },
     "3307": {
-      "arquivo_zip": "3307.zip",
+      "arquivo_zip": "3307_0.zip",
       "aviso": "2023-4",
       "bsb": true,
       "chart_id": "3307",
@@ -2283,7 +2283,7 @@
       "titulo": "DA ISLA POYBÍ A ISLA URUGUAYTÁ"
     },
     "3308": {
-      "arquivo_zip": "3308.zip",
+      "arquivo_zip": "3308_0.zip",
       "aviso": "2023-8",
       "bsb": true,
       "chart_id": "3308",
@@ -2297,7 +2297,7 @@
       "titulo": "DO PASO VILLA REY AO PASO SAN JUAN"
     },
     "3309": {
-      "arquivo_zip": "3309.zip",
+      "arquivo_zip": "3309_0.zip",
       "aviso": "2023-4",
       "bsb": true,
       "chart_id": "3309",
@@ -2311,7 +2311,7 @@
       "titulo": "DA ISLA PITO- CANY A ISLA OCULTO"
     },
     "3310": {
-      "arquivo_zip": "3310.zip",
+      "arquivo_zip": "3310_0.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3310",
@@ -2325,7 +2325,7 @@
       "titulo": "DA ISLA ESPERANZA A ISLA YSYPO-I"
     },
     "3311": {
-      "arquivo_zip": "3311.zip",
+      "arquivo_zip": "3311_0.zip",
       "aviso": "2024-14",
       "bsb": true,
       "chart_id": "3311",
@@ -2353,7 +2353,7 @@
       "titulo": "DA ISLA COMPARADA A PUERTO BARRANQUERITA"
     },
     "3313": {
-      "arquivo_zip": "3313.zip",
+      "arquivo_zip": "3313_0.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3313",
@@ -2367,7 +2367,7 @@
       "titulo": "DA ISLA COMPARADA A VUELTA GRANDE"
     },
     "3314": {
-      "arquivo_zip": "3314.zip",
+      "arquivo_zip": "3314_0.zip",
       "aviso": "2024-16",
       "bsb": true,
       "chart_id": "3314",
@@ -2381,7 +2381,7 @@
       "titulo": "DA VUELTA GRANDE AO PASO CURUZU JUANITA"
     },
     "3315": {
-      "arquivo_zip": "3315.zip",
+      "arquivo_zip": "3315_0.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3315",
@@ -2423,7 +2423,7 @@
       "titulo": "DA ISLA DEL LOCO AO PASO SIETE PUNTAS"
     },
     "3318": {
-      "arquivo_zip": "3318.zip",
+      "arquivo_zip": "3318_0.zip",
       "aviso": "2024-8",
       "bsb": true,
       "chart_id": "3318",
@@ -2465,7 +2465,7 @@
       "titulo": "DO PASO SIETE PUNTAS AO PASO MILAGRO"
     },
     "3321": {
-      "arquivo_zip": "3321.zip",
+      "arquivo_zip": "3321_0.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3321",
@@ -2479,7 +2479,7 @@
       "titulo": "DO PASO ROMERO-CUÉ A ISLA SAN ALFREDO"
     },
     "3322": {
-      "arquivo_zip": "3322.zip",
+      "arquivo_zip": "3322_0.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3322",
@@ -2507,7 +2507,7 @@
       "titulo": "DO PUERTO SAN JUAN AO PUERTO LA NOVIA"
     },
     "3324": {
-      "arquivo_zip": "3324.zip",
+      "arquivo_zip": "3324_0.zip",
       "aviso": "2023-10",
       "bsb": true,
       "chart_id": "3324",
@@ -2549,7 +2549,7 @@
       "titulo": "DA ISLA PIQUETE-CAMBÁ AO PASO ITÁ- PUCÚ-MÍ"
     },
     "3327": {
-      "arquivo_zip": "3327.zip",
+      "arquivo_zip": "3327_0.zip",
       "aviso": "2023-13",
       "bsb": true,
       "chart_id": "3327",
@@ -2577,7 +2577,7 @@
       "titulo": "DA ISLA CAÁ- PUCÚ-MÍ A ISLA CARAYACITO"
     },
     "3329": {
-      "arquivo_zip": "3329.zip",
+      "arquivo_zip": "3329_0.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3329",
@@ -2591,7 +2591,7 @@
       "titulo": "DE ITACUÁ AO PUERTO RISSO"
     },
     "3330": {
-      "arquivo_zip": "3330.zip",
+      "arquivo_zip": "3330_1.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3330",
@@ -2605,7 +2605,7 @@
       "titulo": "DO PUERTO RISSO A ISLA DALMACIA"
     },
     "3331": {
-      "arquivo_zip": "3331.zip",
+      "arquivo_zip": "3331_0.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3331",
@@ -2661,7 +2661,7 @@
       "titulo": "DO PORTO SASTRE À CANCHA ESTRELA"
     },
     "3335": {
-      "arquivo_zip": "3335.zip",
+      "arquivo_zip": "3335_0.zip",
       "aviso": "2024-17",
       "bsb": true,
       "chart_id": "3335",
@@ -2703,7 +2703,7 @@
       "titulo": "DA I. MARGARITA À I. DO TIGRE OU ONÇA"
     },
     "3338": {
-      "arquivo_zip": "3338.zip",
+      "arquivo_zip": "3338_0.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3338",
@@ -2913,7 +2913,7 @@
       "titulo": "DO PASSO DO REBOJO GRANDE À ILHA DO MARCO"
     },
     "3353": {
-      "arquivo_zip": "3353.zip",
+      "arquivo_zip": "3353_0.zip",
       "aviso": "2023-11",
       "bsb": true,
       "chart_id": "3353",
@@ -2983,7 +2983,7 @@
       "titulo": "DA VOLTA DO ACURIZAL AO RIACHO DO ABRIGO"
     },
     "3358": {
-      "arquivo_zip": "3358.zip",
+      "arquivo_zip": "3358_0.zip",
       "aviso": "2024-6",
       "bsb": true,
       "chart_id": "3358",
@@ -2997,7 +2997,7 @@
       "titulo": "DA ORÇADA DE SÃO JOSÉ À ILHA CARAGUATÁ"
     },
     "3359": {
-      "arquivo_zip": "3359.zip",
+      "arquivo_zip": "3359_0.zip",
       "aviso": "2024-6",
       "bsb": true,
       "chart_id": "3359",
@@ -3039,7 +3039,7 @@
       "titulo": "DA ILHA DA MANGA À ILHA TIRA CATINGA"
     },
     "3362": {
-      "arquivo_zip": "3362.zip",
+      "arquivo_zip": "3362_0.zip",
       "aviso": "2024-4",
       "bsb": true,
       "chart_id": "3362",
@@ -3123,7 +3123,7 @@
       "titulo": "DA VOLTA BARROS AO PASSO DE SANTANA OU JATOBÁ"
     },
     "3368": {
-      "arquivo_zip": "3368.zip",
+      "arquivo_zip": "3368_0.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3368",
@@ -3137,7 +3137,7 @@
       "titulo": "DO PASSO DO PESCADOR A ILHA PASSARINHO PRETO"
     },
     "3369": {
-      "arquivo_zip": "3369.zip",
+      "arquivo_zip": "3369_0.zip",
       "aviso": "2013-06",
       "bsb": true,
       "chart_id": "3369",
@@ -3179,7 +3179,7 @@
       "titulo": "DO PASSO DA FAIA A VOLTA GRANDE"
     },
     "3372": {
-      "arquivo_zip": "3372.zip",
+      "arquivo_zip": "3372_0.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3372",
@@ -3235,7 +3235,7 @@
       "titulo": "DA VOLTA DO CARANDAZINHO A VOLTA DO CURURU"
     },
     "3376": {
-      "arquivo_zip": "3376.zip",
+      "arquivo_zip": "3376_0.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3376",
@@ -3305,7 +3305,7 @@
       "titulo": "DA VOLTA DA BAÍA VERMELHA A ILHA VERDE"
     },
     "3381": {
-      "arquivo_zip": "3381.zip",
+      "arquivo_zip": "3381_1.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3381",
@@ -3319,7 +3319,7 @@
       "titulo": "DA ILHA VERDE AO PASSO PARAGUAI MIRIM"
     },
     "3382": {
-      "arquivo_zip": "3382.zip",
+      "arquivo_zip": "3382_1.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3382",
@@ -3333,7 +3333,7 @@
       "titulo": "DO PASSO PARAGUAI MIRIM A ILHA BAGUARI"
     },
     "3383": {
-      "arquivo_zip": "3383.zip",
+      "arquivo_zip": "3383_0.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3383",
@@ -3347,7 +3347,7 @@
       "titulo": "DO PASSO BAGUARI À VOLTA DA SUCURI"
     },
     "3384": {
-      "arquivo_zip": "3384.zip",
+      "arquivo_zip": "3384_0.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3384",
@@ -3361,7 +3361,7 @@
       "titulo": "DA VOLTA DA SUCURI AO PASSO COQUEIRO"
     },
     "3385": {
-      "arquivo_zip": "3385.zip",
+      "arquivo_zip": "3385_1.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3385",
@@ -3375,7 +3375,7 @@
       "titulo": "DA ILHA DO COQUEIRO A ILHA SANTA FÉ"
     },
     "3386": {
-      "arquivo_zip": "3386.zip",
+      "arquivo_zip": "3386_1.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3386",
@@ -3529,7 +3529,7 @@
       "titulo": "DA ILHA ACURIZAL À BOCA DA FIGUEIRA"
     },
     "3397": {
-      "arquivo_zip": "3397.zip",
+      "arquivo_zip": "3397_0.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3397",
@@ -3557,7 +3557,7 @@
       "titulo": "DA VOLTA DO ARGOLÃO À VOLTA CANAFRISTA"
     },
     "3399": {
-      "arquivo_zip": "3399.zip",
+      "arquivo_zip": "3399_0.zip",
       "aviso": "2023-14",
       "bsb": true,
       "chart_id": "3399",
@@ -3865,7 +3865,7 @@
       "titulo": "DO ESTIRÃO DA TAQUAREIRA A VOLTA DO BUGIO"
     },
     "3421": {
-      "arquivo_zip": "3421.zip",
+      "arquivo_zip": "3421_0.zip",
       "aviso": "2024-3",
       "bsb": true,
       "chart_id": "3421",
@@ -4033,7 +4033,7 @@
       "titulo": "DO PASSO DO BEIÇUDO AO BARRANCO VERMELHO"
     },
     "3433": {
-      "arquivo_zip": "3433.zip",
+      "arquivo_zip": "3433_0.zip",
       "aviso": "2024-1",
       "bsb": true,
       "chart_id": "3433",
@@ -4047,7 +4047,7 @@
       "titulo": "DO PASSO DO SOLDADO A FIGUEIRA DO TUCUM"
     },
     "3434": {
-      "arquivo_zip": "3434.zip",
+      "arquivo_zip": "3434_0.zip",
       "aviso": "2024-1",
       "bsb": true,
       "chart_id": "3434",
@@ -4061,7 +4061,7 @@
       "titulo": "DA ILHA DO POTE AO PASSO CAMBARÁ"
     },
     "3435": {
-      "arquivo_zip": "3435.zip",
+      "arquivo_zip": "3435_0.zip",
       "aviso": "2024-7",
       "bsb": true,
       "chart_id": "3435",
@@ -4075,7 +4075,7 @@
       "titulo": "DA ILHA DO JAURU VELHO A BAÍA GRANDE"
     },
     "3436": {
-      "arquivo_zip": "3436.zip",
+      "arquivo_zip": "3436_0.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3436",
@@ -4089,7 +4089,7 @@
       "titulo": "DO PASSO SIMÃO NUNES INFERIOR AO FURADO JATOBÁ"
     },
     "3437": {
-      "arquivo_zip": "3437.zip",
+      "arquivo_zip": "3437_0.zip",
       "aviso": "2024-7",
       "bsb": true,
       "chart_id": "3437",
@@ -4159,7 +4159,7 @@
       "titulo": "DA CANCHA PIUVAL A BOCA DO CAIÇARA"
     },
     "3442": {
-      "arquivo_zip": "3442.zip",
+      "arquivo_zip": "3442_1.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "3442",
@@ -4299,7 +4299,7 @@
       "titulo": "DE ARAPIXUNA À ILHA DO PATACHO"
     },
     "4022": {
-      "arquivo_zip": "4022.zip",
+      "arquivo_zip": "4022_0.zip",
       "aviso": "2024-162",
       "bsb": true,
       "chart_id": "4022",
@@ -4341,7 +4341,7 @@
       "titulo": "PARANÁ DE SANTA RITA"
     },
     "4024": {
-      "arquivo_zip": "4024.zip",
+      "arquivo_zip": "4024_0.zip",
       "aviso": "2024-162",
       "bsb": true,
       "chart_id": "4024",
@@ -4355,7 +4355,7 @@
       "titulo": "DA ILHA DE SANTA RITA ÀS ILHAS DO CALDERÃO"
     },
     "4025": {
-      "arquivo_zip": "4025.zip",
+      "arquivo_zip": "4025_0.zip",
       "aviso": "2024-162",
       "bsb": true,
       "chart_id": "4025",
@@ -4369,7 +4369,7 @@
       "titulo": "DAS ILHAS DO CALDERÃO À PARANÁ DO RAMOS"
     },
     "4026": {
-      "arquivo_zip": "4026.zip",
+      "arquivo_zip": "4026_0.zip",
       "aviso": "2024-162",
       "bsb": true,
       "chart_id": "4026",
@@ -4481,7 +4481,7 @@
       "titulo": "DE NOVO REMANSO À ILHA DAS ONÇAS"
     },
     "4032": {
-      "arquivo_zip": "4032.zip",
+      "arquivo_zip": "4032_0.zip",
       "aviso": "2024-",
       "bsb": true,
       "chart_id": "4032",
@@ -4509,7 +4509,7 @@
       "titulo": "PORTO DE MANAUS"
     },
     "4051": {
-      "arquivo_zip": "4051.zip",
+      "arquivo_zip": "4051_0.zip",
       "aviso": "2022-238",
       "bsb": true,
       "chart_id": "4051",
@@ -4523,7 +4523,7 @@
       "titulo": "DA ILHA DO BAIXIO À ILHA DO CARROSO"
     },
     "4052": {
-      "arquivo_zip": "4052.zip",
+      "arquivo_zip": "4052_0.zip",
       "aviso": "2023-95",
       "bsb": true,
       "chart_id": "4052",
@@ -4579,7 +4579,7 @@
       "titulo": "DA ILHA DE CODAJÁS À ILHA TROCARI"
     },
     "4056": {
-      "arquivo_zip": "4056.zip",
+      "arquivo_zip": "4056_1.zip",
       "aviso": "2023-11",
       "bsb": true,
       "chart_id": "4056",
@@ -5167,7 +5167,7 @@
       "titulo": "SANTO ANTÔNIO DE IÇA - TABATINGA"
     },
     "4203": {
-      "arquivo_zip": "4203.zip",
+      "arquivo_zip": "4203_0.zip",
       "aviso": "2019-211",
       "bsb": true,
       "chart_id": "4203",
@@ -5209,7 +5209,7 @@
       "titulo": "DE JARILÂNDIA À ILHA SAUDADE"
     },
     "4213": {
-      "arquivo_zip": "4213.zip",
+      "arquivo_zip": "4213_0.zip",
       "aviso": "2022-160",
       "bsb": true,
       "chart_id": "4213",
@@ -5573,7 +5573,7 @@
       "titulo": "DAS ILHAS DO PRADO À ITAITUBA"
     },
     "4383": {
-      "arquivo_zip": "4383.zip",
+      "arquivo_zip": "4383_0.zip",
       "aviso": "2023-192",
       "bsb": true,
       "chart_id": "4383",
@@ -5601,7 +5601,7 @@
       "titulo": "DA FOZ DO RIO TROMBETAS AO LAGO QUIRIQUIRI"
     },
     "4412": {
-      "arquivo_zip": "4412.zip",
+      "arquivo_zip": "4412_0.zip",
       "aviso": "2024-162",
       "bsb": true,
       "chart_id": "4412",
@@ -5615,7 +5615,7 @@
       "titulo": "DO LAGO QUIRIQUIRI AO LAGO PARU"
     },
     "4413": {
-      "arquivo_zip": "4413.zip",
+      "arquivo_zip": "4413_0.zip",
       "aviso": "2024-162",
       "bsb": true,
       "chart_id": "4413",
@@ -5685,7 +5685,7 @@
       "titulo": "DO LAGO SAMAÚMA AO LAGO MUSSURÁ"
     },
     "4418": {
-      "arquivo_zip": "4418.zip",
+      "arquivo_zip": "4418_0.zip",
       "aviso": "2022-150",
       "bsb": true,
       "chart_id": "4418",
@@ -5727,7 +5727,7 @@
       "titulo": "DA FOZ DO RIO MADEIRA À ILHA DO CAPITARI"
     },
     "4712": {
-      "arquivo_zip": "4712.zip",
+      "arquivo_zip": "4712_0.zip",
       "aviso": "2024-162",
       "bsb": true,
       "chart_id": "4712",
@@ -5741,7 +5741,7 @@
       "titulo": "DA COSTA DA FAZENDINHA À ILHA DO URUCURITUBA"
     },
     "4713": {
-      "arquivo_zip": "4713.zip",
+      "arquivo_zip": "4713_0.zip",
       "aviso": "2024-162",
       "bsb": true,
       "chart_id": "4713",
@@ -6147,7 +6147,7 @@
       "titulo": "DA ILHA DAS TRÊS CASAS AO PORTO SÃO BENEDITO"
     },
     "4742": {
-      "arquivo_zip": "4742.zip",
+      "arquivo_zip": "4742_0.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "4742",
@@ -6175,7 +6175,7 @@
       "titulo": "DA COSTA SÃO PEDRO À ILHA DAS PUPUNHAS"
     },
     "4744": {
-      "arquivo_zip": "4744.zip",
+      "arquivo_zip": "4744_0.zip",
       "aviso": "2019-133",
       "bsb": true,
       "chart_id": "4744",
@@ -6903,7 +6903,7 @@
       "titulo": "BARRA BONITA"
     },
     "BB-6": {
-      "arquivo_zip": "bb-6.zip",
+      "arquivo_zip": "bb-6_0.zip",
       "aviso": "2022-3",
       "bsb": true,
       "chart_id": "BB-6",
@@ -6959,7 +6959,7 @@
       "titulo": "BARRA BONITA"
     },
     "IB-1": {
-      "arquivo_zip": "ib-1.zip",
+      "arquivo_zip": "ib-1_1.zip",
       "aviso": "2024-2",
       "bsb": true,
       "chart_id": "IB-1",
@@ -7029,7 +7029,7 @@
       "titulo": "IBITINGA"
     },
     "IB-6": {
-      "arquivo_zip": "ib-6.zip",
+      "arquivo_zip": "ib-6_1.zip",
       "aviso": null,
       "bsb": true,
       "chart_id": "IB-6",
@@ -7351,7 +7351,7 @@
       "titulo": "PROMISSÃO"
     },
     "PR-10": {
-      "arquivo_zip": "pr-10.zip",
+      "arquivo_zip": "pr-10_0.zip",
       "aviso": "2024-2",
       "bsb": true,
       "chart_id": "PR-10",
@@ -7477,7 +7477,7 @@
       "titulo": "PROMISSÃO"
     },
     "PR-IB": {
-      "arquivo_zip": "pr-ib.zip",
+      "arquivo_zip": "pr-ib_0.zip",
       "aviso": "2024-2",
       "bsb": true,
       "chart_id": "PR-IB",
@@ -7786,7 +7786,7 @@
     }
   },
   "extracted_at": "2026-12-17",
-  "note": "Extração estruturada da página de cartas raster da DHN. Quando chegar um PDF mais novo, regenere este JSON com as mesmas colunas (secao, numero, titulo, arquivo_zip, tamanho, data_arquivo, aviso, status, geotiff) e não commite o PDF. O pipeline usa o nome exato de arquivo_zip. Plantas *PL sem ZIP próprio não entram. 25122geotiff.zip fica com bsb=false.",
+  "note": "Extração estruturada da página de cartas raster da DHN. O campo arquivo_zip reflete o destino real do hyperlink na página da DHN (o arquivo para o qual o link aponta), e não apenas o texto visível, que pode omitir o sufixo _<n>. Quando chegar um PDF mais novo, regenere este JSON com as mesmas colunas (secao, numero, titulo, arquivo_zip, tamanho, data_arquivo, aviso, status, geotiff), gravando esse destino real, e não commite o PDF. O pipeline usa o nome exato de arquivo_zip. Plantas *PL sem ZIP próprio não entram. 25122geotiff.zip fica com bsb=false.",
   "source": "Página de cartas raster da DHN",
   "version": 1
 }
