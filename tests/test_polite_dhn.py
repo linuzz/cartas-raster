@@ -22,6 +22,7 @@ from cartas_raster.dhn import (
     next_suffix_name,
     polite_probe_names,
     records_from_raster_page,
+    unsuffixed_page_fallbacks,
     variant_scan_is_full,
 )
 from cartas_raster.errors import SourceUnavailableError
@@ -34,7 +35,7 @@ from cartas_raster.http_client import (
 )
 from cartas_raster.models import IndexRecord
 from cartas_raster.proposal import require_chart_id, require_zip_name
-from cartas_raster.raster_page import GEOTIFF_ONLY_REASON, chart_id_for_page, document_from_rows
+from cartas_raster.raster_page import GEOTIFF_ONLY_REASON, PAGE_NOTE, chart_id_for_page, document_from_rows
 from cartas_raster.store import load_manifest, load_raster_page, load_variant_cache
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -133,8 +134,15 @@ def test_committed_raster_page_lists_every_bsb_chart_from_the_dhn_table():
     assert charts["TI-NA"]["arquivo_zip"] == "ti-na.zip"
     assert charts["4015"]["arquivo_zip"] == "4015.zip"
     for number in ("3330", "3381", "3382", "3385", "3386", "3442", "4056"):
-        assert charts[number]["arquivo_zip"] == f"{number}.zip"
+        assert charts[number]["arquivo_zip"] == f"{number}_1.zip"
         assert charts[number]["bsb"] is True
+    assert charts["BB-6"]["arquivo_zip"] == "bb-6_0.zip"
+    assert charts["IB-1"]["arquivo_zip"] == "ib-1_1.zip"
+    assert charts["IB-6"]["arquivo_zip"] == "ib-6_1.zip"
+    assert charts["PR-10"]["arquivo_zip"] == "pr-10_0.zip"
+    assert charts["PR-IB"]["arquivo_zip"] == "pr-ib_0.zip"
+    assert page["note"] == PAGE_NOTE
+    assert "destino real do hyperlink" in page["note"]
     for zip_name in LOWERCASE_ZIPS:
         match = [entry for entry in charts.values() if entry["arquivo_zip"] == zip_name]
         assert len(match) == 1
@@ -145,7 +153,7 @@ def test_committed_raster_page_lists_every_bsb_chart_from_the_dhn_table():
     assert charts["221"]["arquivo_zip"] == "221_9.zip"
     assert charts["1003"]["arquivo_zip"] == "1003_1.zip"
     assert charts["4011"]["arquivo_zip"] == "4011_.zip"
-    assert charts["23600"]["arquivo_zip"] == "23600.zip"
+    assert charts["23600"]["arquivo_zip"] == "23600_0.zip"
     assert not any(chart_id.endswith("PL") for chart_id in charts)
     rebuilt = document_from_rows(
         [
@@ -237,10 +245,10 @@ def test_known_names_keep_the_validated_zip_and_only_one_next_suffix():
     assert "4011_.zip" in names and "4011.zip" in names
     assert "1003_1.zip" in names and "1003.zip" in names and "1003_2.zip" in names
     assert "1003_3.zip" not in names
-    assert "23600.zip" in names and "23600_0.zip" in names and "23600_1.zip" in names
-    assert "23600_2.zip" not in names
-    assert "110.zip" in names and "110_0.zip" in names and "110_1.zip" in names
-    assert "110_2.zip" not in names
+    assert "23600_0.zip" in names and "23600_1.zip" in names
+    assert "23600.zip" not in names and "23600_2.zip" not in names
+    assert "110_0.zip" in names and "110_1.zip" in names
+    assert "110.zip" not in names and "110_2.zip" not in names
     reasons = {item.chart_id: item.reason for item in unresolved}
     assert reasons["25122"] == GEOTIFF_ONLY_REASON
     assert reasons["52PL"].startswith("coberta pela carta 52")
@@ -283,6 +291,107 @@ def test_full_scan_still_walks_suffixes_and_known_mode_does_not():
     monthly = Transport()
     DhnCatalog(monthly, raster_page=page, full_scan=True)._resolve([_record("1636")])
     assert monthly.names[:4] == ["1636.zip", "1636_0.zip", "1636_1.zip", "1636_2.zip"]
+
+
+def _status_transport(responses: dict[str, int]):
+    class Transport:
+        def __init__(self):
+            self.names: list[str] = []
+
+        def head(self, url, **_kwargs):
+            name = url.rsplit("/", 1)[-1]
+            self.names.append(name)
+            status = responses.get(name, 404)
+            if status == 304:
+                return HeadResult(304, {"etag": '"abc"'}, url)
+            if status != 200:
+                return HeadResult(status, {}, url)
+            return HeadResult(
+                200,
+                {
+                    "content-type": "application/zip",
+                    "content-length": "10",
+                    "etag": '"abc"',
+                    "last-modified": "Mon, 02 Dec 2024 13:37:07 GMT",
+                },
+                url,
+            )
+
+    return Transport()
+
+
+def test_unsuffixed_404_tries_0_1_and_2_without_stopping_on_the_first_404():
+    """<base>.zip 404, <base>_0.zip 404, <base>_1.zip 200 still finds the chart."""
+    assert unsuffixed_page_fallbacks("3330.zip", [], 404) == [
+        "3330_0.zip",
+        "3330_1.zip",
+        "3330_2.zip",
+    ]
+    assert unsuffixed_page_fallbacks("3330_1.zip", [], 404) == []
+    assert unsuffixed_page_fallbacks("3330.zip", ["3330_5.zip"], 404) == []
+    page = {"charts": {"3330": {"bsb": True, "arquivo_zip": "3330.zip", "titulo": "Carta 3330"}}}
+    transport = _status_transport(
+        {
+            "3330.zip": 404,
+            "3330_0.zip": 404,
+            "3330_1.zip": 200,
+            "3330_2.zip": 404,
+        }
+    )
+    charts, unresolved, heads = DhnCatalog(transport, raster_page=page, known_files={})._resolve(
+        [_record("3330")]
+    )
+    assert transport.names == ["3330.zip", "3330_0.zip", "3330_1.zip", "3330_2.zip"]
+    assert heads == 4
+    assert unresolved == []
+    assert [item.zip_name for item in charts[0].variants] == ["3330_1.zip"]
+
+
+@pytest.mark.parametrize("status", [200, 304])
+def test_unsuffixed_page_hit_does_not_request_suffix_fallbacks(status):
+    assert unsuffixed_page_fallbacks("3330.zip", [], status) == []
+    page = {"charts": {"3330": {"bsb": True, "arquivo_zip": "3330.zip", "titulo": "Carta 3330"}}}
+    known: dict = {}
+    if status == 304:
+        known = {
+            "3330": {
+                "3330.zip": {
+                    "etag": '"abc"',
+                    "last_modified": "Mon, 02 Dec 2024 13:37:07 GMT",
+                    "content_length": 10,
+                }
+            }
+        }
+    transport = _status_transport({"3330.zip": status})
+    charts, unresolved, _heads = DhnCatalog(transport, raster_page=page, known_files=known)._resolve(
+        [_record("3330")]
+    )
+    assert transport.names == ["3330.zip"]
+    assert unresolved == []
+    assert [item.zip_name for item in charts[0].variants] == ["3330.zip"]
+    assert charts[0].variants[0].content_length == 10
+
+
+def test_known_zip_does_not_open_the_blind_suffix_fallback_on_page_404():
+    page = {"charts": {"110": {"bsb": True, "arquivo_zip": "110.zip", "titulo": "Carta"}}}
+    known = {
+        "110": {
+            "110_5.zip": {
+                "etag": '"abc"',
+                "last_modified": "Mon, 02 Dec 2024 13:37:07 GMT",
+                "content_length": 10,
+            }
+        }
+    }
+    transport = _status_transport({"110.zip": 404, "110_5.zip": 200, "110_6.zip": 404})
+    charts, unresolved, _heads = DhnCatalog(transport, raster_page=page, known_files=known)._resolve(
+        [_record("110")]
+    )
+    assert transport.names == ["110.zip", "110_5.zip", "110_6.zip"]
+    assert "110_0.zip" not in transport.names
+    assert "110_2.zip" not in transport.names
+    assert unresolved == []
+    assert charts[0].variants[0].zip_name == "110_5.zip"
 
 
 def test_304_reuses_saved_length_when_nginx_omits_content_length():

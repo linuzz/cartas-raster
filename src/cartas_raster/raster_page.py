@@ -2,8 +2,10 @@
 
 The weekly job does not fetch that page. When a newer PDF arrives, replace
 ``data/raster_page.json`` (same columns as the extraction) and leave the PDF
-out of git. The pipeline then HEADs the exact ``.zip`` name instead of guessing
-``_0``, ``_1``, ``_2``...
+out of git. ``arquivo_zip`` is the real hyperlink target on that page, not the
+visible label (which often drops a ``_<n>`` suffix). The pipeline HEADs that
+exact name. An unsuffixed name that answers HTTP 404 for a chart with no saved
+file is followed by ``_0``, ``_1`` and ``_2``.
 """
 
 from __future__ import annotations
@@ -17,6 +19,16 @@ GEOTIFF_ONLY_REASON = (
 )
 _HS_NUMBER = re.compile(r"^HS-[A-Z]+[0-9]+$")
 _DATE = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{4})$")
+PAGE_NOTE = (
+    "Extração estruturada da página de cartas raster da DHN. "
+    "O campo arquivo_zip reflete o destino real do hyperlink na página da DHN "
+    "(o arquivo para o qual o link aponta), e não apenas o texto visível, que "
+    "pode omitir o sufixo _<n>. Quando chegar um PDF mais novo, regenere este "
+    "JSON com as mesmas colunas (secao, numero, titulo, arquivo_zip, tamanho, "
+    "data_arquivo, aviso, status, geotiff), gravando esse destino real, e não "
+    "commite o PDF. O pipeline usa o nome exato de arquivo_zip. Plantas *PL "
+    "sem ZIP próprio não entram. 25122geotiff.zip fica com bsb=false."
+)
 
 
 def _fold(text: str) -> str:
@@ -94,14 +106,7 @@ def document_from_rows(rows, *, extracted_at: str = "2026-12-17") -> dict:
     return {
         "charts": charts,
         "extracted_at": extracted_at,
-        "note": (
-            "Extração estruturada da página de cartas raster da DHN. "
-            "Quando chegar um PDF mais novo, regenere este JSON com as mesmas "
-            "colunas (secao, numero, titulo, arquivo_zip, tamanho, data_arquivo, "
-            "aviso, status, geotiff) e não commite o PDF. O pipeline usa o nome "
-            "exato de arquivo_zip. Plantas *PL sem ZIP próprio não entram. "
-            "25122geotiff.zip fica com bsb=false."
-        ),
+        "note": PAGE_NOTE,
         "source": "Página de cartas raster da DHN",
         "version": 1,
     }
