@@ -4,7 +4,7 @@ import random
 import ssl
 import time
 import urllib.error
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -431,6 +431,27 @@ def test_variant_scan_flag_and_first_monday():
         variant_scan_is_full("semanal")
 
 
+def test_monthly_scan_uses_brasilia_on_the_scheduled_night(monkeypatch):
+    """Monday 21:15 in Brasília is Tuesday 00:15 UTC, when the weekly cron fires."""
+
+    def at(moment: datetime) -> None:
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                if tz is None:
+                    return moment.replace(tzinfo=None)
+                return moment.astimezone(tz)
+
+        monkeypatch.setattr("cartas_raster.dhn.datetime", Clock)
+
+    # 8 Dec 2026 00:15 UTC is still Monday 7 Dec 21:15 in Brasília (first Monday).
+    at(datetime(2026, 12, 8, 0, 15, tzinfo=timezone.utc))
+    assert variant_scan_is_full("monthly") is True
+    # 15 Dec 2026 00:15 UTC is Monday 14 Dec 21:15 in Brasília, not the first Monday.
+    at(datetime(2026, 12, 15, 0, 15, tzinfo=timezone.utc))
+    assert variant_scan_is_full("monthly") is False
+
+
 def test_health_probe_uses_a_zip_from_the_page_the_manifest_or_1011():
     """The directory URL redirects off the allowlist. The probe must be a real ZIP."""
     assert "www.marinha.mil.br" not in ALLOWED_HOSTS
@@ -700,7 +721,9 @@ def test_unavailable_run_exits_3(monkeypatch, tmp_path, capsys):
 
 def test_update_workflow_does_not_publish_when_the_update_fails():
     text = (ROOT / ".github" / "workflows" / "update.yml").read_text(encoding="utf-8")
-    assert 'cron: "0 6 * * 1"' in text
+    assert 'cron: "15 0 * * 2"' in text
+    assert "21:15" in text
+    assert "America/Sao_Paulo" in text
     assert '[ "$code" -eq 0 ] && [ "$RUN_MODE" = "auto" ]' in text
     assert "if: always()" not in text
     assert "steps.outcome.outcome == 'success'" in text

@@ -2,8 +2,10 @@ name: Atualizar cartas raster
 
 on:
   schedule:
-    # Segunda-feira, 06:00 UTC. Uma vez por semana.
-    - cron: "0 6 * * 1"
+    # Segunda-feira 21:15 America/Sao_Paulo (UTC-3) = terça-feira 00:15 UTC.
+    # Minuto 15 foge da fila da hora cheia no GitHub Actions.
+    # A DHN costuma ficar em manutenção na segunda-feira durante o dia.
+    - cron: "15 0 * * 2"
   workflow_dispatch:
     inputs:
       update_mode:

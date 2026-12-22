@@ -95,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
         "--variant-scan",
         choices=("known", "full", "monthly"),
         default=None,
-        help="known consulta os ZIPs já sabidos; full varre sufixos; monthly varre na primeira segunda do mês",
+        help="known consulta os ZIPs já sabidos; full varre sufixos; monthly varre na primeira segunda do mês (horário de Brasília)",
     )
 
     publish = sub.add_parser("publish-merged", help="Publica a carta de um PR mesclado")
