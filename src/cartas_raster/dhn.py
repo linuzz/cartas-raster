@@ -17,10 +17,10 @@ Two official surfaces, verified against the live site:
   has no name in the manifest or the variant cache, the same run also HEADs
   ``<base>_0.zip``, ``<base>_1.zip`` and ``<base>_2.zip`` without stopping at
   the first 404. A 200 or 304 on the page file does not add those requests.
-  A full scan (flag or the first Monday of the month) still walks the suffix
-  sequence. The newest BSB edition is chosen later. HTML pages on
-  ``www.marinha.mil.br`` are not fetched. ``data/source_overrides.json`` can
-  add one extra file name.
+  A full scan (flag, or the first Monday of the month in America/Sao_Paulo)
+  still walks the suffix sequence. The newest BSB edition is chosen later.
+  HTML pages on ``www.marinha.mil.br`` are not fetched.
+  ``data/source_overrides.json`` can add one extra file name.
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ import os
 import re
 import urllib.error
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Protocol
 from urllib.parse import urlsplit
 
@@ -277,11 +277,19 @@ def known_zip_metadata(manifest: dict | None, variant_cache: dict | None) -> dic
     return found
 
 
+# Brasília stays at UTC-3 (no daylight saving). GitHub cron is UTC, so the
+# Monday 21:15 America/Sao_Paulo run is already Tuesday there.
+BRASILIA = timezone(timedelta(hours=-3))
+
+
 def variant_scan_is_full(mode: str | None, today: date | None = None) -> bool:
     """``full`` always walks suffixes. ``monthly`` does it on the first Monday.
 
-    The default (empty or ``known``) only HEADs names already on the page, in
-    the manifest or in the variant cache, plus one next suffix.
+    That Monday is the calendar day in America/Sao_Paulo (fixed UTC-3). The
+    weekly job runs Monday 21:15 there, which is already Tuesday in UTC, so a
+    UTC date would never see that night as Monday. The default (empty or
+    ``known``) only HEADs names already on the page, in the manifest or in the
+    variant cache, plus one next suffix.
     """
     text = (mode or "").strip().lower()
     if text in {"", "known"}:
@@ -289,7 +297,7 @@ def variant_scan_is_full(mode: str | None, today: date | None = None) -> bool:
     if text in {"full", "true", "1", "yes"}:
         return True
     if text == "monthly":
-        current = today or datetime.now(timezone.utc).date()
+        current = today if today is not None else datetime.now(BRASILIA).date()
         return current.weekday() == 0 and current.day <= 7
     raise SourceLayoutError(
         f"VARIANT_SCAN inválido: {mode}. Use known, full ou monthly. Nada foi publicado."
