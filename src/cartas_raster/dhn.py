@@ -48,6 +48,20 @@ MIN_INDEX_COUNT = 400
 MAX_TITLE_FAILURE_RATIO = 0.15
 MIN_RESOLVED_RATIO = 0.70
 PAGE_SIZE = 100
+# GeoNetwork JSON pages are small. 25 s of read time still covers a slow
+# index; two attempts stop a hung host from burning several minutes at the
+# assets default of 60 s × 4 retries. These limits apply only to IDEM.
+IDEM_READ_TIMEOUT = 25.0
+IDEM_RETRIES = 2
+_INDEX_FAILURES = (
+    SourceLayoutError,
+    SourceUnavailableError,
+    TimeoutError,
+    OSError,
+    urllib.error.URLError,
+    json.JSONDecodeError,
+    UnicodeDecodeError,
+)
 
 # The DHN title is usually "Carta Nautica Raster 1:25.000 – Nome – Carta 3332",
 # but a few records omit a word or the spaces around the dash.
@@ -97,6 +111,7 @@ class Discovery:
     index_count: int
     head_requests: int = 0
     catalogue_pdf_url: str | None = None
+    index_fallback: bool = False
 
     @property
     def files(self) -> list[RemoteFile]:
@@ -330,6 +345,95 @@ def records_from_raster_page(page: dict, existing: set[str]) -> list[IndexRecord
                 revision_date=entry.get("data_arquivo"),
                 change_date=None,
                 page_url=None,
+            )
+        )
+    return records
+
+
+def _paper_cache_url(paper_cache: dict | None) -> str | None:
+    if not isinstance(paper_cache, dict):
+        return None
+    url = paper_cache.get("url")
+    return url if isinstance(url, str) and url.strip() else None
+
+
+def _paper_maps(paper_cache: dict | None) -> tuple[dict, dict]:
+    if not isinstance(paper_cache, dict):
+        return {}, {}
+    titles = paper_cache.get("titles") if isinstance(paper_cache.get("titles"), dict) else {}
+    scales = paper_cache.get("scales") if isinstance(paper_cache.get("scales"), dict) else {}
+    return titles, scales
+
+
+def _paper_lookup(table: dict, chart_id: str):
+    if chart_id in table:
+        return table[chart_id]
+    if chart_id.endswith("PL") and len(chart_id) > 2:
+        return table.get(chart_id[:-2])
+    return None
+
+
+def records_from_local_sources(
+    raster_page: dict | None,
+    manifest: dict | None,
+    variant_cache: dict | None,
+    paper_cache: dict | None,
+    known_files: dict | None = None,
+) -> list[IndexRecord]:
+    """Chart list used when GeoNetwork does not answer.
+
+    Identifiers come from the page snapshot, the published manifest, the
+    variant cache and names already probed. Title, scale, uuid and
+    ``change_date`` prefer the manifest, then the page, then the paper
+    catalogue, so a missing index does not rewrite published metadata.
+    """
+    page_charts = (raster_page or {}).get("charts") if isinstance(raster_page, dict) else {}
+    if not isinstance(page_charts, dict):
+        page_charts = {}
+    manifest_charts = (manifest or {}).get("charts") if isinstance(manifest, dict) else {}
+    if not isinstance(manifest_charts, dict):
+        manifest_charts = {}
+    cache_charts = (variant_cache or {}).get("charts") if isinstance(variant_cache, dict) else {}
+    if not isinstance(cache_charts, dict):
+        cache_charts = {}
+    titles, scales = _paper_maps(paper_cache)
+
+    ids: set[str] = set()
+    for chart_id, entry in page_charts.items():
+        if not isinstance(entry, dict) or entry.get("bsb") is False or not entry.get("arquivo_zip"):
+            continue
+        ids.add(str(chart_id))
+    ids.update(str(chart_id) for chart_id in manifest_charts)
+    ids.update(str(chart_id) for chart_id in cache_charts)
+    if isinstance(known_files, dict):
+        ids.update(str(chart_id) for chart_id in known_files)
+
+    records: list[IndexRecord] = []
+    for chart_id in sorted(ids):
+        page = page_charts.get(chart_id) if isinstance(page_charts.get(chart_id), dict) else {}
+        stored = manifest_charts.get(chart_id) if isinstance(manifest_charts.get(chart_id), dict) else {}
+        paper_title = _paper_lookup(titles, chart_id)
+        paper_scale = _paper_lookup(scales, chart_id)
+        name = stored.get("name") or page.get("titulo") or paper_title or f"Carta {chart_id}"
+        title = stored.get("official_title") or stored.get("title") or str(name)
+        scale = stored.get("scale") if isinstance(stored.get("scale"), int) else None
+        scale_label = f"1:{scale}" if scale else None
+        if scale is None and paper_scale:
+            scale_label = str(paper_scale)
+            scale = scale_denominator(scale_label)
+        records.append(
+            IndexRecord(
+                chart_id=chart_id,
+                token=str(page.get("numero") or stored.get("number") or chart_id),
+                name=str(name),
+                scale=scale,
+                scale_label=scale_label,
+                title=str(title),
+                uuid=str(stored.get("uuid") or f"local-{chart_id}"),
+                status="local",
+                revision_date=page.get("data_arquivo") or stored.get("source_date"),
+                change_date=stored.get("change_date"),
+                page_url=stored.get("page_url"),
             )
         )
     return records
@@ -621,22 +725,54 @@ class DhnCatalog:
         raster_page: dict | None = None,
         known_files: dict[str, dict[str, dict]] | None = None,
         full_scan: bool = False,
+        manifest: dict | None = None,
+        paper_cache: dict | None = None,
+        variant_cache: dict | None = None,
     ):
         self.transport = transport
         self.overrides = overrides or {}
         self.raster_page = raster_page
         self.known_files = known_files or {}
         self.full_scan = full_scan
+        self.manifest = manifest
+        self.paper_cache = paper_cache
+        self.variant_cache = variant_cache
 
     def discover(self, excluded: set[str] | None = None) -> Discovery:
         self._health_check()
-        raw_items, count = self._collect_index()
-        records, failures = records_from_metadata(raw_items)
-        assert_index_sane(count, records, failures)
-        records, conflicts = _drop_duplicate_ids(records)
         excluded_ids = set(excluded or ())
+        index_fallback = False
+        catalogue_pdf_url = None
+        try:
+            raw_items, count = self._collect_index()
+            records, failures = records_from_metadata(raw_items)
+            assert_index_sane(count, records, failures)
+            catalogue_pdf_url = newest_catalogue_url(catalogue_links(raw_items))
+        except _INDEX_FAILURES as exc:
+            records = records_from_local_sources(
+                self.raster_page,
+                self.manifest,
+                self.variant_cache,
+                self.paper_cache,
+                self.known_files,
+            )
+            if not records:
+                raise
+            print(
+                "AVISO: o índice GeoNetwork em idem.marinha.mil.br falhou "
+                f"({exc}). A execução segue com data/raster_page.json, "
+                "data/catalogue_pdf.json e o manifesto/cache de variantes locais. "
+                "Nenhuma carta será aposentada só porque o IDEM não respondeu.",
+                flush=True,
+            )
+            failures = []
+            count = len(records)
+            catalogue_pdf_url = _paper_cache_url(self.paper_cache)
+            index_fallback = True
+            raw_items = []
+        records, conflicts = _drop_duplicate_ids(records)
         records, conflicts = _drop_excluded_records(records, conflicts, excluded_ids)
-        if self.raster_page:
+        if self.raster_page and not index_fallback:
             existing = {record.chart_id for record in records}
             existing.update(item.chart_id for item in conflicts)
             records.extend(records_from_raster_page(self.raster_page, existing | excluded_ids))
@@ -665,7 +801,8 @@ class DhnCatalog:
             unresolved=unresolved,
             index_count=count,
             head_requests=head_requests,
-            catalogue_pdf_url=newest_catalogue_url(catalogue_links(raw_items)),
+            catalogue_pdf_url=catalogue_pdf_url,
+            index_fallback=index_fallback,
         )
 
     def _collect_index(self) -> tuple[list[dict], int]:
@@ -961,20 +1098,36 @@ class DhnCatalog:
         )
 
     def _get_json(self, url: str) -> dict:
-        result = self.transport.get(url)
+        result = self._idem_get(url)
         if result.status != 200:
             raise SourceLayoutError(
-                f"O índice da DHN respondeu HTTP {result.status} em {url}. Nada foi publicado."
+                f"O índice da DHN respondeu HTTP {result.status} em {url}."
             )
         try:
             payload = json.loads(result.body.decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise SourceLayoutError(
-                "O índice da DHN não devolveu JSON. Nada foi publicado."
+                "O índice da DHN não devolveu JSON."
             ) from exc
         if not isinstance(payload, dict):
             raise SourceLayoutError("O índice da DHN não devolveu um objeto JSON.")
         return payload
+
+    def _idem_get(self, url: str):
+        """GET the GeoNetwork index with a short timeout that does not trip the assets breaker."""
+        getter = self.transport.get
+        try:
+            return getter(
+                url,
+                timeout=IDEM_READ_TIMEOUT,
+                retries=IDEM_RETRIES,
+                count_circuit=False,
+            )
+        except TypeError:
+            try:
+                return getter(url, timeout=IDEM_READ_TIMEOUT, retries=IDEM_RETRIES)
+            except TypeError:
+                return getter(url)
 
 
 def _looks_like_raster(item: dict) -> bool:

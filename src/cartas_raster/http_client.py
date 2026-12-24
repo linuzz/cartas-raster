@@ -273,9 +273,20 @@ class UrllibTransport:
         )
         return HeadResult(status, headers, final)
 
-    def get(self, url: str, *, timeout: float | None = None, retries: int | None = None) -> GetResult:
+    def get(
+        self,
+        url: str,
+        *,
+        timeout: float | None = None,
+        retries: int | None = None,
+        count_circuit: bool = True,
+    ) -> GetResult:
         status, headers, body, final = self._request(
-            url, method="GET", timeout=timeout, retries=retries
+            url,
+            method="GET",
+            timeout=timeout,
+            retries=retries,
+            count_circuit=count_circuit,
         )
         return GetResult(status, headers, body, final)
 
@@ -286,6 +297,7 @@ class UrllibTransport:
         timeout: float | None = None,
         retries: int | None = None,
         extra_headers: dict[str, str] | None = None,
+        count_circuit: bool = True,
     ) -> tuple[int, dict[str, str], bytes, str]:
         require_marinha_https(url)
         delay = 1.0
@@ -307,14 +319,16 @@ class UrllibTransport:
                 raise
             except (urllib3.exceptions.HTTPError, TimeoutError, OSError, ssl.SSLError) as exc:
                 last_error = exc
-                self._note_failure("falha de conexão")
+                if count_circuit:
+                    self._note_failure("falha de conexão")
                 if attempt == attempts:
                     raise urllib.error.URLError(str(exc)) from exc
                 self._sleep_backoff(delay)
                 delay = min(_MAX_RETRY_WAIT, max(delay, 1.0) * 2)
                 continue
             if status == 403 or status in _RETRY_STATUS:
-                self._note_failure(f"HTTP {status}")
+                if count_circuit:
+                    self._note_failure(f"HTTP {status}")
                 if status in _SLOWDOWN_STATUS:
                     self._penalize()
                 limit = self.forbidden_attempts if status == 403 else attempts
@@ -324,7 +338,8 @@ class UrllibTransport:
                     delay = min(_MAX_RETRY_WAIT, max(delay, 1.0) * 2)
                     continue
                 return status, response_headers, body, final
-            self._note_success()
+            if count_circuit:
+                self._note_success()
             return status, response_headers, body, final
         raise RuntimeError(f"falha ao acessar {url}: {last_error}")
 

@@ -70,9 +70,11 @@ from cartas_raster.store import (
     load_excluded,
     load_manifest,
     load_overrides,
+    load_json,
     load_raster_page,
     load_rejected,
     save_json,
+    CATALOGUE_PDF_CACHE,
 )
 
 DEFAULT_REPOSITORY = "linuzz/cartas-raster"
@@ -165,11 +167,15 @@ def run_update(args) -> int:
         raster_page=load_raster_page(root),
         known_files=known_zip_metadata(manifest, variant_cache),
         full_scan=variant_scan_is_full(scan_mode),
+        manifest=manifest,
+        paper_cache=load_json(root / CATALOGUE_PDF_CACHE, {}),
+        variant_cache=variant_cache,
     )
     print("Lendo o índice de cartas raster da DHN…")
     discovery = catalog.discover(excluded_ids)
+    origem = "índice local (IDEM indisponível)" if discovery.index_fallback else "Índice"
     print(
-        f"Índice: {discovery.index_count} registros; "
+        f"{origem}: {discovery.index_count} registros; "
         f"{len(discovery.charts)} cartas com ZIP; "
         f"{len(discovery.unresolved)} sem arquivo; "
         f"{discovery.head_requests} HEADs de variantes."
