@@ -55,6 +55,8 @@ def manifest_entry(chart: PreparedChart) -> dict:
     name = record.name
     if record.status == "paper" and info.name:
         name = info.name.strip()
+    elif record.status == "local" and info.name and str(record.uuid).startswith("local-"):
+        name = info.name.strip()
     title = name
     if scale:
         title = f"{title} ({scale})"
