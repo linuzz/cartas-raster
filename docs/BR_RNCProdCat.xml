@@ -2,11 +2,11 @@
 <RncProductCatalog>
   <header>
     <title>Cartas Raster DHN — catálogo não oficial (linuzz/cartas-raster)</title>
-    <date_created>2026-12-18</date_created>
-    <time_created>00:18:44</time_created>
-    <date_valid>2026-12-18</date_valid>
-    <time_valid>00:18:44</time_valid>
-    <dt_valid>2026-12-18T00:18:44Z</dt_valid>
+    <date_created>2026-12-24</date_created>
+    <time_created>14:50:06</time_created>
+    <date_valid>2026-12-24</date_valid>
+    <time_valid>14:50:06</time_valid>
+    <dt_valid>2026-12-24T14:50:06Z</dt_valid>
     <ref_spec>Rnc Product Catalog</ref_spec>
     <ref_spec_vers>1.0</ref_spec_vers>
     <s62AgencyCode>83</s62AgencyCode>
@@ -2720,6 +2720,18 @@
     <target_filename>3329_0.zip</target_filename>
   </chart>
   <chart>
+    <number>3330</number>
+    <title>DO PUERTO RISSO A ISLA DALMACIA (1:25000)</title>
+    <source_edition>3</source_edition>
+    <raster_edition>3</raster_edition>
+    <source_date>06/29/2023</source_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_3330.zip</zipfile_location>
+    <zipfile_datetime>20241202_134136</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:41:36Z</zipfile_datetime_iso8601>
+    <zipfile_size>165660</zipfile_size>
+    <target_filename>3330_1.zip</target_filename>
+  </chart>
+  <chart>
     <number>3331</number>
     <title>Da Isla Dalmacia a Isla San Roque (1:25000)</title>
     <source_edition>3</source_edition>
@@ -3413,6 +3425,30 @@
     <target_filename>3380.zip</target_filename>
   </chart>
   <chart>
+    <number>3381</number>
+    <title>DA ILHA VERDE À ILHA PARAGUAI MIRIM (1:10000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>10/05/2010</source_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_3381.zip</zipfile_location>
+    <zipfile_datetime>20241202_134136</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:41:36Z</zipfile_datetime_iso8601>
+    <zipfile_size>162502</zipfile_size>
+    <target_filename>3381_1.zip</target_filename>
+  </chart>
+  <chart>
+    <number>3382</number>
+    <title>DO RIO PARAGUAI MIRIM À ILHA BAGUARI (1:10000)</title>
+    <source_edition>2</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>10/31/2023</source_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_3382.zip</zipfile_location>
+    <zipfile_datetime>20241202_134109</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:41:09Z</zipfile_datetime_iso8601>
+    <zipfile_size>223521</zipfile_size>
+    <target_filename>3382_1.zip</target_filename>
+  </chart>
+  <chart>
     <number>3383</number>
     <title>Do Passo Baguari à Volta da Sucuri (1:10000)</title>
     <source_edition>2</source_edition>
@@ -3435,6 +3471,30 @@
     <zipfile_datetime_iso8601>2024-12-02T13:41:09Z</zipfile_datetime_iso8601>
     <zipfile_size>213994</zipfile_size>
     <target_filename>3384_0.zip</target_filename>
+  </chart>
+  <chart>
+    <number>3385</number>
+    <title>DA ILHA DO COQUEIRO À ILHA SANTA FÉ (1:10000)</title>
+    <source_edition>2</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>12/20/2017</source_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_3385.zip</zipfile_location>
+    <zipfile_datetime>20241202_134136</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:41:36Z</zipfile_datetime_iso8601>
+    <zipfile_size>193966</zipfile_size>
+    <target_filename>3385_1.zip</target_filename>
+  </chart>
+  <chart>
+    <number>3386</number>
+    <title>DA ILHA SANTA FÉ AO CÓRREGO DO MATA CACHORRO (1:10000)</title>
+    <source_edition>2</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>03/27/2024</source_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_3386.zip</zipfile_location>
+    <zipfile_datetime>20241202_134136</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:41:36Z</zipfile_datetime_iso8601>
+    <zipfile_size>210789</zipfile_size>
+    <target_filename>3386_1.zip</target_filename>
   </chart>
   <chart>
     <number>3387</number>
@@ -4179,6 +4239,18 @@
     <target_filename>3441_1.zip</target_filename>
   </chart>
   <chart>
+    <number>3442</number>
+    <title>DO POSTO AGRÍCOLA  A CÁCERES (1:10000)</title>
+    <source_edition>2</source_edition>
+    <raster_edition>2</raster_edition>
+    <source_date>07/17/2017</source_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_3442.zip</zipfile_location>
+    <zipfile_datetime>20241202_133846</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:38:46Z</zipfile_datetime_iso8601>
+    <zipfile_size>245300</zipfile_size>
+    <target_filename>3442_1.zip</target_filename>
+  </chart>
+  <chart>
     <number>4011</number>
     <title>DE MACAPÁ À ILHA SALVADOR</title>
     <source_edition>1</source_edition>
@@ -4585,6 +4657,21 @@
     <zipfile_datetime_iso8601>2024-12-02T13:41:19Z</zipfile_datetime_iso8601>
     <zipfile_size>314173</zipfile_size>
     <target_filename>4055.zip</target_filename>
+  </chart>
+  <chart>
+    <number>4056</number>
+    <title>DA ILHA TROCARI À COARI (1:100000)</title>
+    <source_edition>1</source_edition>
+    <raster_edition>1</raster_edition>
+    <ntm_edition>2023</ntm_edition>
+    <source_date>12/15/2022</source_date>
+    <ntm_date>04/24/2023</ntm_date>
+    <ntm_edition_last_correction>2023-11</ntm_edition_last_correction>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_4056.zip</zipfile_location>
+    <zipfile_datetime>20241202_134036</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:40:36Z</zipfile_datetime_iso8601>
+    <zipfile_size>288984</zipfile_size>
+    <target_filename>4056_1.zip</target_filename>
   </chart>
   <chart>
     <number>410</number>
@@ -6848,6 +6935,21 @@
     <target_filename>bb-5.zip</target_filename>
   </chart>
   <chart>
+    <number>BB-6</number>
+    <title>BB-6</title>
+    <source_edition>2</source_edition>
+    <raster_edition>1</raster_edition>
+    <ntm_edition>2022</ntm_edition>
+    <source_date>12/12/2012</source_date>
+    <ntm_date>03/20/2023</ntm_date>
+    <ntm_edition_last_correction>2022-3</ntm_edition_last_correction>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_BB-6.zip</zipfile_location>
+    <zipfile_datetime>20241202_134031</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:40:31Z</zipfile_datetime_iso8601>
+    <zipfile_size>159204</zipfile_size>
+    <target_filename>bb-6_0.zip</target_filename>
+  </chart>
+  <chart>
     <number>BB-7</number>
     <title>BARRA BONITA</title>
     <source_edition>2</source_edition>
@@ -6882,6 +6984,21 @@
     <zipfile_datetime_iso8601>2024-12-02T13:39:33Z</zipfile_datetime_iso8601>
     <zipfile_size>94063</zipfile_size>
     <target_filename>bb-9.zip</target_filename>
+  </chart>
+  <chart>
+    <number>IB-1</number>
+    <title>IB-1</title>
+    <source_edition>2</source_edition>
+    <raster_edition>1</raster_edition>
+    <ntm_edition>2024</ntm_edition>
+    <source_date>12/12/2012</source_date>
+    <ntm_date>07/10/2024</ntm_date>
+    <ntm_edition_last_correction>2024-2</ntm_edition_last_correction>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_IB-1.zip</zipfile_location>
+    <zipfile_datetime>20241202_134150</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:41:50Z</zipfile_datetime_iso8601>
+    <zipfile_size>292370</zipfile_size>
+    <target_filename>ib-1_1.zip</target_filename>
   </chart>
   <chart>
     <number>IB-2</number>
@@ -6933,6 +7050,18 @@
     <zipfile_datetime_iso8601>2024-12-02T13:39:33Z</zipfile_datetime_iso8601>
     <zipfile_size>135245</zipfile_size>
     <target_filename>ib-5.zip</target_filename>
+  </chart>
+  <chart>
+    <number>IB-6</number>
+    <title>IB-6</title>
+    <source_edition>2</source_edition>
+    <raster_edition>1</raster_edition>
+    <source_date>12/12/2012</source_date>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_IB-6.zip</zipfile_location>
+    <zipfile_datetime>20241202_133933</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:39:33Z</zipfile_datetime_iso8601>
+    <zipfile_size>133019</zipfile_size>
+    <target_filename>ib-6_1.zip</target_filename>
   </chart>
   <chart>
     <number>IB-7</number>
@@ -7199,6 +7328,21 @@
     <target_filename>pr-1.zip</target_filename>
   </chart>
   <chart>
+    <number>PR-10</number>
+    <title>PR-10</title>
+    <source_edition>2</source_edition>
+    <raster_edition>1</raster_edition>
+    <ntm_edition>2024</ntm_edition>
+    <source_date>12/12/2012</source_date>
+    <ntm_date>07/10/2024</ntm_date>
+    <ntm_edition_last_correction>2024-2</ntm_edition_last_correction>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_PR-10.zip</zipfile_location>
+    <zipfile_datetime>20241202_134150</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:41:50Z</zipfile_datetime_iso8601>
+    <zipfile_size>145132</zipfile_size>
+    <target_filename>pr-10_0.zip</target_filename>
+  </chart>
+  <chart>
     <number>PR-2</number>
     <title>PROMISSÃO</title>
     <source_edition>2</source_edition>
@@ -7293,6 +7437,21 @@
     <zipfile_datetime_iso8601>2024-12-02T13:39:34Z</zipfile_datetime_iso8601>
     <zipfile_size>109945</zipfile_size>
     <target_filename>pr-9.zip</target_filename>
+  </chart>
+  <chart>
+    <number>PR-IB</number>
+    <title>PR-IB</title>
+    <source_edition>2</source_edition>
+    <raster_edition>1</raster_edition>
+    <ntm_edition>2024</ntm_edition>
+    <source_date>12/12/2012</source_date>
+    <ntm_date>07/10/2024</ntm_date>
+    <ntm_edition_last_correction>2024-2</ntm_edition_last_correction>
+    <zipfile_location>https://github.com/linuzz/cartas-raster/releases/download/cartas/BR_PR-IB.zip</zipfile_location>
+    <zipfile_datetime>20241202_134150</zipfile_datetime>
+    <zipfile_datetime_iso8601>2024-12-02T13:41:50Z</zipfile_datetime_iso8601>
+    <zipfile_size>179342</zipfile_size>
+    <target_filename>pr-ib_0.zip</target_filename>
   </chart>
   <chart>
     <number>RP-1</number>
